@@ -115,14 +115,22 @@ def pop(freq=880):
     return (np.sin(2 * np.pi * freq * t) + 0.4 * np.sin(2 * np.pi * freq * 2 * t)) * np.exp(-t * 28) * 0.5
 
 
+def boom():
+    n = int(0.5 * SR); t = np.arange(n) / SR
+    f = 120 * np.exp(-t * 7) + 38
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 7)
+    click = np.random.default_rng(3).standard_normal(n) * np.exp(-t * 90) * 0.5
+    return (body + click) * 0.9
+
+
 def sfx_track(events, total, out):
     """events: [(time_s, kind)] kind in beat|scene. Returns wav path."""
     n = int((total + 2) * SR)
     x = np.zeros(n)
-    wb, ws, pp, pd = whoosh(0.32, 1), whoosh(0.55, 2), pop(1046), pop(660)
+    wb, ws, pp, pd, bm = whoosh(0.32, 1), whoosh(0.55, 2), pop(1046), pop(660), boom()
     for t, kind in events:
-        i = max(int((t - (0.12 if kind == "beat" else 0.2)) * SR), 0)
-        for s, g in ((wb, 0.55), (pp, 0.35)) if kind == "beat" else ((ws, 0.9), (pd, 0.45)):
+        i = max(int((t - (0.0 if kind == "hit" else 0.12 if kind == "beat" else 0.2)) * SR), 0)
+        for s, g in ((bm, 1.0), (wb, 0.5)) if kind == "hit" else ((wb, 0.55), (pp, 0.35)) if kind == "beat" else ((ws, 0.9), (pd, 0.45)):
             m = min(len(s), n - i)
             if m > 0:
                 x[i:i + m] += s[:m] * g

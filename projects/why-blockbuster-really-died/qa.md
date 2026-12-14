@@ -47,3 +47,10 @@ Split each long scene into 2–3 beats of ≤10 s with a changing visual (progre
 - Music beds and SFX are original procedural audio (own work, no credit needed). Not auditioned by ear in the sandbox; only loudness/peaks measured.
 - Beat crossfades 0.3 s; the new image lands up to ~0.3 s after the narration boundary (offset = boundary). Minor.
 - If any third-party music is added later, it needs a credit in the upload description.
+
+---
+## Re-check after turn 7 (hook + illustrations)
+- New 4-beat hook ("Nine thousand stores. Six years later, bankrupt. Everyone blames Netflix. But Blockbuster paid its shareholders almost a billion dollars."): sourced ($905.6M, 10-Q) and consistent with long-video scenes. Fast punch-in zoom, 0.12 s zoom transitions, bass hit SFX per beat.
+- Six composed illustrations (tools/vpipe/illus.py) replace several text slides; all original, no real logos.
+- Competitor study of @nqs.kinhte in docs/05-nqs-kinhte-analysis.md (public metadata and cover frames only).
+- Still Piper EN / unreviewed VI voices; no real photos.

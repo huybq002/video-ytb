@@ -63,10 +63,14 @@ def beat_times(text, words, dur, weights):
     return [max(e - s_, 0.8) for s_, e in zip(starts, ends)]
 
 
-def kb(i, frames, size):
+def kb(i, frames, size, hook=False):
     W, H = size
-    z = ["zoompan=z='min(zoom+0.00012,1.035)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'",
-         "zoompan=z='if(eq(on,1),1.035,max(zoom-0.00012,1.0))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"][i % 2]
+    if hook:  # punch-in: fast zoom so the first seconds feel kinetic
+        z = ["zoompan=z='min(zoom+0.0016,1.14)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"] * 2
+    else:
+        z = ["zoompan=z='min(zoom+0.00012,1.035)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'",
+         "zoompan=z='if(eq(on,1),1.035,max(zoom-0.00012,1.0))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"]
+    z = z[i % 2]
     return f"scale={W * 2}:-1,{z}:d={frames}:s={W}x{H}:fps={FPS},setsar=1"
 
 
@@ -99,8 +103,8 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
                 vis.update(ov)
             beats.append({"n": b.get("n"), "v": vis})
         sub = sc.get("narration_vi") if (lang == "en" and subs and "vi" in s.get("languages", [])) else None
-        key = hashlib.md5(json.dumps([CODE_V, text, beats, sub, voice, theme, size, lang], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
-        plans.append(dict(sid=sid, text=text, beats=beats, sub=sub, key=key))
+        key = hashlib.md5(json.dumps([CODE_V, text, beats, sub, voice, theme, size, lang, bool(sc.get("hook"))], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        plans.append(dict(sid=sid, text=text, beats=beats, sub=sub, key=key, hook=bool(sc.get("hook"))))
 
     # 1) TTS + beat timing (cached per scene)
     for p in plans:
@@ -108,7 +112,8 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
         out = work / f"{p['sid']}.mp4"
         if meta.exists() and out.exists() and json.loads(meta.read_text()).get("key") == p["key"]:
             p["cached"] = True
-            p["dur"] = json.loads(meta.read_text())["dur"]
+            m_ = json.loads(meta.read_text())
+            p["dur"], p["bdur"] = m_["dur"], m_.get("beats") or [m_["dur"]]
             continue
         tkey = hashlib.md5(json.dumps([p["text"], voice, lang, bool(__import__("os").environ.get(f"VPIPE_TTS_{lang.upper()}") or __import__("os").environ.get("VPIPE_TTS"))], ensure_ascii=False).encode()).hexdigest()
         tmeta = work / f"{p['sid']}.tts.json"
@@ -156,16 +161,17 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
         n = len(p["pngs"])
         for k, (png, d) in enumerate(zip(p["pngs"], p["bdur"])):
             inputs += ["-i", png.name]
-            dd = d + (XF if k < n - 1 else 0)  # extend by the overlap so total length is unchanged
-            chains.append(f"[{k}:v]{kb(k, max(int(round(dd * FPS)), 2), size)},format=yuv420p,setsar=1[v{k}]")
+            xf = 0.12 if p["hook"] else XF
+            dd = d + (xf if k < n - 1 else 0)  # extend by the overlap so total length is unchanged
+            chains.append(f"[{k}:v]{kb(k, max(int(round(dd * FPS)), 2), size, p["hook"])},format=yuv420p,setsar=1[v{k}]")
         if n == 1:
             vc = "[v0]null[vx]"
         else:
             parts, cur, acc = [], "v0", 0.0
             for k in range(1, n):
                 acc += p["bdur"][k - 1]
-                kind = XF_KINDS[(k + len(p["sid"]) + int(p["sid"][1:3] or 0)) % len(XF_KINDS)]
-                parts.append(f"[{cur}][v{k}]xfade=transition={kind}:duration={XF}:offset={acc - 0.0:.3f}[x{k}]")
+                kind = "zoomin" if p["hook"] else XF_KINDS[(k + len(p["sid"]) + int(p["sid"][1:3] or 0)) % len(XF_KINDS)]
+                parts.append(f"[{cur}][v{k}]xfade=transition={kind}:duration={0.12 if p["hook"] else XF}:offset={acc - 0.0:.3f}[x{k}]")
                 cur = f"x{k}"
             vc = ";".join(parts) + f";[{cur}]null[vx]"
         fc = ";".join(chains) + ";" + vc + f";[vx]ass={p['sid']}.ass,format=yuv420p[v];[{n}:a]apad=pad_dur={PAD},aresample=48000[a]"
@@ -188,11 +194,11 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
             audiofx.gen_bed(style)
         ev, tcur = [], 0.0
         for p in plans:
-            ev.append((tcur, "scene"))
+            ev.append((tcur, "hit" if p["hook"] else "scene"))
             acc = 0.0
             for d in p["bdur"][:-1]:
                 acc += d
-                ev.append((tcur + acc, "beat"))
+                ev.append((tcur + acc, "hit" if p["hook"] else "beat"))
             tcur += p["dur"]
         sfx = audiofx.sfx_track(ev, total, work / "sfx.wav")
         audiofx.mix_final(work / "joined.mp4", bed, sfx, final)

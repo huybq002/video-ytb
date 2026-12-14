@@ -2,6 +2,7 @@
 spec = {"layout": ..., ...}; text fields may contain <b>..</b>. Tones: blue teal red gold ink."""
 import html as H
 from .icons import svg
+from . import illus
 
 TONE = {"blue": "var(--blue)", "teal": "var(--teal)", "red": "var(--red)", "gold": "var(--gold)", "ink": "var(--ink)"}
 CSS = """
@@ -10,6 +11,7 @@ CSS = """
 html,body{width:100vw;height:100vh;overflow:hidden}
 body{background:radial-gradient(120vmax 90vmax at 20% 10%,var(--bg) 40%,var(--bg2));font-family:'DejaVu Sans','Liberation Sans',sans-serif;color:var(--ink);position:relative}
 body:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(27,42,65,.07) 1.5px,transparent 1.6px);background-size:3.2vmin 3.2vmin}
+svg.art{width:min(68vmin,92vw);height:auto;filter:drop-shadow(.6vmin .8vmin 0 rgba(27,42,65,.18))}@media (orientation:portrait){svg.art{width:84vmin}}
 .deco{position:absolute;inset:0;overflow:hidden;pointer-events:none}.blob{position:absolute;border-radius:50%}.frame{position:absolute;inset:2.2vmin;border:.4vmin dashed rgba(27,42,65,.16);border-radius:3.4vmin}.dc{position:absolute;opacity:.17}.sp{position:absolute;width:1.1vmin;height:1.1vmin;border-radius:50%;opacity:.35}
 .wrap{position:absolute;left:7vmin;right:7vmin;top:8vmin;bottom:25vmin;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2vmin;text-align:center}
 @media (orientation:portrait){.wrap{left:5vmin;right:5vmin;top:14vmin;bottom:62vmin}}
@@ -70,6 +72,10 @@ def body(s):
     elif L == "stat":
         out += [ic(s["icon"], s.get("tone", "blue"), s.get("s", 22)), f'<div class="big" style="--c:{TONE.get(s.get("tone_big", "ink"))};font-size:{s.get("bigsize", 17)}vmin">{s["big"]}</div>',
                 f'<div class="cap">{s["caption"]}</div>', f'<div class="sub">{s["sub"]}</div>' if s.get("sub") else ""]
+    elif L == "illus":
+        big = f'<div class="big" style="--c:{TONE.get(s.get("tone_big", "red"))};font-size:{min(s.get("bigsize", 9), 9)}vmin">{s["big"]}</div>' if s.get("big") else ""
+        out += [f'<div class="kick">{s["kicker"]}</div>' if s.get("kicker") else "", illus.art(s["art"], s.get("variant"), s.get("label")), big,
+                f'<div class="cap">{s["caption"]}</div>' if s.get("caption") else "", f'<div class="sub">{s["sub"]}</div>' if s.get("sub") else ""]
     elif L == "flow":
         parts = []
         for i, n in enumerate(s["nodes"]):

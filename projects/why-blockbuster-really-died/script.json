@@ -59,8 +59,8 @@
  "scenes": [
   {
    "id": "s01",
-   "narration": "In two thousand four, Blockbuster ran about nine thousand one hundred stores. Six years later, it filed for bankruptcy. Everyone gives you the same reason: Netflix. But that's only half of the story. The other half is a payout, a fee, and a fight. And it's why Blockbuster couldn't answer when it mattered.",
-   "narration_vi": "Năm hai nghìn không trăm linh bốn, Blockbuster điều hành khoảng chín nghìn một trăm cửa hàng. Sáu năm sau, hãng nộp đơn phá sản. Ai cũng đưa ra cùng một lý do: Netflix. Nhưng đó mới chỉ là một nửa câu chuyện. Nửa còn lại là một khoản chi trả, một loại phí và một cuộc đấu đá. Và đó là lý do Blockbuster không thể ứng phó khi cần nhất.",
+   "narration": "Nine thousand stores. Six years later, bankrupt. Everyone blames Netflix. But Blockbuster paid its shareholders almost a billion dollars.",
+   "narration_vi": "Chín nghìn cửa hàng. Sáu năm sau, phá sản. Ai cũng đổ lỗi cho Netflix. Nhưng Blockbuster đã chi cho cổ đông gần một tỷ đô la.",
    "beats": [
     {
      "n": 1,
@@ -72,12 +72,25 @@
       "lit": 91,
       "big": "9,100",
       "caption": "Blockbuster stores at the 2004 peak",
-      "unit": "1 icon = 100 stores",
-      "src": "Source: Fast Company (figure varies by source)",
       "vi": {
-       "caption": "Số cửa hàng Blockbuster lúc đỉnh cao năm 2004",
-       "unit": "1 biểu tượng = 100 cửa hàng",
-       "src": "Nguồn: Fast Company (số liệu khác nhau tùy nguồn)"
+       "caption": "Số cửa hàng Blockbuster lúc đỉnh cao năm 2004"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "storefront",
+      "variant": "closed",
+      "label": "VIDEO",
+      "big": "BANKRUPT",
+      "bigsize": 10,
+      "caption": "September 2010",
+      "vi": {
+       "big": "PHÁ SẢN",
+       "caption": "Tháng 9/2010"
       }
      }
     },
@@ -86,30 +99,53 @@
      "visual": {
       "type": "scene",
       "layout": "stat",
-      "icon": "closed",
+      "icon": "monitor",
       "tone": "red",
-      "big": "2010",
-      "tone_big": "red",
-      "caption": "Bankruptcy filing, September",
-      "sub": "Chapter 11",
+      "big": "Netflix",
+      "bigsize": 17,
+      "caption": "Everyone's answer",
       "vi": {
-       "caption": "Nộp đơn phá sản, tháng 9",
-       "sub": "Chapter 11"
+       "caption": "Câu trả lời của mọi người"
       }
      }
     },
     {
-     "n": 2,
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "cash_out",
+      "big": "$905.6M",
+      "bigsize": 12,
+      "caption": "paid to shareholders, 2004",
+      "src": "Source: Blockbuster Form 10-Q, Q3 2004 (SEC)",
+      "vi": {
+       "caption": "chi cho cổ đông, 2004",
+       "src": "Nguồn: Blockbuster, Form 10-Q quý 3/2004 (SEC)"
+      }
+     }
+    }
+   ],
+   "hook": true
+  },
+  {
+   "id": "s02",
+   "narration": "That's only half of the story. The other half is a payout, a fee, and a fight. And it's why Blockbuster couldn't answer when it mattered.",
+   "narration_vi": "Đó mới chỉ là một nửa câu chuyện. Nửa còn lại là một khoản chi trả, một loại phí và một cuộc đấu đá. Và đó là lý do Blockbuster không thể ứng phó khi cần nhất.",
+   "beats": [
+    {
+     "n": 1,
      "visual": {
       "type": "scene",
       "layout": "stat",
       "icon": "monitor",
       "tone": "red",
-      "big": "Netflix",
-      "bigsize": 15,
-      "caption": "The usual answer. Only half the story.",
+      "big": "Half the story",
+      "bigsize": 12,
+      "caption": "Netflix was the usual answer",
       "vi": {
-       "caption": "Câu trả lời quen thuộc. Chỉ là một nửa câu chuyện."
+       "big": "Nửa câu chuyện",
+       "caption": "Netflix là câu trả lời quen thuộc"
       }
      }
     },
@@ -162,7 +198,7 @@
    ]
   },
   {
-   "id": "s02",
+   "id": "s03",
    "narration": "Here's our reading of the evidence. Netflix was the threat. Between two thousand four and two thousand seven, Blockbuster made three decisions that drained its cash, its income, and its time. Take away any one of them, and the story might look different.",
    "narration_vi": "Đây là cách chúng tôi đọc các bằng chứng. Netflix là mối đe dọa. Từ năm hai nghìn không trăm linh bốn đến hai nghìn không trăm linh bảy, Blockbuster đã đưa ra ba quyết định làm cạn tiền mặt, thu nhập và thời gian của mình. Bỏ đi bất kỳ quyết định nào, câu chuyện có thể đã khác.",
    "beats": [
@@ -253,7 +289,7 @@
    ]
   },
   {
-   "id": "s03",
+   "id": "s04",
    "narration": "To see why that mattered, start with how Blockbuster made money. In two thousand, the last year it reported the number, late fees brought in around eight hundred million dollars. That's about sixteen percent of its revenue, by widely repeated estimates. Not a side effect. A pillar of the business.",
    "narration_vi": "Để hiểu vì sao điều đó quan trọng, hãy bắt đầu từ cách Blockbuster kiếm tiền. Năm hai nghìn, năm cuối cùng hãng công bố con số này, phí trả muộn mang về khoảng tám trăm triệu đô la. Theo các ước tính được lặp lại rộng rãi, đó là khoảng mười sáu phần trăm doanh thu. Không phải khoản phụ. Mà là một trụ cột của mô hình kinh doanh.",
    "beats": [
@@ -331,7 +367,7 @@
    ]
   },
   {
-   "id": "s04",
+   "id": "s05",
    "narration": "Blockbuster's first store opened in Dallas on October nineteenth, nineteen eighty-five. Nine years later, Viacom bought the company. By two thousand four, it ran about nine thousand one hundred stores.",
    "narration_vi": "Cửa hàng Blockbuster đầu tiên mở tại Dallas vào ngày mười chín tháng mười năm một nghìn chín trăm tám mươi lăm. Chín năm sau, Viacom mua lại công ty. Đến năm hai nghìn không trăm linh bốn, hãng điều hành khoảng chín nghìn một trăm cửa hàng.",
    "beats": [
@@ -339,16 +375,16 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "store",
-      "tone": "blue",
+      "layout": "illus",
+      "art": "storefront",
+      "variant": "open",
+      "label": "VIDEO",
       "big": "1985",
-      "caption": "First store opens in Dallas",
-      "sub": "October 19",
+      "bigsize": 10,
+      "caption": "First store opens in Dallas, October 19",
       "src": "Source: History.com",
       "vi": {
-       "caption": "Cửa hàng đầu tiên mở ở Dallas",
-       "sub": "Ngày 19 tháng 10",
+       "caption": "Cửa hàng đầu tiên mở ở Dallas, 19/10",
        "src": "Nguồn: History.com"
       }
      }
@@ -391,7 +427,7 @@
    ]
   },
   {
-   "id": "s05",
+   "id": "s06",
    "narration": "Around the year two thousand, Netflix's founders offered to sell their company to Blockbuster for fifty million dollars. Blockbuster said no. Netflix's co-founder later wrote that the CEO could barely keep a straight face. John Antioco says that never happened. So treat the laughing as one side's story. The offer itself is widely accepted.",
    "narration_vi": "Khoảng năm hai nghìn, những người sáng lập Netflix chào bán công ty cho Blockbuster với giá năm mươi triệu đô la. Blockbuster từ chối. Đồng sáng lập Netflix sau này viết rằng vị CEO gần như không nhịn được cười. John Antioco nói chuyện đó chưa từng xảy ra. Vì vậy hãy xem chuyện bật cười là lời kể của một phía. Còn lời chào bán thì được chấp nhận rộng rãi.",
    "beats": [
@@ -483,7 +519,7 @@
    ]
   },
   {
-   "id": "s06",
+   "id": "s07",
    "narration": "Decision one came in September two thousand four. Blockbuster split off from its parent, Viacom. As part of the deal, it paid a special distribution to shareholders, including Viacom: about nine hundred five million dollars, five dollars a share. Almost a billion dollars, out the door.",
    "narration_vi": "Quyết định thứ nhất đến vào tháng chín năm hai nghìn không trăm linh bốn. Blockbuster tách khỏi công ty mẹ Viacom. Trong thỏa thuận này, hãng chi một khoản đặc biệt cho cổ đông, trong đó có Viacom: khoảng chín trăm linh năm triệu đô la, năm đô la mỗi cổ phiếu. Gần một tỷ đô la, ra khỏi két.",
    "beats": [
@@ -560,7 +596,7 @@
    ]
   },
   {
-   "id": "s07",
+   "id": "s08",
    "narration": "And where did that money come from? Borrowing. Blockbuster signed a one point one five billion dollar credit agreement and sold three hundred million dollars of nine percent notes. By the end of September, about one billion dollars of debt was outstanding. The company that most needed to reinvent itself now had to service a mountain of debt first.",
    "narration_vi": "Vậy số tiền đó từ đâu ra? Từ đi vay. Blockbuster ký một thỏa thuận tín dụng một phẩy một năm tỷ đô la và phát hành ba trăm triệu đô la trái phiếu lãi chín phần trăm. Đến cuối tháng chín, dư nợ khoảng một tỷ đô la. Công ty cần tự đổi mới nhất lại phải lo trả một núi nợ trước tiên.",
    "beats": [
@@ -692,7 +728,7 @@
    ]
   },
   {
-   "id": "s08",
+   "id": "s09",
    "narration": "Debt wasn't Blockbuster's only fight in two thousand four. That year, it launched its own online rental service to take on Netflix. A price war followed. So Blockbuster was cutting prices to win subscribers while carrying about a billion dollars of debt.",
    "narration_vi": "Nợ không phải cuộc chiến duy nhất của Blockbuster trong năm hai nghìn không trăm linh bốn. Năm đó, hãng tung ra dịch vụ thuê đĩa trực tuyến của riêng mình để đối đầu Netflix. Một cuộc chiến giá sau đó nổ ra. Vậy là Blockbuster hạ giá để giành thuê bao trong khi gánh khoảng một tỷ đô la nợ.",
    "beats": [
@@ -799,7 +835,7 @@
    ]
   },
   {
-   "id": "s09",
+   "id": "s10",
    "narration": "Decision two. In December two thousand four, Blockbuster announced that from January first, it would stop charging late fees at its company-owned stores. It sounded customer-friendly. The company's own estimate was that those fees would have added between two hundred fifty and three hundred million dollars of income in two thousand five.",
    "narration_vi": "Quyết định thứ hai. Tháng mười hai năm hai nghìn không trăm linh bốn, Blockbuster thông báo từ mùng một tháng một sẽ ngừng thu phí trả muộn tại các cửa hàng do hãng sở hữu. Nghe có vẻ thân thiện với khách hàng. Ước tính của chính công ty là khoản phí này lẽ ra mang thêm từ hai trăm năm mươi đến ba trăm triệu đô la thu nhập trong năm hai nghìn không trăm linh năm.",
    "beats": [
@@ -807,16 +843,15 @@
      "n": 2,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "late",
-      "tone": "red",
+      "layout": "illus",
+      "art": "late_fee",
       "big": "$0",
-      "tone_big": "red",
+      "bigsize": 11,
       "caption": "late fees from January 1, 2005",
-      "sub": "Announced Dec 2004 · company stores + ~550 franchise stores",
+      "sub": "Announced Dec 2004",
       "vi": {
        "caption": "phí trả muộn từ 1/1/2005",
-       "sub": "Công bố 12/2004 · cửa hàng của hãng + ~550 cửa hàng nhượng quyền"
+       "sub": "Công bố tháng 12/2004"
       }
      }
     },
@@ -859,7 +894,7 @@
    ]
   },
   {
-   "id": "s10",
+   "id": "s11",
    "narration": "NPR reported that Blockbuster gave up roughly four hundred million dollars in late fees. Rental fees rose by two hundred eighty-four million in the first nine months of two thousand five. The periods aren't identical, so don't treat this as a precise loss. But it shows the size of the bet.",
    "narration_vi": "NPR đưa tin Blockbuster từ bỏ khoảng bốn trăm triệu đô la phí trả muộn. Phí thuê tăng hai trăm tám mươi bốn triệu trong chín tháng đầu năm hai nghìn không trăm linh năm. Hai khoảng thời gian không hoàn toàn giống nhau, nên đừng coi đây là con số thua lỗ chính xác. Nhưng nó cho thấy quy mô của canh bạc.",
    "beats": [
@@ -945,7 +980,7 @@
    ]
   },
   {
-   "id": "s11",
+   "id": "s12",
    "narration": "Decision three was a fight. In early two thousand five, activist investor Carl Icahn launched a proxy fight and won board seats for himself and two others. He criticized both the end of late fees and the company's advertising spend. According to one account, the CEO never won him over.",
    "narration_vi": "Quyết định thứ ba là một cuộc đấu đá. Đầu năm hai nghìn không trăm linh năm, nhà đầu tư Carl Icahn phát động cuộc chiến ủy quyền và giành ghế hội đồng quản trị cho mình và hai người khác. Ông chỉ trích cả việc bỏ phí trả muộn lẫn chi tiêu quảng cáo của công ty. Theo một bài phân tích, vị CEO chưa bao giờ thuyết phục được ông.",
    "beats": [
@@ -953,14 +988,13 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "people",
-      "tone": "blue",
+      "layout": "illus",
+      "art": "boardroom",
       "big": "A fight",
-      "bigsize": 13,
+      "bigsize": 10,
       "caption": "Decision three",
       "vi": {
-       "big": "Cuộc đấu đá",
+       "big": "Một cuộc đấu",
        "caption": "Quyết định thứ ba"
       }
      }
@@ -1024,7 +1058,7 @@
    ]
   },
   {
-   "id": "s12",
+   "id": "s13",
    "narration": "It turned personal. CEO John Antioco's two thousand six bonus was set to be nearly seven point seven million dollars. Reports say Icahn pushed the board to cut it, and it settled at about three point oh five million. In March two thousand seven, Blockbuster announced that Antioco would leave by the end of the year.",
    "narration_vi": "Cuộc đấu trở nên cá nhân. Tiền thưởng năm hai nghìn không trăm linh sáu của CEO John Antioco ban đầu gần bảy phẩy bảy triệu đô la. Theo các báo cáo, Icahn thúc đẩy hội đồng cắt giảm, và cuối cùng còn khoảng ba phẩy không năm triệu. Tháng ba năm hai nghìn không trăm linh bảy, Blockbuster thông báo ông Antioco sẽ rời đi vào cuối năm.",
    "beats": [
@@ -1109,7 +1143,7 @@
    ]
   },
   {
-   "id": "s13",
+   "id": "s14",
    "narration": "Meanwhile, the answer to Netflix finally arrived: Total Access, an online rental plan. By March two thousand seven, Blockbuster had more than two million subscribers. Netflix had more than six million. Netflix was already far ahead. And Blockbuster had spent the years before on its balance sheet and its boardroom.",
    "narration_vi": "Trong khi đó, câu trả lời dành cho Netflix cuối cùng cũng xuất hiện: Total Access, một gói thuê đĩa trực tuyến. Đến tháng ba năm hai nghìn không trăm linh bảy, Blockbuster có hơn hai triệu thuê bao. Netflix có hơn sáu triệu. Netflix đã dẫn trước xa. Còn Blockbuster đã dành những năm trước đó cho bảng cân đối kế toán và phòng họp.",
    "beats": [
@@ -1216,7 +1250,7 @@
    ]
   },
   {
-   "id": "s14",
+   "id": "s15",
    "narration": "Meanwhile, in January two thousand seven, Netflix announced instant streaming on a PC, at no extra cost. It started with only about one thousand titles to stream, next to more than seventy thousand on DVD. That looks tiny. But it was the start of a different way to deliver movies.",
    "narration_vi": "Trong khi đó, tháng một năm hai nghìn không trăm linh bảy, Netflix công bố tính năng xem trực tuyến ngay trên máy tính, không tính thêm phí. Ban đầu chỉ có khoảng một nghìn tựa phim để phát, so với hơn bảy mươi nghìn tựa trên đĩa DVD. Nghe có vẻ rất nhỏ. Nhưng đó là khởi đầu của một cách phân phối phim hoàn toàn khác.",
    "beats": [
@@ -1224,18 +1258,15 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "monitor",
-      "tone": "teal",
+      "layout": "illus",
+      "art": "streaming",
       "big": "Jan 2007",
-      "bigsize": 12,
+      "bigsize": 10,
       "caption": "Netflix adds instant streaming",
-      "sub": "No extra cost to members",
       "src": "Source: Netflix press release, Jan 16 2007",
       "vi": {
        "big": "Tháng 1/2007",
        "caption": "Netflix thêm xem trực tuyến",
-       "sub": "Không tính thêm phí",
        "src": "Nguồn: Thông cáo Netflix, 16/1/2007"
       }
      }
@@ -1304,7 +1335,7 @@
    ]
   },
   {
-   "id": "s15",
+   "id": "s16",
    "narration": "In July two thousand seven, James Keyes took over as CEO. Reports said he was Icahn's pick, coming from the 7-Eleven convenience store chain. He had retail experience. But the company now had a new boss, a heavy debt load, and a rival far ahead.",
    "narration_vi": "Tháng bảy năm hai nghìn không trăm linh bảy, James Keyes lên làm CEO. Theo các báo cáo, ông là lựa chọn của Icahn, đến từ chuỗi cửa hàng tiện lợi 7-Eleven. Ông có kinh nghiệm bán lẻ. Nhưng công ty giờ có một người đứng đầu mới, gánh nợ nặng và một đối thủ đi trước xa.",
    "beats": [
@@ -1375,7 +1406,7 @@
    ]
   },
   {
-   "id": "s16",
+   "id": "s17",
    "narration": "The damage showed up in the numbers. Blockbuster lost three hundred seventy-four million dollars in two thousand eight. In two thousand nine, revenue fell twenty percent to about four point one billion dollars, and the loss grew to five hundred fifty-eight million. It closed three hundred seventy-four stores that year and planned to close at least five hundred more.",
    "narration_vi": "Thiệt hại hiện rõ trong các con số. Năm hai nghìn không trăm linh tám, Blockbuster lỗ ba trăm bảy mươi bốn triệu đô la. Năm hai nghìn không trăm linh chín, doanh thu giảm hai mươi phần trăm xuống khoảng bốn phẩy một tỷ đô la, và khoản lỗ tăng lên năm trăm năm mươi tám triệu. Hãng đóng ba trăm bảy mươi bốn cửa hàng trong năm đó và dự định đóng thêm ít nhất năm trăm cửa hàng nữa.",
    "beats": [
@@ -1478,7 +1509,7 @@
    ]
   },
   {
-   "id": "s17",
+   "id": "s18",
    "narration": "By the end of two thousand ten, Netflix had twenty million subscribers, up from twelve point three million a year earlier. Most of its members were now watching more by streaming than on DVD. The market Blockbuster was built for was moving on.",
    "narration_vi": "Cuối năm hai nghìn không trăm mười, Netflix có hai mươi triệu thuê bao, tăng từ mười hai phẩy ba triệu một năm trước. Phần lớn thành viên giờ xem qua phát trực tuyến nhiều hơn xem đĩa DVD. Thị trường mà Blockbuster được xây dựng cho đang dịch chuyển đi.",
    "beats": [
@@ -1567,7 +1598,7 @@
    ]
   },
   {
-   "id": "s18",
+   "id": "s19",
    "narration": "A third rival was growing too. By late two thousand ten, Redbox had reportedly passed thirty thousand kiosks. Kiosks were far cheaper to run than stores. Blockbuster was now squeezed from every side.",
    "narration_vi": "Một đối thủ thứ ba cũng đang lớn mạnh. Cuối năm hai nghìn không trăm mười, Redbox được cho là đã vượt ba mươi nghìn máy thuê tự động. Máy thuê rẻ hơn nhiều so với vận hành cửa hàng. Giờ Blockbuster bị siết từ mọi phía.",
    "beats": [
@@ -1575,11 +1606,10 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "monitor",
-      "tone": "red",
+      "layout": "illus",
+      "art": "kiosk",
       "big": "A third rival",
-      "bigsize": 12,
+      "bigsize": 9,
       "caption": "Redbox kiosks",
       "vi": {
        "big": "Đối thủ thứ ba",
@@ -1674,7 +1704,7 @@
    ]
   },
   {
-   "id": "s19",
+   "id": "s20",
    "narration": "In September two thousand ten, Blockbuster filed for Chapter eleven protection. Reports put its debt at more than a billion dollars. In April two thousand eleven, Dish Network won the auction with a three hundred twenty million dollar bid. It expected to pay about two hundred twenty-eight million in cash, for roughly seventeen hundred stores.",
    "narration_vi": "Tháng chín năm hai nghìn không trăm mười, Blockbuster nộp đơn xin bảo hộ phá sản Chapter mười một. Các báo cáo cho biết nợ vượt quá một tỷ đô la. Tháng tư năm hai nghìn không trăm mười một, Dish Network thắng phiên đấu giá với mức ba trăm hai mươi triệu đô la. Hãng dự kiến chi khoảng hai trăm hai mươi tám triệu tiền mặt, cho khoảng một nghìn bảy trăm cửa hàng.",
    "beats": [
@@ -1682,19 +1712,17 @@
      "n": 2,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "closed",
-      "tone": "red",
+      "layout": "illus",
+      "art": "storefront",
+      "variant": "closed",
+      "label": "VIDEO",
       "big": "Chapter 11",
-      "bigsize": 12,
-      "tone_big": "red",
+      "bigsize": 9,
       "caption": "September 2010",
       "sub": "Debt reported at more than $1 billion",
-      "src": "Source: Fast Company; reports vary ($1.0B to $1.47B)",
       "vi": {
        "caption": "Tháng 9/2010",
-       "sub": "Nợ được báo cáo vượt 1 tỷ USD",
-       "src": "Nguồn: Fast Company; các báo cáo khác nhau (1,0 đến 1,47 tỷ USD)"
+       "sub": "Nợ được báo cáo vượt 1 tỷ USD"
       }
      }
     },
@@ -1737,7 +1765,7 @@
    ]
   },
   {
-   "id": "s20",
+   "id": "s21",
    "narration": "Put the dates side by side and a pattern appears. The big decisions all landed inside the same few years that Netflix was building its lead. A company can survive a fast rival. It's much harder when it has no cash, no spare income, and no agreement at the top.",
    "narration_vi": "Đặt các mốc thời gian cạnh nhau, một quy luật hiện ra. Những quyết định lớn đều rơi vào đúng vài năm Netflix xây dựng lợi thế. Một công ty có thể sống sót trước đối thủ nhanh. Nhưng sẽ khó hơn nhiều khi không còn tiền mặt, không còn thu nhập dự phòng và không có sự đồng thuận ở cấp cao.",
    "beats": [
@@ -1888,7 +1916,7 @@
    ]
   },
   {
-   "id": "s21",
+   "id": "s22",
    "narration": "So did Netflix kill Blockbuster? It was the threat, and it won. But a company under attack needs cash, income, and a united board. Blockbuster spent all three before the real fight started. That's our reading, based on the filings and reporting listed in the description. The lesson isn't just adapt or die. It's this: be careful what you finance, what you give away, and who you fight with, while the future is arriving.",
    "narration_vi": "Vậy Netflix có giết chết Blockbuster không? Netflix là mối đe dọa, và đã thắng. Nhưng một công ty đang bị tấn công cần tiền mặt, thu nhập và một hội đồng quản trị thống nhất. Blockbuster đã tiêu hết cả ba trước khi cuộc chiến thật sự bắt đầu. Đó là cách chúng tôi đọc vấn đề, dựa trên hồ sơ và báo chí trong phần mô tả. Bài học không chỉ là thích nghi hoặc chết. Mà là: hãy thận trọng với thứ bạn vay nợ để chi trả, thứ bạn từ bỏ, và người bạn đấu với, khi tương lai đang đến.",
    "beats": [
