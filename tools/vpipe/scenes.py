@@ -10,9 +10,10 @@ CSS = """
 html,body{width:100vw;height:100vh;overflow:hidden}
 body{background:radial-gradient(120vmax 90vmax at 20% 10%,var(--bg) 40%,var(--bg2));font-family:'DejaVu Sans','Liberation Sans',sans-serif;color:var(--ink);position:relative}
 body:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(27,42,65,.07) 1.5px,transparent 1.6px);background-size:3.2vmin 3.2vmin}
+.deco{position:absolute;inset:0;overflow:hidden;pointer-events:none}.blob{position:absolute;border-radius:50%}.frame{position:absolute;inset:2.2vmin;border:.4vmin dashed rgba(27,42,65,.16);border-radius:3.4vmin}.dc{position:absolute;opacity:.17}.sp{position:absolute;width:1.1vmin;height:1.1vmin;border-radius:50%;opacity:.35}
 .wrap{position:absolute;left:7vmin;right:7vmin;top:8vmin;bottom:25vmin;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2vmin;text-align:center}
 @media (orientation:portrait){.wrap{left:5vmin;right:5vmin;top:14vmin;bottom:62vmin}}
-.src{position:absolute;left:4vmin;top:2.2vmin;font-size:2.1vmin;color:var(--muted)}
+.src{z-index:2;position:absolute;left:4vmin;top:2.2vmin;font-size:2.1vmin;color:var(--muted)}
 .kick{font-size:3vmin;letter-spacing:.35vmin;text-transform:uppercase;color:var(--muted);font-weight:700}
 .h{font-size:7.4vmin;font-weight:800;line-height:1.08}.h2{font-size:5vmin;font-weight:800;line-height:1.12}
 .big{font-size:19vmin;font-weight:900;line-height:1;color:var(--c,var(--ink));letter-spacing:-.3vmin}
@@ -22,7 +23,7 @@ body:before{content:"";position:absolute;inset:0;background-image:radial-gradien
 .card{background:var(--paper);border:.5vmin solid var(--ink);border-radius:2.4vmin;box-shadow:.9vmin .9vmin 0 rgba(27,42,65,.9);padding:2.4vmin 3vmin}
 .ic{width:var(--s,20vmin);height:var(--s,20vmin);flex:none}
 .node{display:flex;flex-direction:column;align-items:center;gap:1.2vmin;max-width:30vmin}.node .v{font-size:5.2vmin;font-weight:900;color:var(--c,var(--ink))}.node .l{font-size:2.9vmin;font-weight:700;line-height:1.2}
-.arrow{width:10vmin;flex:none;color:var(--ink)}@media (orientation:portrait){.arrow{transform:rotate(90deg);width:8vmin}}
+.arrow{width:10vmin;flex:none;color:var(--ink)}@media (orientation:portrait){.row.many{gap:1vmin}.row.many .card{display:flex;flex-direction:row;align-items:center;gap:2.4vmin;padding:1.2vmin 2.4vmin;width:100%}.row.many .node{flex-direction:row;max-width:none;gap:2.4vmin;text-align:left;flex-wrap:wrap}.row.many .ic{width:10vmin;height:10vmin}.row.many .arrow{width:5vmin}.row.many .node .l{font-size:3.4vmin}.row.many .node .v{font-size:5.8vmin}.row.many .h2{font-size:5vmin}}@media (orientation:portrait){.arrow{transform:rotate(90deg);width:8vmin}}
 .pill{display:inline-block;background:var(--c,var(--ink));color:#fff;border-radius:5vmin;padding:.8vmin 2.4vmin;font-size:2.8vmin;font-weight:800}
 .grid{display:grid;gap:1vmin;justify-content:center}.grid svg{width:100%;height:100%}.dim{opacity:.16;filter:grayscale(1)}
 .bar{height:9vmin;border:.5vmin solid var(--ink);border-radius:1.6vmin;display:flex;align-items:center;padding:0 2vmin;font-size:4.4vmin;font-weight:900;color:#fff;background:var(--c);white-space:nowrap}
@@ -77,12 +78,12 @@ def body(s):
                 sep = (s.get("seps") or ["→"] * 9)[i - 1]
                 parts.append(ARROW if sep == "→" else f'<div class="h2" style="color:var(--muted)">{sep}</div>')
             parts.append(f'<div class="card">{node(n)}</div>' if s.get("cards", True) else node(n))
-        out += [f'<div class="kick">{s["kicker"]}</div>' if s.get("kicker") else "", f'<div class="row stk">{"".join(parts)}</div>',
+        out += [f'<div class="kick">{s["kicker"]}</div>' if s.get("kicker") else "", f'<div class="row stk{" many" if len(s["nodes"]) >= 3 else ""}">{"".join(parts)}</div>',
                 f'<div class="cap">{s["caption"]}</div>' if s.get("caption") else "", f'<div class="sub">{s["sub"]}</div>' if s.get("sub") else ""]
     elif L == "bars":
         mx = max(r["value"] for r in s["rows"])
         rows = "".join(f'<div class="brow">{ic(r["icon"], r.get("tone", "blue")) if r.get("icon") else ""}<div class="lab">{r["label"]}</div>'
-                       f'<div style="flex:1"><div class="bar" style="width:{max(r["value"] / mx * 100, 14):.0f}%;--c:{TONE[r.get("tone", "blue")]}">{r["text"]}</div></div></div>' for r in s["rows"])
+                       f'<div style="flex:1;display:flex;align-items:center;gap:2vmin"><div class="bar" style="width:{max(r["value"] / mx * 100, 6):.0f}%;--c:{TONE[r.get("tone", "blue")]}">{r["text"] if r["value"] / mx >= .2 else ""}</div>{"" if r["value"] / mx >= .2 else f'<b style="font-size:4.4vmin;color:var(--ink);white-space:nowrap">{r["text"]}</b>'}</div></div>' for r in s["rows"])
         out += [f'<div class="h2">{s["title"]}</div>', f'<div class="card" style="width:100%;display:flex;flex-direction:column;gap:3vmin">{rows}</div>',
                 f'<div class="sub">{s["note"]}</div>' if s.get("note") else ""]
     elif L == "versus":
@@ -119,6 +120,41 @@ def body(s):
     return "".join(out)
 
 
+
+# ---- decorative background (original, generic cinema/rental motifs; seeded per scene so frames differ) ----
+_DECO = {
+ "reel": '<circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="9" fill="currentColor"/>' + "".join(f'<circle cx="{50+27*__import__("math").cos(a*1.0472):.1f}" cy="{50+27*__import__("math").sin(a*1.0472):.1f}" r="8" fill="currentColor"/>' for a in range(6)),
+ "ticket": '<path d="M8 24h84v16a10 10 0 000 20v16H8V60a10 10 0 000-20z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M62 24v52" stroke="currentColor" stroke-width="4" stroke-dasharray="6 5"/><path d="M30 50h20" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+ "popcorn": '<path d="M24 44h52l-7 46H31z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M40 46l3 42M50 46v42M60 46l-3 42" stroke="currentColor" stroke-width="4"/><circle cx="34" cy="34" r="11" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="52" cy="28" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="68" cy="36" r="10" fill="none" stroke="currentColor" stroke-width="5"/>',
+ "clap": '<rect x="10" y="38" width="80" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="5"/><path d="M10 38l8-20h70l-8 20M30 38l8-20M52 38l8-20M72 38l8-20" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>',
+ "disc": '<circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="14" fill="none" stroke="currentColor" stroke-width="5"/><path d="M20 38a34 34 0 0122-18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+}
+_POS = [  # (icon, left, top, size vmin, rotate, color)  -- landscape-friendly; clipped by overflow
+ [("reel", -6, -8, 34, -12, "--gold"), ("ticket", 84, 62, 30, 14, "--red"), ("disc", 88, 4, 18, 10, "--blue")],
+ [("popcorn", 86, -4, 28, 12, "--red"), ("clap", -5, 66, 30, -10, "--blue"), ("reel", 90, 66, 20, 0, "--gold")],
+ [("clap", 85, 2, 26, 9, "--teal"), ("disc", -6, -6, 26, -8, "--gold"), ("ticket", 78, 70, 28, -10, "--red")],
+ [("ticket", -6, 2, 28, -14, "--blue"), ("reel", 84, -6, 30, 8, "--red"), ("popcorn", 3, 68, 26, 8, "--gold")],
+]
+def deco(s):
+    import hashlib, json
+    h = int(hashlib.md5(json.dumps(s, sort_keys=True, default=str).encode()).hexdigest(), 16)
+    k = h % len(_POS)
+    out = ['<div class="deco">',
+      '<div class="blob" style="left:-12vmin;top:-14vmin;width:60vmin;height:60vmin;background:radial-gradient(circle,rgba(237,174,73,.22),transparent 68%)"></div>',
+      '<div class="blob" style="right:-14vmin;bottom:8vmin;width:70vmin;height:70vmin;background:radial-gradient(circle,rgba(237,174,73,.16),transparent 68%)"></div>',
+      '<div class="blob" style="right:12%;top:-10vmin;width:40vmin;height:40vmin;background:radial-gradient(circle,rgba(209,73,91,.12),transparent 68%)"></div>',
+      '<div class="frame"></div>']
+    for ic, l, tp, sz, rot, col in _POS[k]:
+        out.append(f'<svg class="dc" viewBox="0 0 100 100" style="left:{l}%;top:{tp}%;width:{sz}vmin;height:{sz}vmin;transform:rotate({rot}deg);color:var({col})">{_DECO[ic]}</svg>')
+    # sprinkles
+    for i in range(9):
+        x, y = (h >> (i * 5)) % 96, (h >> (i * 7 + 3)) % 80
+        c = ("--gold", "--red", "--blue", "--teal")[(h >> i) % 4]
+        out.append(f'<i class="sp" style="left:{x}%;top:{y}%;background:var({c})"></i>')
+    out.append('</div>')
+    return "".join(out)
+
+
 def render_html(s):
     src = f'<div class="src">{s["src"]}</div>' if s.get("src") else ""
-    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{src}<div class="wrap">{body(s)}</div></body></html>'
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{deco(s)}{src}<div class="wrap">{body(s)}</div></body></html>'

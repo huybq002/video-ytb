@@ -29,3 +29,14 @@ Phân tích dựa trên khung hình thật của `why-blockbuster-really-died` (
 | G | Mở hook: câu hỏi + 3 beat nhanh trong 15 s đầu | Thấp | Chỉnh `script.json` cảnh 1 |
 | H | Chapter marker trong mô tả + thanh tiến độ mảnh dưới đáy | Thấp | `package` tự sinh timestamp từ beat |
 | I | Ghi chú nội dung: mỗi video đổi cấu trúc (so sánh, đếm ngược, hỏi–đáp) | – | Tránh "mass-produced" |
+
+---
+## Cập nhật lần 2 (nền trang trí + Short đầy đủ)
+- **Nền trang trí:** thêm lớp `deco` trong `tools/vpipe/scenes.py`: các vệt màu mềm (vàng/hồng), khung nét đứt, chấm nhỏ, và biểu tượng điện ảnh/thuê phim (cuộn phim, vé, bắp rang, clapper, đĩa) mờ ~17%, tất cả vẽ SVG gốc, không dùng logo thật. Vị trí được chọn theo hash của từng cảnh nên các khung không giống hệt nhau.
+- **Short đầy đủ:** `short.json` giờ là bản **~2 phút 45 giây (498 từ, 31 beat)**, kể trọn câu chuyện: hook → phí trả muộn là trụ cột → 905,6 triệu USD bằng nợ vay → bỏ phí trả muộn → cuộc chiến phòng họp → Netflix vượt lên → phá sản → kết luận → CTA sang video dài. Bản ngắn cũ (36 s) giữ lại ở `short_teaser.json` để thử A/B.
+- Giới hạn schema Short nâng từ 140 lên 560 từ (≈3 phút, mức tối đa của YouTube Shorts); `shorts_seconds` trong `channel.json` là 35–180.
+- Sửa bố cục: sơ đồ 3 nút ở khung dọc nay xếp thành 3 thẻ ngang thay vì cột cao tràn khung; thanh biểu đồ quá ngắn đưa nhãn ra ngoài thanh.
+
+## Rủi ro cần theo dõi với Short dài
+1. **Cannibalization:** nếu Short đã kể trọn câu chuyện, người xem có thể không cần xem video dài. Cách giảm: Short giữ kết luận và con số chính nhưng bỏ chi tiết (Total Access, Redbox, streaming 2007, các nguồn phụ) để video dài vẫn có giá trị riêng. Theo dõi tỉ lệ bấm "Related video" và retention của Short trong 7 ngày đầu; nếu CTR sang video dài thấp, quay lại `short_teaser.json`.
+2. Short >60 s thường giữ chân thấp hơn; cần xem biểu đồ retention ở Studio để cắt bớt cảnh ít người xem.

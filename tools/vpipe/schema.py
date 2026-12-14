@@ -51,8 +51,8 @@ def validate(s: dict) -> list[str]:
     s["_words"] = words
     if s.get("format") == "9:16":
         total = sum(len(sc.get("narration", "").split()) for sc in s["scenes"])
-        if total > 140:
-            err.append(f"short narration is {total} words; keep <=140 (~55s)")
+        if total > 560:
+            err.append(f"short narration is {total} words; keep <=560 (~3 min, the YouTube Shorts maximum)")
         if not s.get("funnel", {}).get("long_slug"):
             err.append("short needs funnel.long_slug (the long video it feeds)")
         if "cta" not in s["scenes"][-1].get("id", ""):

@@ -34,3 +34,10 @@ Split each long scene into 2–3 beats of ≤10 s with a changing visual (progre
 - Longest beat: 8.9 s (EN, Piper) / 9.1 s (VI VieNeu). Re-measure with real edge-tts.
 - Captions: no background box; ink text + cream halo, current word in accent red.
 - Still under the 8-minute mid-roll mark. Minor: a small label can touch the caption on one Short frame (around "offered to sell itself").
+
+---
+## Re-check after turn 5 (decorated background, full-length Short)
+- Short is now the full 3-minute recap (498 words, 31 beats, ~165 s; under the 180 s Shorts cap). Old 36 s cut kept as `short_teaser.json`.
+- Narration reuses long-video scenes already sourced; no new facts. Short has the CTA scene and funnel instructions in `upload_short.md`.
+- Risk: the Short may cannibalise the long video (see docs/04-video-analysis.md). Watch Studio retention/CTR.
+- Short EN audio = Piper (edge-tts unavailable here); VI = Thanh Binh (VieNeu), unreviewed by ear.

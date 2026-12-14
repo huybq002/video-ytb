@@ -1,8 +1,8 @@
 {
- "title": "Blockbuster's Real Mistake Wasn't Netflix",
- "title_vi": "Sai lầm thật sự của Blockbuster không phải Netflix",
+ "title": "How Blockbuster Really Died: The 3-Minute Version",
+ "title_vi": "Blockbuster thực sự sụp đổ thế nào: bản 3 phút",
  "slug": "why-blockbuster-really-died-short",
- "voice_style": "casual",
+ "voice_style": "story",
  "languages": [
   "en",
   "vi"
@@ -12,8 +12,8 @@
   "long_slug": "why-blockbuster-really-died",
   "pinned_comment": "Full story with every source listed: <paste long video URL>"
  },
- "description": "Everyone blames Netflix. The numbers say there's more. Full story with sources in the related video.",
- "description_vi": "Ai cũng đổ lỗi cho Netflix. Các con số cho thấy còn nhiều điều hơn. Xem câu chuyện đầy đủ, có nguồn, ở video liên quan.",
+ "description": "Everyone blames Netflix. In 3 minutes: the $905.6M payout funded by debt, the late-fee decision, and the boardroom war. Full story with every source in the related video.",
+ "description_vi": "Ai cũng đổ lỗi cho Netflix. Trong 3 phút: khoản chi 905,6 triệu USD bằng nợ vay, quyết định bỏ phí trả muộn và cuộc chiến phòng họp. Câu chuyện đầy đủ, có nguồn, ở video liên quan.",
  "tags": [
   "blockbuster",
   "netflix",
@@ -28,13 +28,30 @@
   "https://www.sec.gov/Archives/edgar/data/0001085734/000119312504145440/ds4a.htm",
   "https://www.nexttv.com/news/blockbusters-famous-netflix-2002-rebuff-that-didnt-happen-says-video-chains-former-ceo",
   "https://fortune.com/2023/04/14/netflix-cofounder-marc-randolph-recalls-blockbuster-rejecting-chance-to-buy-it/",
-  "https://newsweek.com/fact-check-did-blockbuster-turn-downchance-buy-netflix-50-million-1575557"
+  "https://newsweek.com/fact-check-did-blockbuster-turn-downchance-buy-netflix-50-million-1575557",
+  "https://www.npr.org/2007/03/27/9151791/blockbuster-targets-netflix-with-total-access",
+  "https://www.cnbc.com/2007/03/20/blockbuster-chief-exec-resolves-bonus-dispute-to-leave-by-yearend.html",
+  "https://globest.com/2007/07/02/keyes-of-7-eleven-takes-blockbuster-helm",
+  "https://kornferry.com/insights/articles/how-blockbuster-became-house-of-cards",
+  "https://fastcompany.com/1745065/blockbuster-bought-by-dish-for-320-million-what-next",
+  "https://www.npr.org/2011/04/07/135199155/dish-network-offers-320-million-for-blockbuster",
+  "https://www.sec.gov/Archives/edgar/data/0001065280/000119312511040217/d10k.htm",
+  "https://www.upi.com/Business_News/2003/08/30/Late-fees-key-to-movie-rental-business/16201062257151/",
+  "https://www.history.com/this-day-in-history/first-blockbuster-store-opens",
+  "https://www.encyclopedia.com/social-sciences-and-law/economics-business-and-labor/businesses-and-occupations/blockbuster-inc",
+  "https://www.gsb.stanford.edu/faculty-research/case-studies/netflix",
+  "https://archive.techdirt.com/articles/20041015/171257.shtml",
+  "https://about.netflix.com/en/news/netflix-offers-subscribers-the-option-of-instantly-watching-movies-on-their",
+  "https://www.sec.gov/Archives/edgar/data/0001085734/000119312509073613/d10k.htm",
+  "https://www.dallasobserver.com/?p=40557843",
+  "https://www.twice.com/?p=59643",
+  "https://www.engadget.com/tag/Redbox/page/5/"
  ],
  "scenes": [
   {
    "id": "c01",
-   "narration": "Blockbuster had about nine thousand one hundred stores in two thousand four. Six years later, it was bankrupt. Everyone blames Netflix. That's only half the story.",
-   "narration_vi": "Năm hai nghìn không trăm linh bốn, Blockbuster có khoảng chín nghìn một trăm cửa hàng. Sáu năm sau, hãng phá sản. Ai cũng đổ lỗi cho Netflix. Nhưng đó mới chỉ là một nửa câu chuyện.",
+   "narration": "In two thousand four, Blockbuster ran about nine thousand one hundred stores. Six years later, it filed for bankruptcy. Everyone gives you the same reason: Netflix. But that's only half of the story. The other half is a payout, a fee, and a fight. And it's why Blockbuster couldn't answer when it mattered.",
+   "narration_vi": "Năm hai nghìn không trăm linh bốn, Blockbuster điều hành khoảng chín nghìn một trăm cửa hàng. Sáu năm sau, hãng nộp đơn phá sản. Ai cũng đưa ra cùng một lý do: Netflix. Nhưng đó mới chỉ là một nửa câu chuyện. Nửa còn lại là một khoản chi trả, một loại phí và một cuộc đấu đá. Và đó là lý do Blockbuster không thể ứng phó khi cần nhất.",
    "beats": [
     {
      "n": 1,
@@ -44,13 +61,14 @@
       "icon": "store",
       "total": 91,
       "lit": 91,
-      "cols": 13,
-      "cell": 6.6,
       "big": "9,100",
-      "bigsize": 14,
-      "caption": "stores in 2004",
+      "caption": "Blockbuster stores at the 2004 peak",
+      "unit": "1 icon = 100 stores",
+      "src": "Source: Fast Company (figure varies by source)",
       "vi": {
-       "caption": "cửa hàng năm 2004"
+       "caption": "Số cửa hàng Blockbuster lúc đỉnh cao năm 2004",
+       "unit": "1 biểu tượng = 100 cửa hàng",
+       "src": "Nguồn: Fast Company (số liệu khác nhau tùy nguồn)"
       }
      }
     },
@@ -63,9 +81,11 @@
       "tone": "red",
       "big": "2010",
       "tone_big": "red",
-      "caption": "Bankrupt",
+      "caption": "Bankruptcy filing, September",
+      "sub": "Chapter 11",
       "vi": {
-       "caption": "Phá sản"
+       "caption": "Nộp đơn phá sản, tháng 9",
+       "sub": "Chapter 11"
       }
      }
     },
@@ -78,9 +98,55 @@
       "tone": "red",
       "big": "Netflix",
       "bigsize": 15,
-      "caption": "Only half the story",
+      "caption": "The usual answer. Only half the story.",
       "vi": {
-       "caption": "Chỉ là một nửa câu chuyện"
+       "caption": "Câu trả lời quen thuộc. Chỉ là một nửa câu chuyện."
+      }
+     }
+    },
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "flow",
+      "kicker": "The other half",
+      "nodes": [
+       {
+        "icon": "bag",
+        "tone": "gold",
+        "label": "A payout"
+       },
+       {
+        "icon": "late",
+        "tone": "red",
+        "label": "A fee"
+       },
+       {
+        "icon": "people",
+        "tone": "blue",
+        "label": "A fight"
+       }
+      ],
+      "arrows": false,
+      "vi": {
+       "kicker": "Nửa còn lại",
+       "nodes": [
+        {
+         "icon": "bag",
+         "tone": "gold",
+         "label": "Một khoản chi trả"
+        },
+        {
+         "icon": "late",
+         "tone": "red",
+         "label": "Một loại phí"
+        },
+        {
+         "icon": "people",
+         "tone": "blue",
+         "label": "Một cuộc đấu đá"
+        }
+       ]
       }
      }
     }
@@ -88,47 +154,77 @@
   },
   {
    "id": "c02",
-   "narration": "Around two thousand, Netflix offered to sell itself to Blockbuster for fifty million dollars. Blockbuster said no.",
-   "narration_vi": "Khoảng năm hai nghìn, Netflix chào bán chính mình cho Blockbuster với giá năm mươi triệu đô la. Blockbuster từ chối.",
+   "narration": "To see why that mattered, start with how Blockbuster made money. In two thousand, the last year it reported the number, late fees brought in around eight hundred million dollars. That's about sixteen percent of its revenue, by widely repeated estimates. Not a side effect. A pillar of the business.",
+   "narration_vi": "Để hiểu vì sao điều đó quan trọng, hãy bắt đầu từ cách Blockbuster kiếm tiền. Năm hai nghìn, năm cuối cùng hãng công bố con số này, phí trả muộn mang về khoảng tám trăm triệu đô la. Theo các ước tính được lặp lại rộng rãi, đó là khoảng mười sáu phần trăm doanh thu. Không phải khoản phụ. Mà là một trụ cột của mô hình kinh doanh.",
    "beats": [
     {
      "n": 1,
      "visual": {
       "type": "scene",
       "layout": "flow",
-      "kicker": "Around the year 2000",
+      "kicker": "How Blockbuster made money",
+      "arrows": false,
+      "cards": true,
       "nodes": [
        {
-        "icon": "monitor",
-        "tone": "red",
-        "value": "$50M",
-        "label": "Netflix's asking price"
+        "icon": "dvd",
+        "tone": "blue",
+        "label": "Rentals"
        },
        {
-        "icon": "store",
-        "tone": "blue",
-        "value": "No",
-        "label": "Blockbuster"
+        "icon": "late",
+        "tone": "red",
+        "label": "Late fees"
        }
       ],
-      "sub": "Details of the meeting are disputed",
       "vi": {
-       "kicker": "Khoảng năm 2000",
+       "kicker": "Blockbuster kiếm tiền thế nào",
        "nodes": [
         {
-         "icon": "monitor",
-         "tone": "red",
-         "value": "$50M",
-         "label": "Giá Netflix chào bán"
+         "icon": "dvd",
+         "tone": "blue",
+         "label": "Cho thuê"
         },
         {
-         "icon": "store",
-         "tone": "blue",
-         "value": "Từ chối",
-         "label": "Blockbuster"
+         "icon": "late",
+         "tone": "red",
+         "label": "Phí trả muộn"
         }
-       ],
-       "sub": "Chi tiết cuộc gặp còn tranh cãi"
+       ]
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "late",
+      "tone": "red",
+      "big": "~$800M",
+      "tone_big": "red",
+      "caption": "in late fees, year 2000",
+      "sub": "The last year the figure was reported",
+      "src": "Source: widely reported estimate; original filing not located",
+      "vi": {
+       "caption": "phí trả muộn, năm 2000",
+       "sub": "Năm cuối cùng con số được công bố",
+       "src": "Nguồn: ước tính được nhiều nơi nhắc lại; chưa tìm thấy hồ sơ gốc"
+      }
+     }
+    },
+    {
+     "n": 3,
+     "visual": {
+      "type": "scene",
+      "layout": "donut",
+      "pct": 16,
+      "label": "16%",
+      "caption": "of revenue came from late fees",
+      "sub": "A pillar of the business, not a side effect",
+      "vi": {
+       "caption": "doanh thu đến từ phí trả muộn",
+       "sub": "Một trụ cột của mô hình, không phải khoản phụ"
       }
      }
     }
@@ -136,43 +232,76 @@
   },
   {
    "id": "c03",
-   "narration": "But the real damage started in two thousand four. Blockbuster paid shareholders about nine hundred five million dollars, funded by new debt.",
-   "narration_vi": "Nhưng thiệt hại thật sự bắt đầu từ năm hai nghìn không trăm linh bốn. Blockbuster chi cho cổ đông khoảng chín trăm linh năm triệu đô la, bằng nợ vay mới.",
+   "narration": "Decision one came in September two thousand four. Blockbuster split off from its parent, Viacom. As part of the deal, it paid a special distribution to shareholders, including Viacom: about nine hundred five million dollars, five dollars a share. Almost a billion dollars, out the door.",
+   "narration_vi": "Quyết định thứ nhất đến vào tháng chín năm hai nghìn không trăm linh bốn. Blockbuster tách khỏi công ty mẹ Viacom. Trong thỏa thuận này, hãng chi một khoản đặc biệt cho cổ đông, trong đó có Viacom: khoảng chín trăm linh năm triệu đô la, năm đô la mỗi cổ phiếu. Gần một tỷ đô la, ra khỏi két.",
    "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "flow",
+      "kicker": "Decision one, September 2004",
+      "nodes": [
+       {
+        "icon": "tower",
+        "tone": "blue",
+        "label": "Parent company: Viacom"
+       },
+       {
+        "icon": "store",
+        "tone": "gold",
+        "label": "Blockbuster splits off"
+       }
+      ],
+      "vi": {
+       "kicker": "Quyết định thứ nhất, tháng 9/2004",
+       "nodes": [
+        {
+         "icon": "tower",
+         "tone": "blue",
+         "label": "Công ty mẹ: Viacom"
+        },
+        {
+         "icon": "store",
+         "tone": "gold",
+         "label": "Blockbuster tách ra"
+        }
+       ]
+      }
+     }
+    },
     {
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "flow",
-      "kicker": "September 2004",
-      "nodes": [
-       {
-        "icon": "weight",
-        "tone": "red",
-        "label": "New debt"
-       },
-       {
-        "icon": "bag",
-        "tone": "gold",
-        "value": "$905.6M",
-        "label": "Paid to shareholders"
-       }
-      ],
+      "layout": "stat",
+      "icon": "bag",
+      "tone": "gold",
+      "big": "$905.6M",
+      "tone_big": "red",
+      "caption": "special payout to shareholders",
+      "sub": "$5 per share, including Viacom",
+      "src": "Source: Blockbuster Form 10-Q, Q3 2004 (SEC)",
       "vi": {
-       "kicker": "Tháng 9/2004",
-       "nodes": [
-        {
-         "icon": "weight",
-         "tone": "red",
-         "label": "Nợ vay mới"
-        },
-        {
-         "icon": "bag",
-         "tone": "gold",
-         "value": "$905.6M",
-         "label": "Chi cho cổ đông"
-        }
-       ]
+       "caption": "khoản chi đặc biệt cho cổ đông",
+       "sub": "5 USD mỗi cổ phiếu, gồm cả Viacom",
+       "src": "Nguồn: Blockbuster, Form 10-Q quý 3/2004 (SEC)"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "stack",
+      "tone": "gold",
+      "big": "Out the door",
+      "bigsize": 12,
+      "caption": "Almost a billion dollars",
+      "vi": {
+       "big": "Ra khỏi két",
+       "caption": "Gần một tỷ đô la"
       }
      }
     }
@@ -180,39 +309,129 @@
   },
   {
    "id": "c04",
-   "narration": "Then it gave up roughly four hundred million dollars in late fees. Then the board went to war.",
-   "narration_vi": "Rồi hãng từ bỏ khoảng bốn trăm triệu đô la phí trả muộn. Rồi hội đồng quản trị lao vào cuộc đấu đá.",
+   "narration": "And where did that money come from? Borrowing. Blockbuster signed a one point one five billion dollar credit agreement and sold three hundred million dollars of nine percent notes. By the end of September, about one billion dollars of debt was outstanding. The company that most needed to reinvent itself now had to service a mountain of debt first.",
+   "narration_vi": "Vậy số tiền đó từ đâu ra? Từ đi vay. Blockbuster ký một thỏa thuận tín dụng một phẩy một năm tỷ đô la và phát hành ba trăm triệu đô la trái phiếu lãi chín phần trăm. Đến cuối tháng chín, dư nợ khoảng một tỷ đô la. Công ty cần tự đổi mới nhất lại phải lo trả một núi nợ trước tiên.",
    "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "bank",
+      "tone": "blue",
+      "big": "Borrowing",
+      "bigsize": 13,
+      "caption": "Where the money came from",
+      "vi": {
+       "big": "Đi vay",
+       "caption": "Số tiền đến từ đâu"
+      }
+     }
+    },
     {
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "list",
-      "title": "What came next",
-      "items": [
+      "layout": "flow",
+      "kicker": "How the payout was financed",
+      "seps": [
+       "+",
+       "→"
+      ],
+      "nodes": [
        {
-        "icon": "late",
-        "tone": "red",
-        "text": "Late fees dropped: ~$400M given up"
+        "icon": "bank",
+        "tone": "blue",
+        "value": "$1,150M",
+        "label": "Credit agreement"
        },
        {
-        "icon": "people",
-        "tone": "blue",
-        "text": "A boardroom war"
+        "icon": "doc",
+        "tone": "gold",
+        "value": "$300M",
+        "label": "9% notes"
+       },
+       {
+        "icon": "bag",
+        "tone": "red",
+        "value": "$905.6M",
+        "label": "Payout"
        }
       ],
       "vi": {
-       "title": "Điều xảy ra tiếp theo",
-       "items": [
+       "kicker": "Khoản chi được tài trợ ra sao",
+       "nodes": [
         {
-         "icon": "late",
-         "tone": "red",
-         "text": "Bỏ phí trả muộn: từ bỏ ~400 triệu USD"
+         "icon": "bank",
+         "tone": "blue",
+         "value": "$1,150M",
+         "label": "Thỏa thuận tín dụng"
         },
         {
-         "icon": "people",
-         "tone": "blue",
-         "text": "Cuộc chiến phòng họp"
+         "icon": "doc",
+         "tone": "gold",
+         "value": "$300M",
+         "label": "Trái phiếu 9%"
+        },
+        {
+         "icon": "bag",
+         "tone": "red",
+         "value": "$905.6M",
+         "label": "Khoản chi trả"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "weight",
+      "tone": "red",
+      "big": "~$1.0B",
+      "tone_big": "red",
+      "caption": "of debt outstanding, Sept 30, 2004",
+      "sub": "$50M revolver + $650M term loans + $300M notes",
+      "src": "Source: Blockbuster Form 10-Q (SEC); total is our sum",
+      "vi": {
+       "caption": "dư nợ vào ngày 30/9/2004",
+       "sub": "50 triệu vay quay vòng + 650 triệu vay có kỳ hạn + 300 triệu trái phiếu",
+       "src": "Nguồn: Blockbuster Form 10-Q (SEC); tổng do chúng tôi cộng"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "flow",
+      "kicker": "First things first",
+      "nodes": [
+       {
+        "icon": "weight",
+        "tone": "red",
+        "label": "Service the debt"
+       },
+       {
+        "icon": "monitor",
+        "tone": "teal",
+        "label": "Then reinvent the business"
+       }
+      ],
+      "vi": {
+       "kicker": "Việc đầu tiên",
+       "nodes": [
+        {
+         "icon": "weight",
+         "tone": "red",
+         "label": "Trả nợ"
+        },
+        {
+         "icon": "monitor",
+         "tone": "teal",
+         "label": "Rồi mới đổi mới"
         }
        ]
       }
@@ -221,9 +440,447 @@
    ]
   },
   {
-   "id": "c05_cta",
-   "narration": "The full story, with every number sourced, is in our latest video. Tap the related video above.",
-   "narration_vi": "Toàn bộ câu chuyện, mọi con số đều có nguồn, nằm trong video mới nhất của kênh. Hãy bấm vào video liên quan ở phía trên.",
+   "id": "c05",
+   "narration": "Decision two. In December two thousand four, Blockbuster announced that from January first, it would stop charging late fees at its company-owned stores. It sounded customer-friendly. The company's own estimate was that those fees would have added between two hundred fifty and three hundred million dollars of income in two thousand five.",
+   "narration_vi": "Quyết định thứ hai. Tháng mười hai năm hai nghìn không trăm linh bốn, Blockbuster thông báo từ mùng một tháng một sẽ ngừng thu phí trả muộn tại các cửa hàng do hãng sở hữu. Nghe có vẻ thân thiện với khách hàng. Ước tính của chính công ty là khoản phí này lẽ ra mang thêm từ hai trăm năm mươi đến ba trăm triệu đô la thu nhập trong năm hai nghìn không trăm linh năm.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "late",
+      "tone": "red",
+      "big": "$0",
+      "tone_big": "red",
+      "caption": "late fees from January 1, 2005",
+      "sub": "Announced Dec 2004 · company stores + ~550 franchise stores",
+      "vi": {
+       "caption": "phí trả muộn từ 1/1/2005",
+       "sub": "Công bố 12/2004 · cửa hàng của hãng + ~550 cửa hàng nhượng quyền"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "check",
+      "tone": "teal",
+      "big": "Sounds good",
+      "bigsize": 12,
+      "caption": "Customer-friendly",
+      "vi": {
+       "big": "Nghe thật hay",
+       "caption": "Thân thiện với khách hàng"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "coin",
+      "tone": "gold",
+      "big": "$250-300M",
+      "bigsize": 12.5,
+      "tone_big": "red",
+      "caption": "of 2005 income at stake",
+      "sub": "The company's own estimate",
+      "src": "Source: CNN Money, Dec 2004",
+      "vi": {
+       "caption": "thu nhập năm 2005 bị đặt cược",
+       "sub": "Ước tính của chính công ty",
+       "src": "Nguồn: CNN Money, 12/2004"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "narration": "Decision three was a fight. In early two thousand five, activist investor Carl Icahn launched a proxy fight and won board seats for himself and two others. He criticized both the end of late fees and the company's advertising spend. According to one account, the CEO never won him over.",
+   "narration_vi": "Quyết định thứ ba là một cuộc đấu đá. Đầu năm hai nghìn không trăm linh năm, nhà đầu tư Carl Icahn phát động cuộc chiến ủy quyền và giành ghế hội đồng quản trị cho mình và hai người khác. Ông chỉ trích cả việc bỏ phí trả muộn lẫn chi tiêu quảng cáo của công ty. Theo một bài phân tích, vị CEO chưa bao giờ thuyết phục được ông.",
+   "beats": [
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "people",
+      "tone": "blue",
+      "big": "A fight",
+      "bigsize": 13,
+      "caption": "Decision three",
+      "vi": {
+       "big": "Cuộc đấu đá",
+       "caption": "Quyết định thứ ba"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "people",
+      "count": 3,
+      "tones": [
+       "red",
+       "blue",
+       "blue"
+      ],
+      "kicker": "Early 2005 · proxy fight",
+      "caption": "Icahn wins board seats for himself and two others",
+      "vi": {
+       "kicker": "Đầu 2005 · cuộc chiến ủy quyền",
+       "caption": "Icahn giành ghế hội đồng cho mình và hai người khác"
+      }
+     }
+    },
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "list",
+      "title": "What he criticized",
+      "items": [
+       {
+        "icon": "late",
+        "tone": "red",
+        "text": "The end of late fees"
+       },
+       {
+        "icon": "coin",
+        "tone": "gold",
+        "text": "The advertising spend"
+       }
+      ],
+      "note": "Source: Korn Ferry account",
+      "vi": {
+       "title": "Những điều ông chỉ trích",
+       "items": [
+        {
+         "icon": "late",
+         "tone": "red",
+         "text": "Việc bỏ phí trả muộn"
+        },
+        {
+         "icon": "coin",
+         "tone": "gold",
+         "text": "Chi tiêu quảng cáo"
+        }
+       ],
+       "note": "Nguồn: bài phân tích của Korn Ferry"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "narration": "By the end of two thousand ten, Netflix had twenty million subscribers, up from twelve point three million a year earlier. Most of its members were now watching more by streaming than on DVD. The market Blockbuster was built for was moving on.",
+   "narration_vi": "Cuối năm hai nghìn không trăm mười, Netflix có hai mươi triệu thuê bao, tăng từ mười hai phẩy ba triệu một năm trước. Phần lớn thành viên giờ xem qua phát trực tuyến nhiều hơn xem đĩa DVD. Thị trường mà Blockbuster được xây dựng cho đang dịch chuyển đi.",
+   "beats": [
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "bars",
+      "title": "Netflix subscribers, year-end",
+      "rows": [
+       {
+        "icon": "monitor",
+        "tone": "blue",
+        "label": "2009",
+        "value": 12.3,
+        "text": "12.3M"
+       },
+       {
+        "icon": "monitor",
+        "tone": "teal",
+        "label": "2010",
+        "value": 20.0,
+        "text": "20.0M"
+       }
+      ],
+      "note": "Source: Netflix Form 10-K, FY2010",
+      "vi": {
+       "title": "Thuê bao Netflix, cuối năm",
+       "rows": [
+        {
+         "icon": "monitor",
+         "tone": "blue",
+         "label": "2009",
+         "value": 12.3,
+         "text": "12,3 triệu"
+        },
+        {
+         "icon": "monitor",
+         "tone": "teal",
+         "label": "2010",
+         "value": 20.0,
+         "text": "20,0 triệu"
+        }
+       ],
+       "note": "Nguồn: Netflix Form 10-K năm 2010"
+      }
+     }
+    },
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "flow",
+      "kicker": "2010",
+      "nodes": [
+       {
+        "icon": "dvd",
+        "tone": "blue",
+        "label": "DVD"
+       },
+       {
+        "icon": "monitor",
+        "tone": "teal",
+        "label": "Streaming"
+       }
+      ],
+      "caption": "Most members streamed more than they watched on DVD",
+      "vi": {
+       "kicker": "2010",
+       "nodes": [
+        {
+         "icon": "dvd",
+         "tone": "blue",
+         "label": "Đĩa DVD"
+        },
+        {
+         "icon": "monitor",
+         "tone": "teal",
+         "label": "Phát trực tuyến"
+        }
+       ],
+       "caption": "Phần lớn thành viên xem trực tuyến nhiều hơn xem đĩa"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "narration": "In September two thousand ten, Blockbuster filed for Chapter eleven protection. Reports put its debt at more than a billion dollars. In April two thousand eleven, Dish Network won the auction with a three hundred twenty million dollar bid. It expected to pay about two hundred twenty-eight million in cash, for roughly seventeen hundred stores.",
+   "narration_vi": "Tháng chín năm hai nghìn không trăm mười, Blockbuster nộp đơn xin bảo hộ phá sản Chapter mười một. Các báo cáo cho biết nợ vượt quá một tỷ đô la. Tháng tư năm hai nghìn không trăm mười một, Dish Network thắng phiên đấu giá với mức ba trăm hai mươi triệu đô la. Hãng dự kiến chi khoảng hai trăm hai mươi tám triệu tiền mặt, cho khoảng một nghìn bảy trăm cửa hàng.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "closed",
+      "tone": "red",
+      "big": "Chapter 11",
+      "bigsize": 12,
+      "tone_big": "red",
+      "caption": "September 2010",
+      "sub": "Debt reported at more than $1 billion",
+      "src": "Source: Fast Company; reports vary ($1.0B to $1.47B)",
+      "vi": {
+       "caption": "Tháng 9/2010",
+       "sub": "Nợ được báo cáo vượt 1 tỷ USD",
+       "src": "Nguồn: Fast Company; các báo cáo khác nhau (1,0 đến 1,47 tỷ USD)"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "coin",
+      "tone": "gold",
+      "big": "$320M",
+      "tone_big": "red",
+      "caption": "Dish Network's winning bid, April 2011",
+      "src": "Source: NPR, Digital Trends",
+      "vi": {
+       "caption": "Mức giá thắng thầu của Dish Network, tháng 4/2011",
+       "src": "Nguồn: NPR, Digital Trends"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "grid",
+      "icon": "store",
+      "total": 91,
+      "lit": 17,
+      "cell": 4.4,
+      "big": "~1,700",
+      "bigsize": 11,
+      "caption": "stores left",
+      "unit": "1 icon = 100 stores · ~$228M expected in cash",
+      "vi": {
+       "caption": "cửa hàng còn lại",
+       "unit": "1 biểu tượng = 100 cửa hàng · dự kiến ~228 triệu USD tiền mặt"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "narration": "So did Netflix kill Blockbuster? It was the threat, and it won. But a company under attack needs cash, income, and a united board. Blockbuster spent all three before the real fight started. That's our reading, based on the filings and reporting listed in the description. The lesson isn't just adapt or die. It's this: be careful what you finance, what you give away, and who you fight with, while the future is arriving.",
+   "narration_vi": "Vậy Netflix có giết chết Blockbuster không? Netflix là mối đe dọa, và đã thắng. Nhưng một công ty đang bị tấn công cần tiền mặt, thu nhập và một hội đồng quản trị thống nhất. Blockbuster đã tiêu hết cả ba trước khi cuộc chiến thật sự bắt đầu. Đó là cách chúng tôi đọc vấn đề, dựa trên hồ sơ và báo chí trong phần mô tả. Bài học không chỉ là thích nghi hoặc chết. Mà là: hãy thận trọng với thứ bạn vay nợ để chi trả, thứ bạn từ bỏ, và người bạn đấu với, khi tương lai đang đến.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "monitor",
+      "tone": "red",
+      "big": "Netflix won",
+      "bigsize": 13,
+      "caption": "It was the threat. But not the whole story.",
+      "vi": {
+       "big": "Netflix thắng",
+       "caption": "Đó là mối đe dọa. Nhưng không phải cả câu chuyện."
+      }
+     }
+    },
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "list",
+      "title": "A company under attack needs",
+      "items": [
+       {
+        "icon": "coin",
+        "tone": "teal",
+        "text": "Cash"
+       },
+       {
+        "icon": "dvd",
+        "tone": "teal",
+        "text": "Income"
+       },
+       {
+        "icon": "people",
+        "tone": "teal",
+        "text": "A united board"
+       }
+      ],
+      "note": "Blockbuster spent all three first",
+      "vi": {
+       "title": "Công ty bị tấn công cần",
+       "items": [
+        {
+         "icon": "coin",
+         "tone": "teal",
+         "text": "Tiền mặt"
+        },
+        {
+         "icon": "dvd",
+         "tone": "teal",
+         "text": "Thu nhập"
+        },
+        {
+         "icon": "people",
+         "tone": "teal",
+         "text": "Hội đồng thống nhất"
+        }
+       ],
+       "note": "Blockbuster đã tiêu cả ba trước"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "doc",
+      "tone": "blue",
+      "big": "Our reading",
+      "bigsize": 10,
+      "caption": "Based on the filings and reporting in the description",
+      "vi": {
+       "big": "Cách chúng tôi đọc",
+       "caption": "Dựa trên hồ sơ và báo chí trong phần mô tả"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "x",
+      "tone": "red",
+      "big": "Adapt or die?",
+      "bigsize": 10,
+      "caption": "Not the whole lesson",
+      "vi": {
+       "big": "Thích nghi hay chết?",
+       "caption": "Chưa phải cả bài học"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "list",
+      "title": "Be careful with...",
+      "items": [
+       {
+        "icon": "weight",
+        "tone": "red",
+        "text": "What you finance"
+       },
+       {
+        "icon": "late",
+        "tone": "gold",
+        "text": "What you give away"
+       },
+       {
+        "icon": "people",
+        "tone": "blue",
+        "text": "Who you fight with"
+       }
+      ],
+      "vi": {
+       "title": "Hãy thận trọng với...",
+       "items": [
+        {
+         "icon": "weight",
+         "tone": "red",
+         "text": "Thứ bạn vay nợ để chi trả"
+        },
+        {
+         "icon": "late",
+         "tone": "gold",
+         "text": "Thứ bạn từ bỏ"
+        },
+        {
+         "icon": "people",
+         "tone": "blue",
+         "text": "Người bạn đấu với"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10_cta",
+   "narration": "Every source, and the full timeline, are in the long video. Tap the related video above.",
+   "narration_vi": "Mọi nguồn và toàn bộ dòng thời gian nằm trong video dài. Hãy bấm vào video liên quan ở phía trên.",
    "beats": [
     {
      "n": 1,

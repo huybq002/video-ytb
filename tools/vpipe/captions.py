@@ -28,8 +28,8 @@ def build_ass(words, accent="#D1495B", size=(1920, 1080), sub_text=None, dur=Non
     W, H = size
     V = H > W
     r, g, b = (int(accent.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
-    main_fs, sub_fs = (74, 42) if V else (60, 38)
-    mv_main, mv_sub, mlr = (590, 420, 70) if V else (170, 52, 140)
+    main_fs, sub_fs = (68, 36) if V else (60, 38)
+    mv_main, mv_sub, mlr = (500, 250, 70) if V else (170, 52, 140)
     if not sub_text:
         mv_main = 420 if V else 70
     bx = _bgr(halo); fg = _bgr(ink)
@@ -41,7 +41,7 @@ def build_ass(words, accent="#D1495B", size=(1920, 1080), sub_text=None, dur=Non
     ev, i = [], 0
     starts = [w[1] for w in words]
     while i < len(words):
-        chunk = words[i:i + 4]
+        chunk = words[i:i + (3 if V else 4)]
         for k, (w, _, _) in enumerate(chunk):
             if w.rstrip().endswith((".", "?", "!")) and k < len(chunk) - 1:
                 chunk = chunk[:k + 1]
