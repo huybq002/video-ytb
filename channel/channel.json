@@ -44,7 +44,36 @@
     },
     "vi": {
       "provider": "vieneu",
-      "voice": "Thiện Minh"
+      "voice": "Thiện Minh",
+      "allowed": [
+        "Adam bựa",
+        "Hải Đăng",
+        "Mỹ Duyên",
+        "Ngọc Huyền",
+        "Quốc Tuấn",
+        "Thanh Bình",
+        "Thiện Minh",
+        "Trúc Ly",
+        "Xuân Vĩnh"
+      ],
+      "blacklist": [
+        "Mai Anh",
+        "Thùy Dung",
+        "Thiền Tâm Đức",
+        "Quang Sơn",
+        "Ngọc Trân",
+        "Minh Đức",
+        "Phạm Tuyên",
+        "Thái Sơn",
+        "Ngọc Linh",
+        "Đoan Trang",
+        "Thục Đoan",
+        "Minh Triết",
+        "Quỳnh Anh",
+        "Đức Trí",
+        "Kim Thanh",
+        "Adam"
+      ]
     }
   }
 }

@@ -69,7 +69,12 @@ _VN = {}
 def synth_vieneu(text, out_base: Path, cfg: dict):
     from vieneu import Vieneu
     eng = _VN.get("e") or _VN.setdefault("e", Vieneu())
-    audio = eng.infer(text, voice=cfg.get("voice", "Thiện Minh"))
+    voice = cfg.get("voice", "Thiện Minh")
+    bad = set(cfg.get("blacklist", []))
+    ok = cfg.get("allowed")
+    if voice in bad or (ok and voice not in ok):
+        raise SystemExit(f"VieNeu voice '{voice}' is blacklisted / not in allowed list: {ok}")
+    audio = eng.infer(text, voice=voice)
     out = out_base.with_suffix(".wav")
     eng.save(audio, str(out))
     return out, estimate_words(text, duration(out))

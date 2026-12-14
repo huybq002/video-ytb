@@ -76,6 +76,7 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
     aspect = "9x16" if size[1] > size[0] else "16x9"
     theme = s.get("theme") or ch.get("theme", {})
     voice = (s.get("voices") or ch.get("voices", {})).get(lang) or sys.exit(f"no voice configured for '{lang}'")
+    voice = {**voice, **{k: ch.get("voices", {}).get(lang, {})[k] for k in ("allowed", "blacklist") if k in ch.get("voices", {}).get(lang, {})}}  # channel allow/blacklist always applies
     work = project / "build" / f"{stem}_{lang}"
     work.mkdir(parents=True, exist_ok=True)
 
