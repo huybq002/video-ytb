@@ -1,0 +1,361 @@
+{
+ "title": "How Blockbuster Really Died (It Wasn't Just Netflix)",
+ "title_vi": "Blockbuster thực sự sụp đổ thế nào (không chỉ vì Netflix)",
+ "slug": "why-blockbuster-really-died",
+ "languages": [
+  "en",
+  "vi"
+ ],
+ "format": "16:9",
+ "description": "Everyone blames Netflix. But between 2004 and 2007 Blockbuster paid out $905.6M funded by debt, gave up late-fee income, and fought a boardroom war. Our reading of the filings and reporting, with every source listed below.",
+ "description_vi": "Ai cũng đổ lỗi cho Netflix. Nhưng từ 2004 đến 2007, Blockbuster chi 905,6 triệu USD bằng nợ vay, từ bỏ nguồn thu phí trả muộn và sa vào cuộc chiến phòng họp. Đây là cách chúng tôi đọc hồ sơ và báo chí, kèm đầy đủ nguồn.",
+ "tags": [
+  "blockbuster",
+  "netflix",
+  "business case study",
+  "why companies fail",
+  "business history",
+  "late fees",
+  "carl icahn",
+  "blockbuster bankruptcy"
+ ],
+ "sources": [
+  "https://www.npr.org/2006/01/18/5161527/blockbusters-loss-of-late-fees-cuts-both-ways",
+  "https://money.cnn.com/2004/12/14/news/midcaps/blockbuster_latefees/index.htm",
+  "https://www.nbcnews.com/news/amp/wbna6711543",
+  "https://www.sec.gov/Archives/edgar/data/0001085734/000119312504189685/d10q.htm",
+  "https://www.sec.gov/Archives/edgar/data/0001085734/000119312504145440/ds4a.htm",
+  "https://www.nexttv.com/news/blockbusters-famous-netflix-2002-rebuff-that-didnt-happen-says-video-chains-former-ceo",
+  "https://fortune.com/2023/04/14/netflix-cofounder-marc-randolph-recalls-blockbuster-rejecting-chance-to-buy-it/",
+  "https://newsweek.com/fact-check-did-blockbuster-turn-downchance-buy-netflix-50-million-1575557",
+  "https://www.npr.org/2007/03/27/9151791/blockbuster-targets-netflix-with-total-access",
+  "https://www.cnbc.com/2007/03/20/blockbuster-chief-exec-resolves-bonus-dispute-to-leave-by-yearend.html",
+  "https://globest.com/2007/07/02/keyes-of-7-eleven-takes-blockbuster-helm",
+  "https://kornferry.com/insights/articles/how-blockbuster-became-house-of-cards",
+  "https://fastcompany.com/1745065/blockbuster-bought-by-dish-for-320-million-what-next",
+  "https://www.npr.org/2011/04/07/135199155/dish-network-offers-320-million-for-blockbuster",
+  "https://www.sec.gov/Archives/edgar/data/0001065280/000119312511040217/d10k.htm",
+  "https://www.upi.com/Business_News/2003/08/30/Late-fees-key-to-movie-rental-business/16201062257151/"
+ ],
+ "thumbnail": {
+  "label": "Blockbuster",
+  "text_a": "Not just Netflix",
+  "text_b": "$906M payout",
+  "sub_a": "The real reason it collapsed",
+  "sub_b": "Debt, late fees, a boardroom war"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "In two thousand four, Blockbuster ran about nine thousand one hundred stores. Six years later, it filed for bankruptcy. Everyone gives you the same reason: Netflix. But that's only half of the story. The other half is a payout, a fee, and a fight. And it's why Blockbuster couldn't answer when it mattered.",
+   "narration_vi": "Năm hai nghìn không trăm linh bốn, Blockbuster điều hành khoảng chín nghìn một trăm cửa hàng. Sáu năm sau, hãng nộp đơn phá sản. Ai cũng đưa ra cùng một lý do: Netflix. Nhưng đó mới chỉ là một nửa câu chuyện. Nửa còn lại là một khoản chi trả, một loại phí và một cuộc đấu đá. Và đó là lý do Blockbuster không thể ứng phó khi cần nhất.",
+   "visual": {
+    "type": "stat",
+    "value": "9,100",
+    "text": "Blockbuster stores at the 2004 peak",
+    "subtext": "Bankrupt by September 2010",
+    "source_label": "Fast Company (peak figure varies by source)",
+    "vi": {
+     "text": "Số cửa hàng Blockbuster lúc đỉnh cao năm 2004",
+     "subtext": "Phá sản vào tháng 9/2010",
+     "source_label": "Fast Company (số liệu đỉnh khác nhau tùy nguồn)",
+     "source_prefix": "Nguồn: "
+    }
+   }
+  },
+  {
+   "id": "s02",
+   "narration": "Here's our reading of the evidence. Netflix was the threat. But between two thousand four and two thousand seven, Blockbuster made three decisions that drained its cash, its income, and its time. Take away any one of them, and the story might look different.",
+   "narration_vi": "Đây là cách chúng tôi đọc các bằng chứng. Netflix là mối đe dọa. Nhưng từ năm hai nghìn không trăm linh bốn đến hai nghìn không trăm linh bảy, Blockbuster đã đưa ra ba quyết định làm cạn tiền mặt, thu nhập và thời gian của mình. Bỏ đi bất kỳ quyết định nào, câu chuyện có thể đã khác.",
+   "visual": {
+    "type": "card",
+    "text": "Three decisions, three years",
+    "bullets": [
+     "2004: a $905.6M payout, funded by debt",
+     "2005: late fees dropped",
+     "2005 to 2007: a boardroom war"
+    ],
+    "vi": {
+     "text": "Ba quyết định, ba năm",
+     "bullets": [
+      "2004: chi 905,6 triệu USD, bằng nợ vay",
+      "2005: bỏ phí trả muộn",
+      "2005 đến 2007: cuộc chiến ở phòng họp"
+     ]
+    }
+   }
+  },
+  {
+   "id": "s03",
+   "narration": "To see why that mattered, start with how Blockbuster made money. In two thousand, the last year it reported the number, late fees brought in around eight hundred million dollars. That's about sixteen percent of its revenue, by widely repeated estimates. Not a side effect. A pillar of the business.",
+   "narration_vi": "Để hiểu vì sao điều đó quan trọng, hãy bắt đầu từ cách Blockbuster kiếm tiền. Năm hai nghìn, năm cuối cùng hãng công bố con số này, phí trả muộn mang về khoảng tám trăm triệu đô la. Theo các ước tính được lặp lại rộng rãi, đó là khoảng mười sáu phần trăm doanh thu. Không phải khoản phụ. Mà là một trụ cột của mô hình kinh doanh.",
+   "visual": {
+    "type": "stat",
+    "value": "~16%",
+    "text": "of revenue came from late fees (2000)",
+    "subtext": "About $800 million",
+    "source_label": "Widely reported estimate; original filing not located",
+    "vi": {
+     "text": "doanh thu đến từ phí trả muộn (năm 2000)",
+     "subtext": "Khoảng 800 triệu USD",
+     "source_label": "Ước tính được nhiều nguồn nhắc lại; chưa tìm thấy hồ sơ gốc",
+     "source_prefix": "Nguồn: "
+    }
+   }
+  },
+  {
+   "id": "s04",
+   "narration": "Around the year two thousand, Netflix's founders offered to sell their company to Blockbuster for fifty million dollars. Blockbuster said no. Netflix's co-founder later wrote that the CEO could barely keep a straight face. John Antioco says that never happened. So treat the laughing as one side's story. The offer itself is widely accepted.",
+   "narration_vi": "Khoảng năm hai nghìn, những người sáng lập Netflix chào bán công ty cho Blockbuster với giá năm mươi triệu đô la. Blockbuster từ chối. Đồng sáng lập Netflix sau này viết rằng vị CEO gần như không nhịn được cười. John Antioco nói chuyện đó chưa từng xảy ra. Vì vậy hãy xem chuyện bật cười là lời kể của một phía. Còn lời chào bán thì được chấp nhận rộng rãi.",
+   "visual": {
+    "type": "quote",
+    "text": "“That didn't happen.”",
+    "subtext": "John Antioco, ex-Blockbuster CEO, on the ‘laughing’ story",
+    "vi": {
+     "text": "“Chuyện đó không hề xảy ra.”",
+     "subtext": "John Antioco, cựu CEO Blockbuster, về câu chuyện ‘bật cười’"
+    }
+   }
+  },
+  {
+   "id": "s05",
+   "narration": "Decision one came in September two thousand four. Blockbuster split off from its parent, Viacom. As part of the deal, it paid a special distribution to shareholders, including Viacom: about nine hundred five million dollars, five dollars a share. Almost a billion dollars, out the door.",
+   "narration_vi": "Quyết định thứ nhất đến vào tháng chín năm hai nghìn không trăm linh bốn. Blockbuster tách khỏi công ty mẹ Viacom. Trong thỏa thuận này, hãng chi một khoản đặc biệt cho cổ đông, trong đó có Viacom: khoảng chín trăm linh năm triệu đô la, năm đô la mỗi cổ phiếu. Gần một tỷ đô la, ra khỏi két.",
+   "visual": {
+    "type": "stat",
+    "value": "$905.6M",
+    "text": "special payout to shareholders, Sept 2004",
+    "subtext": "$5 per share, including Viacom",
+    "source_label": "Blockbuster SEC Form 10-Q, Q3 2004",
+    "vi": {
+     "text": "khoản chi đặc biệt cho cổ đông, tháng 9/2004",
+     "subtext": "5 USD mỗi cổ phiếu, gồm cả Viacom",
+     "source_label": "Blockbuster, Form 10-Q quý 3/2004 (SEC)",
+     "source_prefix": "Nguồn: "
+    }
+   }
+  },
+  {
+   "id": "s06",
+   "narration": "And where did that money come from? Borrowing. Blockbuster signed a one point one five billion dollar credit agreement and sold three hundred million dollars of nine percent notes. By the end of September, about one billion dollars of debt was outstanding. The company that most needed to reinvent itself now had to service a mountain of debt first.",
+   "narration_vi": "Vậy số tiền đó từ đâu ra? Từ đi vay. Blockbuster ký một thỏa thuận tín dụng một phẩy một năm tỷ đô la và phát hành ba trăm triệu đô la trái phiếu lãi chín phần trăm. Đến cuối tháng chín, dư nợ khoảng một tỷ đô la. Công ty cần tự đổi mới nhất lại phải lo trả một núi nợ trước tiên.",
+   "visual": {
+    "type": "card",
+    "text": "How the payout was financed",
+    "bullets": [
+     "$1,150M senior secured credit agreement",
+     "$300M of 9% subordinated notes",
+     "About $1.0B debt outstanding on Sept 30, 2004"
+    ],
+    "vi": {
+     "text": "Khoản chi được tài trợ ra sao",
+     "bullets": [
+      "Thỏa thuận tín dụng có đảm bảo 1.150 triệu USD",
+      "300 triệu USD trái phiếu thứ cấp lãi 9%",
+      "Dư nợ khoảng 1,0 tỷ USD vào 30/9/2004"
+     ]
+    }
+   }
+  },
+  {
+   "id": "s07",
+   "narration": "Decision two. In December two thousand four, Blockbuster announced that from January first, it would stop charging late fees at its company-owned stores. It sounded customer-friendly. The company's own estimate was that those fees would have added between two hundred fifty and three hundred million dollars of income in two thousand five.",
+   "narration_vi": "Quyết định thứ hai. Tháng mười hai năm hai nghìn không trăm linh bốn, Blockbuster thông báo từ mùng một tháng một sẽ ngừng thu phí trả muộn tại các cửa hàng do hãng sở hữu. Nghe có vẻ thân thiện với khách hàng. Ước tính của chính công ty là khoản phí này lẽ ra mang thêm từ hai trăm năm mươi đến ba trăm triệu đô la thu nhập trong năm hai nghìn không trăm linh năm.",
+   "visual": {
+    "type": "card",
+    "text": "The end of late fees",
+    "bullets": [
+     "Announced Dec 2004, effective Jan 1, 2005",
+     "Company stores plus about 550 franchise stores",
+     "Company estimate: $250M to $300M of 2005 income at stake"
+    ],
+    "vi": {
+     "text": "Chấm dứt phí trả muộn",
+     "bullets": [
+      "Công bố tháng 12/2004, có hiệu lực 1/1/2005",
+      "Cửa hàng của hãng và khoảng 550 cửa hàng nhượng quyền",
+      "Ước tính của công ty: 250 đến 300 triệu USD thu nhập năm 2005"
+     ]
+    }
+   }
+  },
+  {
+   "id": "s08",
+   "narration": "NPR reported that Blockbuster gave up roughly four hundred million dollars in late fees. Rental fees rose by two hundred eighty-four million in the first nine months of two thousand five. The periods aren't identical, so don't treat this as a precise loss. But it shows the size of the bet.",
+   "narration_vi": "NPR đưa tin Blockbuster từ bỏ khoảng bốn trăm triệu đô la phí trả muộn. Phí thuê tăng hai trăm tám mươi bốn triệu trong chín tháng đầu năm hai nghìn không trăm linh năm. Hai khoảng thời gian không hoàn toàn giống nhau, nên đừng coi đây là con số thua lỗ chính xác. Nhưng nó cho thấy quy mô của canh bạc.",
+   "visual": {
+    "type": "compare",
+    "left": {
+     "title": "Given up",
+     "points": [
+      "About $400M in late fees",
+      "(NPR, Jan 2006)"
+     ]
+    },
+    "right": {
+     "title": "Gained",
+     "points": [
+      "+$284M rental fees",
+      "first 9 months of 2005",
+      "Periods differ: not a net figure"
+     ]
+    },
+    "vi": {
+     "left": {
+      "title": "Từ bỏ",
+      "points": [
+       "Khoảng 400 triệu USD phí trả muộn",
+       "(NPR, 1/2006)"
+      ]
+     },
+     "right": {
+      "title": "Thu thêm",
+      "points": [
+       "+284 triệu USD phí thuê",
+       "9 tháng đầu năm 2005",
+       "Khác kỳ: không phải số ròng"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "s09",
+   "narration": "Decision three was a fight. In early two thousand five, activist investor Carl Icahn launched a proxy fight and won board seats for himself and two others. He criticized both the end of late fees and the company's advertising spend. According to one account, the CEO never won him over.",
+   "narration_vi": "Quyết định thứ ba là một cuộc đấu đá. Đầu năm hai nghìn không trăm linh năm, nhà đầu tư Carl Icahn phát động cuộc chiến ủy quyền và giành ghế hội đồng quản trị cho mình và hai người khác. Ông chỉ trích cả việc bỏ phí trả muộn lẫn chi tiêu quảng cáo của công ty. Theo một bài phân tích, vị CEO chưa bao giờ thuyết phục được ông.",
+   "visual": {
+    "type": "card",
+    "text": "The boardroom war",
+    "bullets": [
+     "Early 2005: Icahn wins three board seats",
+     "Criticizes: no late fees, ad spending",
+     "2005 to 2007: strategy contested at the top"
+    ],
+    "vi": {
+     "text": "Cuộc chiến phòng họp",
+     "bullets": [
+      "Đầu 2005: Icahn giành ba ghế hội đồng quản trị",
+      "Chỉ trích: bỏ phí trả muộn, chi quảng cáo",
+      "2005 đến 2007: chiến lược bị tranh cãi ở cấp cao nhất"
+     ]
+    }
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "It turned personal. CEO John Antioco's two thousand six bonus was set to be nearly seven point seven million dollars. Reports say Icahn pushed the board to cut it, and it settled at about three point oh five million. In March two thousand seven, Blockbuster announced that Antioco would leave by the end of the year.",
+   "narration_vi": "Cuộc đấu trở nên cá nhân. Tiền thưởng năm hai nghìn không trăm linh sáu của CEO John Antioco ban đầu gần bảy phẩy bảy triệu đô la. Theo các báo cáo, Icahn thúc đẩy hội đồng cắt giảm, và cuối cùng còn khoảng ba phẩy không năm triệu. Tháng ba năm hai nghìn không trăm linh bảy, Blockbuster thông báo ông Antioco sẽ rời đi vào cuối năm.",
+   "visual": {
+    "type": "stat",
+    "value": "$7.7M → $3.05M",
+    "text": "CEO Antioco's 2006 bonus: proposed vs settled",
+    "subtext": "Exit announced March 2007",
+    "source_label": "CNBC, March 2007; Blockbuster SEC filings",
+    "vi": {
+     "text": "Tiền thưởng 2006 của CEO Antioco: đề xuất và thực nhận",
+     "subtext": "Công bố rời đi tháng 3/2007",
+     "source_label": "CNBC, 3/2007; hồ sơ SEC của Blockbuster",
+     "source_prefix": "Nguồn: "
+    }
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Meanwhile, the answer to Netflix finally arrived: Total Access, an online rental plan. By March two thousand seven, Blockbuster had more than two million subscribers. Netflix had more than six million. Netflix was already far ahead. And Blockbuster had spent the years before on its balance sheet and its boardroom.",
+   "narration_vi": "Trong khi đó, câu trả lời dành cho Netflix cuối cùng cũng xuất hiện: Total Access, một gói thuê đĩa trực tuyến. Đến tháng ba năm hai nghìn không trăm linh bảy, Blockbuster có hơn hai triệu thuê bao. Netflix có hơn sáu triệu. Netflix đã dẫn trước xa. Còn Blockbuster đã dành những năm trước đó cho bảng cân đối kế toán và phòng họp.",
+   "visual": {
+    "type": "html",
+    "path": "html/total_access_en.html",
+    "vi": {
+     "path": "html/total_access_vi.html"
+    }
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "In July two thousand seven, James Keyes took over as CEO. Reports said he was Icahn's pick, coming from the 7-Eleven convenience store chain. He had retail experience. But the company now had a new boss, a heavy debt load, and a rival years ahead.",
+   "narration_vi": "Tháng bảy năm hai nghìn không trăm linh bảy, James Keyes lên làm CEO. Theo các báo cáo, ông là lựa chọn của Icahn, đến từ chuỗi cửa hàng tiện lợi 7-Eleven. Ông có kinh nghiệm bán lẻ. Nhưng công ty giờ có một người đứng đầu mới, gánh nợ nặng và một đối thủ đi trước nhiều năm.",
+   "visual": {
+    "type": "card",
+    "text": "A new CEO, July 2007",
+    "bullets": [
+     "James Keyes, from 7-Eleven",
+     "Reported to be Icahn's pick",
+     "Same debt load, rival years ahead"
+    ],
+    "vi": {
+     "text": "CEO mới, tháng 7/2007",
+     "bullets": [
+      "James Keyes, đến từ 7-Eleven",
+      "Theo báo cáo là lựa chọn của Icahn",
+      "Vẫn gánh nợ cũ, đối thủ đi trước nhiều năm"
+     ]
+    }
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "By the end of two thousand ten, Netflix had twenty million subscribers, up from twelve point three million a year earlier. Most of its members were now watching more by streaming than on DVD. The market Blockbuster was built for was moving on.",
+   "narration_vi": "Cuối năm hai nghìn không trăm mười, Netflix có hai mươi triệu thuê bao, tăng từ mười hai phẩy ba triệu một năm trước. Phần lớn thành viên giờ xem qua phát trực tuyến nhiều hơn xem đĩa DVD. Thị trường mà Blockbuster được xây dựng cho đang dịch chuyển đi.",
+   "visual": {
+    "type": "html",
+    "path": "html/netflix_en.html",
+    "vi": {
+     "path": "html/netflix_vi.html"
+    }
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "In September two thousand ten, Blockbuster filed for Chapter eleven protection. Reports put its debt at more than a billion dollars. In April two thousand eleven, Dish Network won the auction with a three hundred twenty million dollar bid, expecting to pay about two hundred twenty-eight million in cash, for roughly seventeen hundred stores.",
+   "narration_vi": "Tháng chín năm hai nghìn không trăm mười, Blockbuster nộp đơn xin bảo hộ phá sản Chapter mười một. Các báo cáo cho biết nợ vượt quá một tỷ đô la. Tháng tư năm hai nghìn không trăm mười một, Dish Network thắng phiên đấu giá với mức ba trăm hai mươi triệu đô la, dự kiến chi khoảng hai trăm hai mươi tám triệu tiền mặt, cho khoảng một nghìn bảy trăm cửa hàng.",
+   "visual": {
+    "type": "stat",
+    "value": "$320M",
+    "text": "Dish Network's winning bid, April 2011",
+    "subtext": "About 1,700 stores left; ~$228M expected in cash",
+    "source_label": "NPR, Digital Trends, Fast Company",
+    "vi": {
+     "text": "Mức giá thắng thầu của Dish Network, tháng 4/2011",
+     "subtext": "Còn khoảng 1.700 cửa hàng; dự kiến ~228 triệu USD tiền mặt",
+     "source_label": "NPR, Digital Trends, Fast Company",
+     "source_prefix": "Nguồn: "
+    }
+   }
+  },
+  {
+   "id": "s15",
+   "narration": "Put the dates side by side and a pattern appears. The big decisions all landed inside the same few years that Netflix was building its lead. A company can survive a fast rival. It's much harder when it has no cash, no spare income, and no agreement at the top.",
+   "narration_vi": "Đặt các mốc thời gian cạnh nhau, một quy luật hiện ra. Những quyết định lớn đều rơi vào đúng vài năm Netflix xây dựng lợi thế. Một công ty có thể sống sót trước đối thủ nhanh. Nhưng sẽ khó hơn nhiều khi không còn tiền mặt, không còn thu nhập dự phòng và không có sự đồng thuận ở cấp cao.",
+   "visual": {
+    "type": "html",
+    "path": "html/timeline_en.html",
+    "vi": {
+     "path": "html/timeline_vi.html"
+    }
+   }
+  },
+  {
+   "id": "s16",
+   "narration": "So did Netflix kill Blockbuster? It was the threat, and it won. But a company under attack needs cash, income, and a united board. Blockbuster spent all three before the real fight started. That's our reading, based on the filings and reporting listed in the description. The lesson isn't just adapt or die. It's this: be careful what you finance, what you give away, and who you fight with, while the future is arriving.",
+   "narration_vi": "Vậy Netflix có giết chết Blockbuster không? Netflix là mối đe dọa, và đã thắng. Nhưng một công ty đang bị tấn công cần tiền mặt, thu nhập và một hội đồng quản trị thống nhất. Blockbuster đã tiêu hết cả ba trước khi cuộc chiến thật sự bắt đầu. Đó là cách chúng tôi đọc vấn đề, dựa trên hồ sơ và báo chí trong phần mô tả. Bài học không chỉ là thích nghi hoặc chết. Mà là: hãy thận trọng với thứ bạn vay nợ để chi trả, thứ bạn từ bỏ, và người bạn đấu với, khi tương lai đang đến.",
+   "visual": {
+    "type": "card",
+    "text": "Our reading",
+    "bullets": [
+     "Netflix was the threat",
+     "Cash, income and unity were spent first",
+     "Opinion based on cited filings and reporting"
+    ],
+    "vi": {
+     "text": "Cách chúng tôi đọc vấn đề",
+     "bullets": [
+      "Netflix là mối đe dọa",
+      "Tiền mặt, thu nhập và sự thống nhất bị tiêu trước",
+      "Quan điểm dựa trên hồ sơ và báo chí đã dẫn nguồn"
+     ]
+    }
+   }
+  }
+ ]
+}

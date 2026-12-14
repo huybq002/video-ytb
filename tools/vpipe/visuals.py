@@ -1,19 +1,18 @@
-"""Scene visual -> 1920x1080 PNG. Pure Pillow so it runs anywhere; 'html' uses Playwright (node) for rich motion-graphic frames."""
-import subprocess, textwrap, shutil
+"""Scene visual -> PNG at the target size (1920x1080 or 1080x1920). Pure Pillow; 'html' uses Playwright (node)."""
+import subprocess
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont
 
-W, H = 1920, 1080
 FONTS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
          "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
          "/System/Library/Fonts/Helvetica.ttc", "C:/Windows/Fonts/arialbd.ttf"]
-FONTS_REG = [f.replace("-Bold", "").replace("Sans-Bold", "Sans") for f in FONTS]
+FONTS_REG = [f.replace("-Bold", "") for f in FONTS]
 
 
 def font(size, bold=True):
     for p in (FONTS if bold else FONTS_REG):
         if Path(p).exists():
-            return ImageFont.truetype(p, size)
+            return ImageFont.truetype(p, int(size))
     return ImageFont.load_default()
 
 
@@ -22,15 +21,13 @@ def hex2rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
-def bg(theme):
+def bg(theme, W, H):
     c1, c2 = hex2rgb(theme.get("bg1", "#0b1020")), hex2rgb(theme.get("bg2", "#1b2a4a"))
     img = Image.new("RGB", (W, H))
-    px = img.load()
+    d = ImageDraw.Draw(img)
     for y in range(H):
         t = y / H
-        row = tuple(int(c1[i] * (1 - t) + c2[i] * t) for i in range(3))
-        for x in range(0, W):
-            px[x, y] = row
+        d.line([(0, y), (W, y)], fill=tuple(int(c1[i] * (1 - t) + c2[i] * t) for i in range(3)))
     return img
 
 
@@ -48,23 +45,22 @@ def wrap(draw, text, f, maxw):
     return lines
 
 
-def centered(draw, text, f, y, fill, maxw=1560, gap=14):
-    for ln in wrap(draw, text, f, maxw):
-        w = draw.textlength(ln, font=f)
-        draw.text(((W - w) / 2, y), ln, font=f, fill=fill)
+def centered(d, W, text, f, y, fill, maxw, gap=14):
+    for ln in wrap(d, text, f, maxw):
+        d.text(((W - d.textlength(ln, font=f)) / 2, y), ln, font=f, fill=fill)
         y += f.size + gap
     return y
 
 
-def accent_bar(d, acc):
-    d.rectangle([0, 0, 18, H], fill=acc)
-
-
-def render_visual(v: dict, theme: dict, out: Path, base: Path):
+def render_visual(v: dict, theme: dict, out: Path, base: Path, size=(1920, 1080)):
+    W, H = size
+    V = H > W                      # vertical (Shorts)
     acc = hex2rgb(theme.get("accent", "#ffb703"))
+    white, soft = (255, 255, 255), (190, 200, 220)
+    maxw = int(W * (0.84 if V else 0.81))
     t = v["type"]
     if t == "image":
-        src = (base / v["path"]) if not Path(v["path"]).is_absolute() else Path(v["path"])
+        src = Path(v["path"]) if Path(v["path"]).is_absolute() else base / v["path"]
         im = Image.open(src).convert("RGB")
         r = max(W / im.width, H / im.height)
         im = im.resize((int(im.width * r) + 1, int(im.height * r) + 1), Image.LANCZOS)
@@ -72,65 +68,67 @@ def render_visual(v: dict, theme: dict, out: Path, base: Path):
         im = im.crop((l, tp, l + W, tp + H))
         if v.get("caption"):
             d = ImageDraw.Draw(im, "RGBA")
-            d.rectangle([0, H - 150, W, H], fill=(0, 0, 0, 150))
-            centered(d, v["caption"], font(46), H - 125, (255, 255, 255), gap=8)
+            d.rectangle([0, int(H * .62), W, int(H * .62) + 150], fill=(0, 0, 0, 150))
+            centered(d, W, v["caption"], font(46 if not V else 48), int(H * .62) + 25, white, maxw, 8)
         im.save(out)
         return
     if t == "html":
-        html = v.get("html")
-        if not html:
-            html = (base / v["path"]).read_text()
+        html = v.get("html") or (base / v["path"]).read_text()
         tmp = out.with_suffix(".html")
         tmp.write_text(html)
-        js = Path(__file__).with_name("html2png.js")
-        subprocess.run(["node", str(js), str(tmp), str(out)], check=True)
+        subprocess.run(["node", str(Path(__file__).with_name("html2png.js")), str(tmp), str(out), str(W), str(H)], check=True)
         return
-    img = bg(theme)
+    img = bg(theme, W, H)
     d = ImageDraw.Draw(img)
-    accent_bar(d, acc)
-    white, soft = (255, 255, 255), (190, 200, 220)
+    d.rectangle([0, 0, 18, H] if not V else [0, 0, W, 14], fill=acc)
     if t == "title":
-        y = centered(d, v["text"], font(112), 330, white)
+        y = centered(d, W, v["text"], font(112 if not V else 104), int(H * (.30 if not V else .32)), white, maxw)
         if v.get("subtext"):
-            centered(d, v["subtext"], font(52, False), y + 30, acc)
+            centered(d, W, v["subtext"], font(52 if not V else 56, False), y + 30, acc, maxw)
     elif t == "card":
-        y = 150
-        d.text((140, y), v["text"], font=font(84), fill=white)
-        y += 150
-        d.rectangle([140, y, 440, y + 8], fill=acc)
+        x0, y = (140, 150) if not V else (90, 330)
+        hf = font(84 if not V else 72)
+        for ln in wrap(d, v["text"], hf, W - 2 * x0):
+            d.text((x0, y), ln, font=hf, fill=white)
+            y += hf.size + 10
+        y += 20
+        d.rectangle([x0, y, x0 + 300, y + 8], fill=acc)
         y += 60
+        bf = font(58 if not V else 54, False)
         for b in v.get("bullets", []):
-            for i, ln in enumerate(wrap(d, b, font(58, False), 1500)):
-                d.text((200 if i == 0 else 200, y), ("• " if i == 0 else "  ") + ln, font=font(58, False), fill=soft)
-                y += 76
-            y += 22
+            for i, ln in enumerate(wrap(d, b, bf, W - 2 * x0 - 80)):
+                d.text((x0 + 40, y), ("• " if i == 0 else "  ") + ln, font=bf, fill=soft)
+                y += bf.size + 18
+            y += 24
     elif t == "stat":
-        f = font(260)
-        w = d.textlength(v["value"], font=f)
-        d.text(((W - w) / 2, 270), v["value"], font=f, fill=acc)
-        centered(d, v["text"], font(64), 640, white, maxw=1400)
+        f = font(260 if not V else 230)
+        while d.textlength(v["value"], font=f) > W - 340:
+            f = font(f.size - 20)
+        d.text(((W - d.textlength(v["value"], font=f)) / 2, int(H * (.25 if not V else .24))), v["value"], font=f, fill=acc)
+        y = centered(d, W, v["text"], font(64 if not V else 62), int(H * (.59 if not V else .43)), white, maxw)
         if v.get("subtext"):
-            centered(d, v["subtext"], font(40, False), 860, soft)
+            centered(d, W, v["subtext"], font(40, False), y + 30, soft, maxw)
     elif t == "quote":
-        d.text((200, 150), "\u201C", font=font(300), fill=acc)
-        y = centered(d, v["text"], font(74), 360, white, maxw=1450)
+        d.text((200 if not V else 80, 150 if not V else 300), "\u201C", font=font(300), fill=acc)
+        y = centered(d, W, v["text"], font(74 if not V else 66), int(H * (.33 if not V else .30)), white, int(W * .75))
         if v.get("subtext"):
-            centered(d, "— " + v["subtext"], font(48, False), y + 30, acc)
+            centered(d, W, "— " + v["subtext"], font(48, False), y + 30, acc, maxw)
     elif t == "compare":
-        cols = [v["left"], v["right"]]
-        for i, c in enumerate(cols):
-            x0 = 140 + i * 880
+        for i, c in enumerate([v["left"], v["right"]]):
+            box = [140 + i * 880, 180, 140 + i * 880 + 780, 700] if not V else [70, 230 + i * 780, W - 70, 230 + i * 780 + 720]
             ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            ImageDraw.Draw(ov).rounded_rectangle([x0, 180, x0 + 780, 900], 28, fill=(255, 255, 255, 22), outline=acc + (255,), width=4)
+            ImageDraw.Draw(ov).rounded_rectangle(box, 28, fill=(255, 255, 255, 22), outline=acc + (255,), width=4)
             img = Image.alpha_composite(img.convert("RGBA"), ov).convert("RGB")
             d = ImageDraw.Draw(img)
-            d.text((x0 + 50, 220), c["title"], font=font(66), fill=acc)
-            y = 340
+            d.text((box[0] + 50, box[1] + 40), c["title"], font=font(66 if not V else 60), fill=acc)
+            y = box[1] + 150
+            pf = font(46 if not V else 44, False)
             for b in c.get("points", []):
-                for ln in wrap(d, b, font(46, False), 680):
-                    d.text((x0 + 50, y), ln, font=font(46, False), fill=white)
-                    y += 62
-                y += 20
+                for ln in wrap(d, b, pf, box[2] - box[0] - 100):
+                    d.text((box[0] + 50, y), ln, font=pf, fill=white)
+                    y += pf.size + 14
+                y += 16
     if v.get("source_label"):
-        d.text((120, H - 210), "Source: " + v["source_label"], font=font(30, False), fill=(130, 145, 175))
+        sf = font(30 if not V else 28, False)
+        d.text((70, 42), v.get("source_prefix", "Source: ") + v["source_label"], font=sf, fill=(130, 145, 175))
     img.save(out)

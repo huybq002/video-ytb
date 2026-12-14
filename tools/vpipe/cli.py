@@ -9,28 +9,39 @@ def main():
     ap = argparse.ArgumentParser(prog="vpipe")
     ap.add_argument("cmd", choices=["validate", "build", "thumb", "package"])
     ap.add_argument("project")
+    ap.add_argument("--script", default="script.json")
+    ap.add_argument("--lang", default="en")
+    ap.add_argument("--no-subs", action="store_true")
     a = ap.parse_args()
     p = Path(a.project)
-    s = json.loads((p / "script.json").read_text())
+    s = json.loads((p / a.script).read_text())
     if a.cmd == "validate":
         errs = schema.validate(s)
         print("OK" if not errs else "\n".join(errs))
         sys.exit(1 if errs else 0)
     if a.cmd == "build":
-        render.build(p)
+        render.build(p, a.script, a.lang, not a.no_subs)
     theme = s.get("theme") or json.loads(Path("channel/channel.json").read_text()).get("theme", {})
-    if a.cmd in ("thumb", "package"):
+    short = s.get("format") == "9:16"
+    if a.cmd in ("thumb", "package") and not short:
         t = s.get("thumbnail", {})
         for v in ("a", "b"):
-            thumbnail.make(p, theme, t.get(f"text_{v}", t.get("text", s["title"])), t.get("image"), p / f"thumb_{v}.jpg", v)
+            thumbnail.make(p, theme, t.get(f"text_{v}", t.get("text", s["title"])), t.get("image"), p / f"thumb_{v}.jpg", v, t.get("label"), t.get(f"sub_{v}"))
         print("thumbs written")
     if a.cmd == "package":
         src = "\n".join(f"- {u}" for u in s.get("sources", []))
-        cred = "\n".join(f"- {sc['visual']['credit']}" for sc in s["scenes"] if sc["visual"].get("credit"))
-        (p / "upload.md").write_text(
-            f"# {s['title']}\n\n## Description\n{s.get('description', '')}\n\nSources:\n{src}\n\nImage credits:\n{cred}\n\n"
-            f"## Tags\n{', '.join(s.get('tags', []))}\n\n## Disclosure\nAltered/synthetic content: set YES in YouTube Studio if realistic AI visuals/voice are used.\n")
-        print("upload.md written")
+        cred = "\n".join(f"- {sc['visual']['credit']}" for sc in s["scenes"] if sc["visual"].get("credit")) or "- (none: no third-party images used)"
+        funnel = ""
+        if short:
+            funnel = (f"\n## Funnel (do this in Studio)\n- Upload the Short, then set **Related video** = the long video `{s['funnel']['long_slug']}` (Shorts -> long link).\n"
+                      f"- Pinned comment: {s['funnel'].get('pinned_comment', 'Full story with sources: <long video URL>')}\n"
+                      "- Publish the Short 24-48h AFTER the long video (so the link target exists and has data).\n")
+        (p / f"upload_{Path(a.script).stem}.md").write_text(
+            f"# {s['title']}\n(VI) {s.get('title_vi', '')}\n\n## Description (EN)\n{s.get('description', '')}\n\n## Description (VI)\n{s.get('description_vi', '')}\n\n"
+            f"Sources:\n{src}\n\nImage credits:\n{cred}\n\n## Tags\n{', '.join(s.get('tags', []))}\n{funnel}\n"
+            "## Disclosure\nVoice is synthetic (AI TTS). In Studio, answer the 'altered or synthetic content' question honestly: realistic-looking AI footage of real events/people = YES. This video uses only graphics/charts + licensed archive images.\n"
+            "## Opinion flag\nThesis/analysis is the channel's interpretation; facts are sourced in research.md.\n")
+        print("upload md written")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
-"""Narration synthesis. Returns (wav/mp3 path, [(word, start, end), ...]).
-Providers:
-  edge   - Microsoft neural voices via edge-tts (exact word timings). Needs normal internet.
-  piper  - offline; needs voice .onnx (env PIPER_VOICE). Word times are estimated.
+"""Narration synthesis -> (audio path, [(word,start,end)]).
+ edge  : Microsoft neural voices via edge-tts (exact word timings; needs normal internet / WebSocket)
+ piper : offline. Model path from env PIPER_VOICE_<LANG> (e.g. PIPER_VOICE_EN, PIPER_VOICE_VI).
+Env VPIPE_TTS=piper forces piper for every voice (used for offline tests / sandbox).
 """
 import asyncio, os, subprocess, wave, re
 from pathlib import Path
@@ -13,7 +13,7 @@ def duration(path: Path) -> float:
     return float(out.strip())
 
 
-def estimate_words(text: str, dur: float):
+def estimate_words(text, dur):
     toks = text.split()
     w = [max(len(re.sub(r"\W", "", t)), 1) + 2 for t in toks]
     tot, t0, res = sum(w), 0.0, []
@@ -24,12 +24,11 @@ def estimate_words(text: str, dur: float):
     return res
 
 
-async def _edge(text, voice, rate, out: Path):
+async def _edge(text, voice, rate, out):
     import edge_tts
-    com = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
     words = []
     with open(out, "wb") as f:
-        async for ch in com.stream():
+        async for ch in edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary").stream():
             if ch["type"] == "audio":
                 f.write(ch["data"])
             elif ch["type"] == "WordBoundary":
@@ -38,21 +37,22 @@ async def _edge(text, voice, rate, out: Path):
     return words
 
 
-def synth(text: str, out_base: Path, cfg: dict):
-    provider = cfg.get("provider", "edge")
+_PIPER = {}
+
+
+def synth(text, out_base: Path, cfg: dict, lang="en"):
+    provider = "piper" if os.environ.get("VPIPE_TTS") == "piper" else cfg.get("provider", "edge")
     if provider == "edge":
         out = out_base.with_suffix(".mp3")
-        words = asyncio.run(_edge(text, cfg.get("voice", "en-US-AndrewMultilingualNeural"), cfg.get("rate", "+0%"), out))
-        if not words:
-            words = estimate_words(text, duration(out))
-        return out, words
+        words = asyncio.run(_edge(text, cfg["voice"], cfg.get("rate", "+0%"), out))
+        return out, words or estimate_words(text, duration(out))
     if provider == "piper":
         from piper import PiperVoice
-        model = os.environ.get("PIPER_VOICE") or cfg.get("voice")
+        model = os.environ.get(f"PIPER_VOICE_{lang.upper()}") or os.environ.get("PIPER_VOICE")
         if not model or not Path(model).exists():
-            raise SystemExit("piper: set PIPER_VOICE=/path/to/voice.onnx")
+            raise SystemExit(f"piper: set PIPER_VOICE_{lang.upper()}=/path/to/voice.onnx")
+        v = _PIPER.get(model) or _PIPER.setdefault(model, PiperVoice.load(model))
         out = out_base.with_suffix(".wav")
-        v = PiperVoice.load(model)
         with wave.open(str(out), "wb") as wf:
             v.synthesize_wav(text, wf)
         return out, estimate_words(text, duration(out))

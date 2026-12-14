@@ -5,3 +5,4 @@ __pycache__/
 .env
 assets/music/*.mp3
 .claude/hezbit/
+projects/*/out/

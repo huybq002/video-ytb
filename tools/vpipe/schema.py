@@ -30,6 +30,8 @@ def validate(s: dict) -> list[str]:
         words += len(n.split())
         if len(n.split()) > 90:
             err.append(f"{p}: narration >90 words; split it (visuals must change every ~8-12s)")
+        if "vi" in s.get("languages", []) and not sc.get("narration_vi", "").strip():
+            err.append(f"{p}: languages includes 'vi' but narration_vi is empty")
         v = sc.get("visual", {})
         t = v.get("type")
         if t not in VISUALS:
@@ -41,6 +43,14 @@ def validate(s: dict) -> list[str]:
         if t == "image" and not v.get("credit"):
             err.append(f"{p}: image visual needs 'credit' (license/attribution) - no unlicensed images")
     s["_words"] = words
+    if s.get("format") == "9:16":
+        total = sum(len(sc.get("narration", "").split()) for sc in s["scenes"])
+        if total > 140:
+            err.append(f"short narration is {total} words; keep <=140 (~55s)")
+        if not s.get("funnel", {}).get("long_slug"):
+            err.append("short needs funnel.long_slug (the long video it feeds)")
+        if "cta" not in s["scenes"][-1].get("id", ""):
+            err.append("last scene of a short must have id containing 'cta' (funnel to the long video)")
     if not s.get("sources"):
         err.append("'sources' missing: every factual claim must be traceable (list URLs)")
     return err

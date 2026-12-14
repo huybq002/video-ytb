@@ -1,0 +1,32 @@
+# Blockbuster's Real Mistake Wasn't Netflix
+(VI) Sai lầm thật sự của Blockbuster không phải Netflix
+
+## Description (EN)
+Everyone blames Netflix. The numbers say there's more. Full story with sources in the related video.
+
+## Description (VI)
+Ai cũng đổ lỗi cho Netflix. Các con số cho thấy còn nhiều điều hơn. Xem câu chuyện đầy đủ, có nguồn, ở video liên quan.
+
+Sources:
+- https://www.npr.org/2006/01/18/5161527/blockbusters-loss-of-late-fees-cuts-both-ways
+- https://money.cnn.com/2004/12/14/news/midcaps/blockbuster_latefees/index.htm
+- https://www.nbcnews.com/news/amp/wbna6711543
+- https://www.sec.gov/Archives/edgar/data/0001085734/000119312504189685/d10q.htm
+- https://www.sec.gov/Archives/edgar/data/0001085734/000119312504145440/ds4a.htm
+- https://www.nexttv.com/news/blockbusters-famous-netflix-2002-rebuff-that-didnt-happen-says-video-chains-former-ceo
+
+Image credits:
+- (none: no third-party images used)
+
+## Tags
+blockbuster, netflix, business history, shorts
+
+## Funnel (do this in Studio)
+- Upload the Short, then set **Related video** = the long video `why-blockbuster-really-died` (Shorts -> long link).
+- Pinned comment: Full story with every source listed: <paste long video URL>
+- Publish the Short 24-48h AFTER the long video (so the link target exists and has data).
+
+## Disclosure
+Voice is synthetic (AI TTS). In Studio, answer the 'altered or synthetic content' question honestly: realistic-looking AI footage of real events/people = YES. This video uses only graphics/charts + licensed archive images.
+## Opinion flag
+Thesis/analysis is the channel's interpretation; facts are sourced in research.md.

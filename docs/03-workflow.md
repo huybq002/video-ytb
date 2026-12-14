@@ -44,6 +44,14 @@ Visual types: `title{text,subtext}` · `stat{value,text,subtext,source_label}` �
 
 Voice/theme đặt ở `channel/channel.json` (override trong script.json). Cache theo scene: sửa 1 cảnh chỉ render lại cảnh đó.
 
+## B2. Song ngữ EN/VI + Short 9:16 làm "cầu nối" sang video dài
+- `script.json` (dài, 16:9) và `short.json` (Short, 9:16) có chung schema. Mỗi scene có `narration` (EN) + `narration_vi`; `visual.vi{}` ghi đè chữ/HTML trên màn hình cho bản VI.
+- Build 4 biến thể: `build --lang en|vi` × `--script script.json|short.json` → `out/long_en_16x9.mp4`, `long_vi_16x9.mp4`, `short_en_9x16.mp4`, `short_vi_9x16.mp4`.
+  - **EN**: giọng EN + caption EN karaoke + **phụ đề VI** dòng dưới. **VI**: giọng VI + caption VI + visual VI (dùng làm bản lồng tiếng / kênh VI riêng).
+- **Funnel Short → dài** (Short KHÔNG cắt từ video dài; kịch bản riêng): 3 số liệu gây tò mò → cảnh cuối `*_cta` dẫn sang video dài. Trong Studio: đặt **Related video** = video dài + pinned comment (xem `upload_short.md`). Đăng Short 24–48h *sau* video dài.
+- Schema ép: Short ≤140 từ, có `funnel.long_slug`, scene cuối có id chứa `cta`.
+- Lưu ý: `provider: edge` dùng `vi-VN-NamMinhNeural`; Piper chỉ là fallback offline để test.
+
 ## C. Chạy trên máy bạn
 ```bash
 pip install -r requirements.txt && npx playwright install chromium   # html visual

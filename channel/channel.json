@@ -1,11 +1,48 @@
 {
   "name": "TBD Channel",
-  "market": ["US", "UK"],
+  "market": [
+    "US",
+    "UK"
+  ],
   "language": "en",
   "niche": "Business & economic-history case studies (how companies/industries rose, fell, or were mispriced)",
-  "pillars": ["Rise-and-fall company stories", "How a product/industry actually makes money", "Forgotten economic events that explain today"],
-  "banned": ["personalised financial/medical/legal advice", "stock picks or price predictions", "real people's likeness/voice cloning", "unsourced numbers"],
-  "format": {"long_minutes": [8, 12], "shorts_seconds": [35, 55], "uploads_per_week": 3},
-  "voice": {"provider": "edge", "voice": "en-US-AndrewMultilingualNeural", "rate": "+0%"},
-  "theme": {"bg1": "#0b1020", "bg2": "#1b2a4a", "accent": "#ffb703"}
+  "pillars": [
+    "Rise-and-fall company stories",
+    "How a product/industry actually makes money",
+    "Forgotten economic events that explain today"
+  ],
+  "banned": [
+    "personalised financial/medical/legal advice",
+    "stock picks or price predictions",
+    "real people's likeness/voice cloning",
+    "unsourced numbers"
+  ],
+  "format": {
+    "long_minutes": [
+      8,
+      12
+    ],
+    "shorts_seconds": [
+      35,
+      55
+    ],
+    "uploads_per_week": 3
+  },
+  "theme": {
+    "bg1": "#0b1020",
+    "bg2": "#1b2a4a",
+    "accent": "#ffb703"
+  },
+  "voices": {
+    "en": {
+      "provider": "edge",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "rate": "+0%"
+    },
+    "vi": {
+      "provider": "edge",
+      "voice": "vi-VN-NamMinhNeural",
+      "rate": "+0%"
+    }
+  }
 }
