@@ -90,11 +90,11 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "monitor",
-      "tone": "red",
+      "layout": "illus",
+      "art": "threat",
+      "bigsize": 11,
+      "tone_big": "ink",
       "big": "Netflix",
-      "bigsize": 17,
       "caption": "Everyone's answer",
       "vi": {
        "caption": "Câu trả lời của mọi người"
@@ -129,11 +129,11 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "monitor",
-      "tone": "red",
+      "layout": "illus",
+      "art": "half",
+      "bigsize": 8,
+      "tone_big": "red",
       "big": "Half the story",
-      "bigsize": 12,
       "caption": "Netflix was the usual answer",
       "vi": {
        "big": "Nửa câu chuyện",
@@ -235,11 +235,12 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "late",
-      "tone": "red",
-      "big": "~$800M",
+      "layout": "illus",
+      "art": "coinstack",
+      "bigsize": 9,
       "tone_big": "red",
+      "variant": "up",
+      "big": "~$800M",
       "caption": "in late fees, year 2000",
       "sub": "The last year the figure was reported",
       "src": "Source: widely reported estimate; original filing not located",
@@ -311,11 +312,11 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "bag",
-      "tone": "gold",
-      "big": "$905.6M",
+      "layout": "illus",
+      "art": "bag_big",
+      "bigsize": 9,
       "tone_big": "red",
+      "big": "$905.6M",
       "caption": "special payout to shareholders",
       "sub": "$5 per share, including Viacom",
       "src": "Source: Blockbuster Form 10-Q, Q3 2004 (SEC)",
@@ -330,11 +331,11 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "stack",
-      "tone": "gold",
+      "layout": "illus",
+      "art": "door_out",
+      "bigsize": 9,
+      "tone_big": "ink",
       "big": "Out the door",
-      "bigsize": 12,
       "caption": "Almost a billion dollars",
       "vi": {
        "big": "Ra khỏi két",
@@ -353,11 +354,11 @@
      "n": 2,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "bank",
-      "tone": "blue",
+      "layout": "illus",
+      "art": "bank_loan",
+      "bigsize": 9,
+      "tone_big": "ink",
       "big": "Borrowing",
-      "bigsize": 13,
       "caption": "Where the money came from",
       "vi": {
        "big": "Đi vay",
@@ -424,18 +425,16 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "weight",
-      "tone": "red",
-      "big": "~$1.0B",
+      "layout": "illus",
+      "art": "debt_big",
+      "bigsize": 8,
       "tone_big": "red",
+      "big": "~$1.0B",
       "caption": "of debt outstanding, Sept 30, 2004",
       "sub": "$50M revolver + $650M term loans + $300M notes",
-      "src": "Source: Blockbuster Form 10-Q (SEC); total is our sum",
       "vi": {
        "caption": "dư nợ vào ngày 30/9/2004",
-       "sub": "50 triệu vay quay vòng + 650 triệu vay có kỳ hạn + 300 triệu trái phiếu",
-       "src": "Nguồn: Blockbuster Form 10-Q (SEC); tổng do chúng tôi cộng"
+       "sub": "50 triệu vay quay vòng + 650 triệu vay kỳ hạn + 300 triệu trái phiếu"
       }
      }
     },
@@ -501,14 +500,14 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "check",
-      "tone": "teal",
+      "layout": "illus",
+      "art": "thumbs",
+      "bigsize": 9,
+      "tone_big": "teal",
       "big": "Sounds good",
-      "bigsize": 12,
       "caption": "Customer-friendly",
       "vi": {
-       "big": "Nghe thật hay",
+       "big": "Nghe có vẻ tốt",
        "caption": "Thân thiện với khách hàng"
       }
      }
@@ -517,19 +516,17 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "coin",
-      "tone": "gold",
-      "big": "$250-300M",
-      "bigsize": 12.5,
+      "layout": "illus",
+      "art": "coinstack",
+      "bigsize": 8,
       "tone_big": "red",
+      "variant": "down",
+      "big": "$250-300M",
       "caption": "of 2005 income at stake",
       "sub": "The company's own estimate",
-      "src": "Source: CNN Money, Dec 2004",
       "vi": {
        "caption": "thu nhập năm 2005 bị đặt cược",
-       "sub": "Ước tính của chính công ty",
-       "src": "Nguồn: CNN Money, 12/2004"
+       "sub": "Ước tính của chính công ty"
       }
      }
     }
@@ -559,18 +556,17 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "people",
-      "count": 3,
-      "tones": [
-       "red",
-       "blue",
-       "blue"
-      ],
-      "kicker": "Early 2005 · proxy fight",
+      "layout": "illus",
+      "art": "seats",
+      "bigsize": 9,
+      "tone_big": "ink",
+      "big": "3 board seats",
       "caption": "Icahn wins board seats for himself and two others",
+      "sub": "Early 2005 · proxy fight",
       "vi": {
-       "kicker": "Đầu 2005 · cuộc chiến ủy quyền",
-       "caption": "Icahn giành ghế hội đồng cho mình và hai người khác"
+       "big": "3 ghế hội đồng",
+       "caption": "Icahn giành ghế hội đồng cho mình và hai người khác",
+       "sub": "Đầu 2005 · cuộc chiến ủy quyền"
       }
      }
     },
@@ -578,36 +574,17 @@
      "n": 2,
      "visual": {
       "type": "scene",
-      "layout": "list",
-      "title": "What he criticized",
-      "items": [
-       {
-        "icon": "late",
-        "tone": "red",
-        "text": "The end of late fees"
-       },
-       {
-        "icon": "coin",
-        "tone": "gold",
-        "text": "The advertising spend"
-       }
-      ],
-      "note": "Source: Korn Ferry account",
+      "layout": "illus",
+      "art": "critic",
+      "bigsize": 9,
+      "tone_big": "ink",
+      "big": "What he criticized",
+      "caption": "The end of late fees · the advertising spend",
+      "sub": "Source: Korn Ferry account",
       "vi": {
-       "title": "Những điều ông chỉ trích",
-       "items": [
-        {
-         "icon": "late",
-         "tone": "red",
-         "text": "Việc bỏ phí trả muộn"
-        },
-        {
-         "icon": "coin",
-         "tone": "gold",
-         "text": "Chi tiêu quảng cáo"
-        }
-       ],
-       "note": "Nguồn: bài phân tích của Korn Ferry"
+       "big": "Điều ông chỉ trích",
+       "caption": "Việc bỏ phí trả muộn · chi tiêu quảng cáo",
+       "sub": "Nguồn: bài của Korn Ferry"
       }
      }
     }
@@ -738,11 +715,11 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "coin",
-      "tone": "gold",
-      "big": "$320M",
+      "layout": "illus",
+      "art": "auction",
+      "bigsize": 9,
       "tone_big": "red",
+      "big": "$320M",
       "caption": "Dish Network's winning bid, April 2011",
       "src": "Source: NPR, Digital Trends",
       "vi": {
@@ -781,11 +758,11 @@
      "n": 2,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "monitor",
-      "tone": "red",
+      "layout": "illus",
+      "art": "trophy",
+      "bigsize": 9,
+      "tone_big": "ink",
       "big": "Netflix won",
-      "bigsize": 13,
       "caption": "It was the threat. But not the whole story.",
       "vi": {
        "big": "Netflix thắng",
@@ -797,46 +774,17 @@
      "n": 2,
      "visual": {
       "type": "scene",
-      "layout": "list",
-      "title": "A company under attack needs",
-      "items": [
-       {
-        "icon": "coin",
-        "tone": "teal",
-        "text": "Cash"
-       },
-       {
-        "icon": "dvd",
-        "tone": "teal",
-        "text": "Income"
-       },
-       {
-        "icon": "people",
-        "tone": "teal",
-        "text": "A united board"
-       }
-      ],
-      "note": "Blockbuster spent all three first",
+      "layout": "illus",
+      "art": "shield",
+      "bigsize": 7,
+      "tone_big": "teal",
+      "big": "A company under attack needs",
+      "caption": "Cash · income · a united board",
+      "sub": "Blockbuster spent all three first",
       "vi": {
-       "title": "Công ty bị tấn công cần",
-       "items": [
-        {
-         "icon": "coin",
-         "tone": "teal",
-         "text": "Tiền mặt"
-        },
-        {
-         "icon": "dvd",
-         "tone": "teal",
-         "text": "Thu nhập"
-        },
-        {
-         "icon": "people",
-         "tone": "teal",
-         "text": "Hội đồng thống nhất"
-        }
-       ],
-       "note": "Blockbuster đã tiêu cả ba trước"
+       "big": "Công ty bị tấn công cần",
+       "caption": "Tiền mặt · thu nhập · hội đồng thống nhất",
+       "sub": "Blockbuster đã tiêu cả ba trước"
       }
      }
     },
@@ -844,11 +792,11 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "doc",
-      "tone": "blue",
+      "layout": "illus",
+      "art": "magnify",
+      "bigsize": 9,
+      "tone_big": "blue",
       "big": "Our reading",
-      "bigsize": 10,
       "caption": "Based on the filings and reporting in the description",
       "vi": {
        "big": "Cách chúng tôi đọc",
@@ -860,11 +808,11 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "stat",
-      "icon": "x",
-      "tone": "red",
+      "layout": "illus",
+      "art": "fork",
+      "bigsize": 9,
+      "tone_big": "red",
       "big": "Adapt or die?",
-      "bigsize": 10,
       "caption": "Not the whole lesson",
       "vi": {
        "big": "Thích nghi hay chết?",
@@ -876,44 +824,15 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "list",
-      "title": "Be careful with...",
-      "items": [
-       {
-        "icon": "weight",
-        "tone": "red",
-        "text": "What you finance"
-       },
-       {
-        "icon": "late",
-        "tone": "gold",
-        "text": "What you give away"
-       },
-       {
-        "icon": "people",
-        "tone": "blue",
-        "text": "Who you fight with"
-       }
-      ],
+      "layout": "illus",
+      "art": "caution",
+      "bigsize": 8,
+      "tone_big": "red",
+      "big": "Be careful with...",
+      "caption": "What you finance · what you give away · who you fight with",
       "vi": {
-       "title": "Hãy thận trọng với...",
-       "items": [
-        {
-         "icon": "weight",
-         "tone": "red",
-         "text": "Thứ bạn vay nợ để chi trả"
-        },
-        {
-         "icon": "late",
-         "tone": "gold",
-         "text": "Thứ bạn từ bỏ"
-        },
-        {
-         "icon": "people",
-         "tone": "blue",
-         "text": "Người bạn đấu với"
-        }
-       ]
+       "big": "Hãy thận trọng với...",
+       "caption": "Thứ bạn vay nợ · thứ bạn từ bỏ · người bạn đấu với"
       }
      }
     }

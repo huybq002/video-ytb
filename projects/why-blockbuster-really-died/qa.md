@@ -54,3 +54,8 @@ Split each long scene into 2–3 beats of ≤10 s with a changing visual (progre
 - Six composed illustrations (tools/vpipe/illus.py) replace several text slides; all original, no real logos.
 - Competitor study of @nqs.kinhte in docs/05-nqs-kinhte-analysis.md (public metadata and cover frames only).
 - Still Piper EN / unreviewed VI voices; no real photos.
+
+## Re-check: text slides replaced by illustrations (batch 2)
+- ~35 remaining stat/list/quote slides now use composed original SVG art (`tools/vpipe/illus.py`, own work, no third-party images). No figures changed; every number still traces to `script.json.sources`.
+- Rebuilt 4 variants; validate OK; frames reviewed on contact sheets. Not auditioned by ear. EN voice still Piper placeholder (edge-tts blocked in sandbox).
+- By design still data slides: timeline, bars, flows, grids, donut, line chart, maps.
