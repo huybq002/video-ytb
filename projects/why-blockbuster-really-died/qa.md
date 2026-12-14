@@ -27,3 +27,10 @@ Split each long scene into 2–3 beats of ≤10 s with a changing visual (progre
 - Medium-confidence facts (see research.md): ~16% late-fee figure, Icahn's role, peak store count, $1.0–1.47B debt range.
 - Length 4.7 min (below the 8–10 min mid-roll target) because only verified facts were used.
 - Not uploaded or published; human review required.
+
+---
+## Re-check after turn 4 (expanded long video, caption box removed)
+- Long video expanded 16 -> 21 scenes, 50 -> 68 beats, 831 -> 1,045 words (~5.9 min). New facts #16-#21 in research.md; #20 and #21 are Medium confidence (excerpts only) — open the 8-K/10-K and Redbox source before publishing.
+- Longest beat: 8.9 s (EN, Piper) / 9.1 s (VI VieNeu). Re-measure with real edge-tts.
+- Captions: no background box; ink text + cream halo, current word in accent red.
+- Still under the 8-minute mid-roll mark. Minor: a small label can touch the caption on one Short frame (around "offered to sell itself").

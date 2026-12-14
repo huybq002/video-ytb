@@ -24,6 +24,15 @@ Sources:
 - https://www.npr.org/2011/04/07/135199155/dish-network-offers-320-million-for-blockbuster
 - https://www.sec.gov/Archives/edgar/data/0001065280/000119312511040217/d10k.htm
 - https://www.upi.com/Business_News/2003/08/30/Late-fees-key-to-movie-rental-business/16201062257151/
+- https://www.history.com/this-day-in-history/first-blockbuster-store-opens
+- https://www.encyclopedia.com/social-sciences-and-law/economics-business-and-labor/businesses-and-occupations/blockbuster-inc
+- https://www.gsb.stanford.edu/faculty-research/case-studies/netflix
+- https://archive.techdirt.com/articles/20041015/171257.shtml
+- https://about.netflix.com/en/news/netflix-offers-subscribers-the-option-of-instantly-watching-movies-on-their
+- https://www.sec.gov/Archives/edgar/data/0001085734/000119312509073613/d10k.htm
+- https://www.dallasobserver.com/?p=40557843
+- https://www.twice.com/?p=59643
+- https://www.engadget.com/tag/Redbox/page/5/
 
 Image credits:
 - (none: no third-party images used)

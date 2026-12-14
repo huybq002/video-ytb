@@ -23,8 +23,8 @@ def _bgr(h):
     return f"{h[4:6]}{h[2:4]}{h[0:2]}".upper()
 
 
-def build_ass(words, accent="#FFC857", size=(1920, 1080), sub_text=None, dur=None, box="#1B2A41", sub_color="#BFD8FF"):
-    """Light backgrounds: captions sit in a dark rounded-ish box (BorderStyle 3) so they stay readable on cream."""
+def build_ass(words, accent="#D1495B", size=(1920, 1080), sub_text=None, dur=None, ink="#1B2A41", halo="#FBF4E4", sub_color="#5C6B80"):
+    """No background box: dark ink text with a thin cream halo (BorderStyle 1) so it reads on the cream scenes."""
     W, H = size
     V = H > W
     r, g, b = (int(accent.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
@@ -32,11 +32,11 @@ def build_ass(words, accent="#FFC857", size=(1920, 1080), sub_text=None, dur=Non
     mv_main, mv_sub, mlr = (590, 420, 70) if V else (170, 52, 140)
     if not sub_text:
         mv_main = 420 if V else 70
-    bx = _bgr(box)
+    bx = _bgr(halo); fg = _bgr(ink)
     hdr = (f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 0\n\n[V4+ Styles]\n"
            "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
-           f"Style: Default,DejaVu Sans,{main_fs},&H00FFFFFF,&H00FFFFFF,&H00{bx},&H00{bx},-1,0,0,0,100,100,0,0,3,14,0,2,{mlr},{mlr},{mv_main},1\n"
-           f"Style: Sub,DejaVu Sans,{sub_fs},&H00{_bgr(sub_color)},&H00{_bgr(sub_color)},&H00{bx},&H00{bx},0,0,0,0,100,100,0,0,3,10,0,2,{mlr},{mlr},{mv_sub},1\n\n"
+           f"Style: Default,DejaVu Sans,{main_fs},&H00{fg},&H00{fg},&H00{bx},&H00{bx},-1,0,0,0,100,100,0,0,1,5,1,2,{mlr},{mlr},{mv_main},1\n"
+           f"Style: Sub,DejaVu Sans,{sub_fs},&H00{_bgr(sub_color)},&H00{_bgr(sub_color)},&H00{bx},&H00{bx},-1,0,0,0,100,100,0,0,1,4,0,2,{mlr},{mlr},{mv_sub},1\n\n"
            "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
     ev, i = [], 0
     starts = [w[1] for w in words]
@@ -50,7 +50,7 @@ def build_ass(words, accent="#FFC857", size=(1920, 1080), sub_text=None, dur=Non
         nxt = starts[i] if i < len(words) else 1e9
         for j, (w, s, e) in enumerate(chunk):
             end = chunk[j + 1][1] if j + 1 < len(chunk) else min(e + 0.15, nxt)
-            txt = " ".join((f"{{\\c&H{b:02X}{g:02X}{r:02X}&}}{x}{{\\c&HFFFFFF&}}" if n == j else x) for n, (x, _, _) in enumerate(chunk))
+            txt = " ".join((f"{{\\c&H{b:02X}{g:02X}{r:02X}&}}{x}{{\\c&H{fg}&}}" if n == j else x) for n, (x, _, _) in enumerate(chunk))
             ev.append(f"Dialogue: 0,{_t(s)},{_t(end)},Default,,0,0,0,,{txt}")
     if sub_text:
         for p, s, e in split_sentences(sub_text, dur or words[-1][2]):

@@ -143,7 +143,7 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
         if p.get("cached"):
             print(f"[{stem}.{lang}:{p['sid']}] cached")
             continue
-        (work / f"{p['sid']}.ass").write_text(captions.build_ass(p["words"], theme.get("cap_hi", "#FFC857"), size, p["sub"], p["adur"]))
+        (work / f"{p['sid']}.ass").write_text(captions.build_ass(p["words"], theme.get("accent", "#D1495B"), size, p["sub"], p["adur"], ink=theme.get("ink", "#1B2A41"), halo=theme.get("bg1", "#FBF4E4"), sub_color=theme.get("muted", "#5C6B80")))
         inputs, chains = [], []
         for k, (png, d) in enumerate(zip(p["pngs"], p["bdur"])):
             inputs += ["-i", png.name]
