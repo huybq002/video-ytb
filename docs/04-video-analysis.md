@@ -40,3 +40,12 @@ Phân tích dựa trên khung hình thật của `why-blockbuster-really-died` (
 ## Rủi ro cần theo dõi với Short dài
 1. **Cannibalization:** nếu Short đã kể trọn câu chuyện, người xem có thể không cần xem video dài. Cách giảm: Short giữ kết luận và con số chính nhưng bỏ chi tiết (Total Access, Redbox, streaming 2007, các nguồn phụ) để video dài vẫn có giá trị riêng. Theo dõi tỉ lệ bấm "Related video" và retention của Short trong 7 ngày đầu; nếu CTR sang video dài thấp, quay lại `short_teaser.json`.
 2. Short >60 s thường giữ chân thấp hơn; cần xem biểu đồ retention ở Studio để cắt bớt cảnh ít người xem.
+
+---
+## Cập nhật lần 3 (âm thanh + chuyển cảnh)
+- **Nhạc nền (tự tạo, không cần credit):** `tools/vpipe/audiofx.py` sinh bằng numpy hai bed nhạc gốc, lưu ở `assets/audio/`: `bed_story.wav` (Am–F–C–G, ~82 BPM, pad ấm + pluck thưa, dùng cho video kể chuyện) và `bed_upbeat.wav` (~104 BPM, nhẹ nhàng hơn, cho video `casual`). Bed lặp liền mạch; không dùng nhạc bên thứ ba nên không dính Content ID.
+- **Ducking:** nhạc nền tự giảm khi có giọng đọc (`sidechaincompress`), cộng limiter. Độ lớn tổng khoảng −17 LUFS.
+- **SFX:** whoosh + "pop" nhẹ ở mỗi lần đổi beat, whoosh lớn hơn khi sang cảnh mới (`sfx_track`).
+- **Chuyển cảnh:** crossfade 0,3 s giữa các beat trong cùng cảnh, xen kẽ `fade / smoothleft / smoothup / wipeleft` (`XF_KINDS` trong `render.py`).
+- Tắt/chọn: trong `script.json` đặt `"audio": false` để không có nhạc, hoặc `"music": "story" | "upbeat"` để chọn bed, hoặc đường dẫn file nhạc riêng (kèm credit).
+- Chưa làm: nhạc theo cảm xúc từng cảnh, SFX riêng cho số liệu lớn, intro/outro nhận diện kênh. Do chưa nghe được âm thanh trong sandbox, mức nhạc/SFX mới được kiểm bằng đo LUFS, chưa kiểm bằng tai.

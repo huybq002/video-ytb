@@ -7,7 +7,9 @@ from pathlib import Path
 from . import tts, visuals, captions, schema
 
 PAD, FPS = 0.45, 30
-CODE_V = hashlib.md5(b"".join((Path(__file__).parent / f).read_bytes() for f in ("scenes.py", "icons.py", "visuals.py", "captions.py"))).hexdigest()[:8]
+CODE_V = hashlib.md5(b"".join((Path(__file__).parent / f).read_bytes() for f in ("scenes.py", "icons.py", "visuals.py", "captions.py")) + b"xfade1").hexdigest()[:8]
+XF = 0.3  # beat-to-beat dissolve seconds
+XF_KINDS = ["fade", "smoothleft", "fade", "smoothup", "fade", "wipeleft"]
 
 
 def channel():
@@ -151,11 +153,22 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
             continue
         (work / f"{p['sid']}.ass").write_text(captions.build_ass(p["words"], theme.get("accent", "#D1495B"), size, p["sub"], p["adur"], ink=theme.get("ink", "#1B2A41"), halo=theme.get("bg1", "#FBF4E4"), sub_color=theme.get("muted", "#5C6B80")))
         inputs, chains = [], []
+        n = len(p["pngs"])
         for k, (png, d) in enumerate(zip(p["pngs"], p["bdur"])):
             inputs += ["-i", png.name]
-            chains.append(f"[{k}:v]{kb(k, max(int(round(d * FPS)), 2), size)}[v{k}]")
-        n = len(p["pngs"])
-        fc = ";".join(chains) + ";" + "".join(f"[v{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=0,ass={p['sid']}.ass,format=yuv420p[v];[{n}:a]apad=pad_dur={PAD},aresample=48000[a]"
+            dd = d + (XF if k < n - 1 else 0)  # extend by the overlap so total length is unchanged
+            chains.append(f"[{k}:v]{kb(k, max(int(round(dd * FPS)), 2), size)},format=yuv420p,setsar=1[v{k}]")
+        if n == 1:
+            vc = "[v0]null[vx]"
+        else:
+            parts, cur, acc = [], "v0", 0.0
+            for k in range(1, n):
+                acc += p["bdur"][k - 1]
+                kind = XF_KINDS[(k + len(p["sid"]) + int(p["sid"][1:3] or 0)) % len(XF_KINDS)]
+                parts.append(f"[{cur}][v{k}]xfade=transition={kind}:duration={XF}:offset={acc - 0.0:.3f}[x{k}]")
+                cur = f"x{k}"
+            vc = ";".join(parts) + f";[{cur}]null[vx]"
+        fc = ";".join(chains) + ";" + vc + f";[vx]ass={p['sid']}.ass,format=yuv420p[v];[{n}:a]apad=pad_dur={PAD},aresample=48000[a]"
         r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", p["audio"].name, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
                             "-t", f"{p['dur']:.3f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "192k", out.name],
                            cwd=work, capture_output=True, text=True)
@@ -167,7 +180,24 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
     (project / "out").mkdir(exist_ok=True)
     final = project / "out" / f"{'long' if stem == 'script' else stem}_{lang}_{aspect}.mp4"
     music = s.get("music") or ""
-    if music and (project / music).exists():
+    if music in ("auto", "story", "upbeat") or (not music and s.get("audio", True)):
+        from . import audiofx
+        style = music if music in ("story", "upbeat") else ("upbeat" if s.get("voice_style") == "casual" else "story")
+        bed = audiofx.ROOT / f"bed_{style}.wav"
+        if not bed.exists():
+            audiofx.gen_bed(style)
+        ev, tcur = [], 0.0
+        for p in plans:
+            ev.append((tcur, "scene"))
+            acc = 0.0
+            for d in p["bdur"][:-1]:
+                acc += d
+                ev.append((tcur + acc, "beat"))
+            tcur += p["dur"]
+        sfx = audiofx.sfx_track(ev, total, work / "sfx.wav")
+        audiofx.mix_final(work / "joined.mp4", bed, sfx, final)
+        print(f"[audio] bed={style} sfx_events={len(ev)}")
+    elif music and (project / music).exists():
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(work / "joined.mp4"), "-stream_loop", "-1", "-i", str(project / music),
                         "-filter_complex", "[1:a]volume=0.10[m];[0:a][m]amix=inputs=2:duration=first:dropout_transition=3[a]",
                         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", str(final)], check=True)

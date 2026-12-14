@@ -41,3 +41,9 @@ Split each long scene into 2–3 beats of ≤10 s with a changing visual (progre
 - Narration reuses long-video scenes already sourced; no new facts. Short has the CTA scene and funnel instructions in `upload_short.md`.
 - Risk: the Short may cannibalise the long video (see docs/04-video-analysis.md). Watch Studio retention/CTR.
 - Short EN audio = Piper (edge-tts unavailable here); VI = Thanh Binh (VieNeu), unreviewed by ear.
+
+---
+## Re-check after turn 6 (audio + transitions)
+- Music beds and SFX are original procedural audio (own work, no credit needed). Not auditioned by ear in the sandbox; only loudness/peaks measured.
+- Beat crossfades 0.3 s; the new image lands up to ~0.3 s after the narration boundary (offset = boundary). Minor.
+- If any third-party music is added later, it needs a credit in the upload description.
