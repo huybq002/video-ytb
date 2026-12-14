@@ -1,41 +1,27 @@
-"""Thumbnail 1280x720: big 2-4 word hook + optional image. Always make 2 variants for A/B."""
-import json
+"""Thumbnail 1280x720 (light/cream, illustrated). Rendered via HTML+Playwright. Make 2 variants for A/B."""
+import json, subprocess
 from pathlib import Path
-from PIL import Image, ImageDraw
-from .visuals import font, hex2rgb, wrap
+from .icons import svg
+from .scenes import CSS, TONE
 
 
-def make(project: Path, theme: dict, text: str, image: str | None, out: Path, variant="a", label=None, sub=None):
-    W, H = 1280, 720
-    c1, c2 = hex2rgb(theme.get("bg1", "#0b1020")), hex2rgb(theme.get("bg2", "#1b2a4a"))
-    img = Image.new("RGB", (W, H), c1)
-    d = ImageDraw.Draw(img)
-    for y in range(H):
-        t = y / H
-        d.line([(0, y), (W, y)], fill=tuple(int(c1[i] * (1 - t) + c2[i] * t) for i in range(3)))
-    if image and (project / image).exists():
-        im = Image.open(project / image).convert("RGB")
-        r = max(W / im.width, H / im.height)
-        im = im.resize((int(im.width * r) + 1, int(im.height * r) + 1))
-        im = im.crop((0, 0, W, H))
-        img = Image.blend(im, img, 0.45 if variant == "a" else 0.3)
-        d = ImageDraw.Draw(img)
-    f = font(200 if len(text) < 14 else 150)
-    acc = hex2rgb(theme.get("accent", "#ffb703"))
-    lines = wrap(d, text.upper(), f, 1100)
-    total = len(lines) * (f.size + 10)
-    y = (H - total) // 2 - 10
-    for ln in lines:
-        for dx, dy in [(-6, 0), (6, 0), (0, -6), (0, 6), (7, 7)]:
-            d.text((90 + dx, y + dy), ln, font=f, fill=(0, 0, 0))
-        d.text((90, y), ln, font=f, fill=acc if variant == "a" else (255, 255, 255))
-        y += f.size + 10
-    if label:   # top pill, e.g. the subject name
-        lf = font(54)
-        w = d.textlength(label.upper(), font=lf)
-        d.rounded_rectangle([90, 50, 90 + w + 60, 50 + 90], 18, fill=(220, 38, 38))
-        d.text((120, 50 + 14), label.upper(), font=lf, fill=(255, 255, 255))
-    if sub:     # bottom strip
-        d.rectangle([0, H - 120, W, H], fill=(0, 0, 0))
-        d.text((90, H - 100), sub, font=font(62, False), fill=(255, 255, 255))
-    img.save(out, quality=92)
+def make(project: Path, theme: dict, text: str, image, out: Path, variant="a", label=None, sub=None, icon=None, tone="red"):
+    words = text.upper().split()
+    hl = " ".join(words[-1:])
+    head = " ".join(words[:-1])
+    pic = svg(icon or ("store" if variant == "a" else "bag"), TONE["blue" if variant == "a" else "gold"])
+    badge = svg("closed" if variant == "a" else "down", TONE["red"])
+    html = f"""<!doctype html><html><head><meta charset=utf-8><style>{CSS}
+.t{{position:absolute;left:5vmin;top:20vmin;font-size:15vmin;font-weight:900;line-height:1.02;max-width:100vmin}} .t span{{color:var(--red)}}
+.pill{{position:absolute;left:5vmin;top:4vmin;background:var(--ink);color:#fff;font-size:5vmin;font-weight:800;padding:1vmin 3vmin;border-radius:3vmin}}
+.sub{{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:#fff;font-size:5.4vmin;padding:2vmin 5vmin;text-align:left;max-width:none}}
+.pic{{position:absolute;right:3vmin;top:12vmin;width:68vmin;height:68vmin}} .badge{{position:absolute;right:2vmin;top:6vmin;width:30vmin;height:30vmin;transform:rotate(8deg)}}</style></head><body>
+{f'<div class=pill>{label.upper()}</div>' if label else ''}<div class=t>{head} <span>{hl}</span></div><div class=pic>{pic}</div><div class=badge>{badge}</div>
+{f'<div class=sub>{sub}</div>' if sub else ''}</body></html>"""
+    h = out.with_suffix(".html")
+    h.write_text(html)
+    subprocess.run(["node", str(Path(__file__).with_name("html2png.js")), str(h), str(out.with_suffix(".png")), "1280", "720"], check=True)
+    from PIL import Image
+    Image.open(out.with_suffix(".png")).convert("RGB").save(out, quality=92)
+    out.with_suffix(".png").unlink()
+    h.unlink()

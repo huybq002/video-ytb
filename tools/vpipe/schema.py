@@ -1,7 +1,19 @@
 """script.json validation. Keep strict: fail early, with messages Claude Code can act on."""
 import re
 
-VISUALS = {"title", "card", "stat", "quote", "image", "html", "compare"}
+VISUALS = {"title", "card", "stat", "quote", "image", "html", "compare", "scene"}
+
+
+def _check_visual(err, p, v):
+    t = v.get("type")
+    if t not in VISUALS:
+        err.append(f"{p}: visual.type must be one of {sorted(VISUALS)}")
+    if t == "image" and not v.get("path"):
+        err.append(f"{p}: image visual needs 'path'")
+    if t == "image" and not v.get("credit"):
+        err.append(f"{p}: image visual needs 'credit' (license/attribution) - no unlicensed images")
+    if t == "scene" and not v.get("layout"):
+        err.append(f"{p}: scene visual needs 'layout'")
 
 
 def validate(s: dict) -> list[str]:
@@ -32,16 +44,10 @@ def validate(s: dict) -> list[str]:
             err.append(f"{p}: narration >90 words; split it (visuals must change every ~8-12s)")
         if "vi" in s.get("languages", []) and not sc.get("narration_vi", "").strip():
             err.append(f"{p}: languages includes 'vi' but narration_vi is empty")
-        v = sc.get("visual", {})
-        t = v.get("type")
-        if t not in VISUALS:
-            err.append(f"{p}: visual.type must be one of {sorted(VISUALS)}")
-        if t == "image" and not v.get("path"):
-            err.append(f"{p}: image visual needs 'path'")
-        if t == "html" and not (v.get("path") or v.get("html")):
-            err.append(f"{p}: html visual needs 'path' or 'html'")
-        if t == "image" and not v.get("credit"):
-            err.append(f"{p}: image visual needs 'credit' (license/attribution) - no unlicensed images")
+        for bi, b in enumerate(sc.get("beats") or [{"visual": sc.get("visual", {})}]):
+            _check_visual(err, f"{p}.beat[{bi}]", b.get("visual", {}))
+        if len(n.split()) > 32 and len(sc.get("beats") or []) < 2:
+            err.append(f"{p}: >32 words on one visual (~12s+). Give it >=2 beats so the picture changes (retention rule)")
     s["_words"] = words
     if s.get("format") == "9:16":
         total = sum(len(sc.get("narration", "").split()) for sc in s["scenes"])

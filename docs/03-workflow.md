@@ -52,6 +52,12 @@ Voice/theme đặt ở `channel/channel.json` (override trong script.json). Cach
 - Schema ép: Short ≤140 từ, có `funnel.long_slug`, scene cuối có id chứa `cta`.
 - Lưu ý: `provider: edge` dùng `vi-VN-NamMinhNeural`; Piper chỉ là fallback offline để test.
 
+## B3. Visual: minh họa thay vì chữ (nền kem)
+- Visual mặc định là `{"type":"scene","layout":...}` (xem `tools/vpipe/scenes.py`): `title, stat, grid (pictogram: 1 icon = N đơn vị), flow (sơ đồ nút → nút), bars, versus, donut, people, quote, timeline, list`. Icon là SVG tự vẽ (`icons.py`: store, dvd, late, coin, bag, weight, people, tower, monitor, closed...), không dùng logo/thương hiệu/người thật.
+- **Beats**: mỗi scene có `beats:[{n: trọng số, visual}]`; hình đổi ở ranh giới câu → không cảnh nào > ~10s trên 1 hình (schema bắt buộc ≥2 beats nếu >32 từ).
+- Theme nền kem: `channel/channel.json → theme`. Caption nền tối cho dễ đọc trên nền sáng.
+- Ảnh thật (archival) vẫn dùng `type:image` + `credit` (tools/assets.py, cần mạng Wikimedia).
+
 ## C. Chạy trên máy bạn
 ```bash
 pip install -r requirements.txt && npx playwright install chromium   # html visual

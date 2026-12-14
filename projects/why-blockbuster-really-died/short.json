@@ -25,85 +25,223 @@
   "https://www.nbcnews.com/news/amp/wbna6711543",
   "https://www.sec.gov/Archives/edgar/data/0001085734/000119312504189685/d10q.htm",
   "https://www.sec.gov/Archives/edgar/data/0001085734/000119312504145440/ds4a.htm",
-  "https://www.nexttv.com/news/blockbusters-famous-netflix-2002-rebuff-that-didnt-happen-says-video-chains-former-ceo"
+  "https://www.nexttv.com/news/blockbusters-famous-netflix-2002-rebuff-that-didnt-happen-says-video-chains-former-ceo",
+  "https://fortune.com/2023/04/14/netflix-cofounder-marc-randolph-recalls-blockbuster-rejecting-chance-to-buy-it/",
+  "https://newsweek.com/fact-check-did-blockbuster-turn-downchance-buy-netflix-50-million-1575557"
  ],
  "scenes": [
   {
    "id": "c01",
    "narration": "Blockbuster had about nine thousand one hundred stores in two thousand four. Six years later, it was bankrupt. Everyone blames Netflix. That's only half the story.",
    "narration_vi": "Năm hai nghìn không trăm linh bốn, Blockbuster có khoảng chín nghìn một trăm cửa hàng. Sáu năm sau, hãng phá sản. Ai cũng đổ lỗi cho Netflix. Nhưng đó mới chỉ là một nửa câu chuyện.",
-   "visual": {
-    "type": "stat",
-    "value": "9,100",
-    "text": "stores in 2004. Bankrupt by 2010.",
-    "vi": {
-     "text": "cửa hàng năm 2004. Phá sản năm 2010."
+   "beats": [
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "grid",
+      "icon": "store",
+      "total": 91,
+      "lit": 91,
+      "cols": 13,
+      "cell": 6.6,
+      "big": "9,100",
+      "bigsize": 14,
+      "caption": "stores in 2004",
+      "vi": {
+       "caption": "cửa hàng năm 2004"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "closed",
+      "tone": "red",
+      "big": "2010",
+      "tone_big": "red",
+      "caption": "Bankrupt",
+      "vi": {
+       "caption": "Phá sản"
+      }
+     }
+    },
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "monitor",
+      "tone": "red",
+      "big": "Netflix",
+      "bigsize": 15,
+      "caption": "Only half the story",
+      "vi": {
+       "caption": "Chỉ là một nửa câu chuyện"
+      }
+     }
     }
-   }
+   ]
   },
   {
    "id": "c02",
    "narration": "Around two thousand, Netflix offered to sell itself to Blockbuster for fifty million dollars. Blockbuster said no.",
    "narration_vi": "Khoảng năm hai nghìn, Netflix chào bán chính mình cho Blockbuster với giá năm mươi triệu đô la. Blockbuster từ chối.",
-   "visual": {
-    "type": "stat",
-    "value": "$50M",
-    "text": "Netflix's asking price",
-    "subtext": "Offer disputed in detail",
-    "vi": {
-     "text": "Giá Netflix chào bán",
-     "subtext": "Chi tiết vụ chào bán còn tranh cãi"
+   "beats": [
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "flow",
+      "kicker": "Around the year 2000",
+      "nodes": [
+       {
+        "icon": "monitor",
+        "tone": "red",
+        "value": "$50M",
+        "label": "Netflix's asking price"
+       },
+       {
+        "icon": "store",
+        "tone": "blue",
+        "value": "No",
+        "label": "Blockbuster"
+       }
+      ],
+      "sub": "Details of the meeting are disputed",
+      "vi": {
+       "kicker": "Khoảng năm 2000",
+       "nodes": [
+        {
+         "icon": "monitor",
+         "tone": "red",
+         "value": "$50M",
+         "label": "Giá Netflix chào bán"
+        },
+        {
+         "icon": "store",
+         "tone": "blue",
+         "value": "Từ chối",
+         "label": "Blockbuster"
+        }
+       ],
+       "sub": "Chi tiết cuộc gặp còn tranh cãi"
+      }
+     }
     }
-   }
+   ]
   },
   {
    "id": "c03",
    "narration": "But the real damage started in two thousand four. Blockbuster paid shareholders about nine hundred five million dollars, funded by new debt.",
    "narration_vi": "Nhưng thiệt hại thật sự bắt đầu từ năm hai nghìn không trăm linh bốn. Blockbuster chi cho cổ đông khoảng chín trăm linh năm triệu đô la, bằng nợ vay mới.",
-   "visual": {
-    "type": "stat",
-    "value": "$905.6M",
-    "text": "paid out in Sept 2004, funded by debt",
-    "vi": {
-     "text": "chi trả tháng 9/2004, bằng nợ vay"
+   "beats": [
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "flow",
+      "kicker": "September 2004",
+      "nodes": [
+       {
+        "icon": "weight",
+        "tone": "red",
+        "label": "New debt"
+       },
+       {
+        "icon": "bag",
+        "tone": "gold",
+        "value": "$905.6M",
+        "label": "Paid to shareholders"
+       }
+      ],
+      "vi": {
+       "kicker": "Tháng 9/2004",
+       "nodes": [
+        {
+         "icon": "weight",
+         "tone": "red",
+         "label": "Nợ vay mới"
+        },
+        {
+         "icon": "bag",
+         "tone": "gold",
+         "value": "$905.6M",
+         "label": "Chi cho cổ đông"
+        }
+       ]
+      }
+     }
     }
-   }
+   ]
   },
   {
    "id": "c04",
    "narration": "Then it gave up roughly four hundred million dollars in late fees. Then the board went to war.",
    "narration_vi": "Rồi hãng từ bỏ khoảng bốn trăm triệu đô la phí trả muộn. Rồi hội đồng quản trị lao vào cuộc đấu đá.",
-   "visual": {
-    "type": "card",
-    "text": "What came next",
-    "bullets": [
-     "Late fees dropped",
-     "About $400M given up",
-     "A boardroom war"
-    ],
-    "vi": {
-     "text": "Điều xảy ra tiếp theo",
-     "bullets": [
-      "Bỏ phí trả muộn",
-      "Từ bỏ khoảng 400 triệu USD",
-      "Cuộc chiến phòng họp"
-     ]
+   "beats": [
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "list",
+      "title": "What came next",
+      "items": [
+       {
+        "icon": "late",
+        "tone": "red",
+        "text": "Late fees dropped: ~$400M given up"
+       },
+       {
+        "icon": "people",
+        "tone": "blue",
+        "text": "A boardroom war"
+       }
+      ],
+      "vi": {
+       "title": "Điều xảy ra tiếp theo",
+       "items": [
+        {
+         "icon": "late",
+         "tone": "red",
+         "text": "Bỏ phí trả muộn: từ bỏ ~400 triệu USD"
+        },
+        {
+         "icon": "people",
+         "tone": "blue",
+         "text": "Cuộc chiến phòng họp"
+        }
+       ]
+      }
+     }
     }
-   }
+   ]
   },
   {
    "id": "c05_cta",
    "narration": "The full story, with every number sourced, is in our latest video. Tap the related video above.",
    "narration_vi": "Toàn bộ câu chuyện, mọi con số đều có nguồn, nằm trong video mới nhất của kênh. Hãy bấm vào video liên quan ở phía trên.",
-   "visual": {
-    "type": "title",
-    "text": "Full story ↑",
-    "subtext": "Watch the full video",
-    "vi": {
-     "text": "Câu chuyện đầy đủ ↑",
-     "subtext": "Xem video đầy đủ"
+   "beats": [
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "title",
+      "icon": "monitor",
+      "tone": "red",
+      "kicker": "Watch next",
+      "title": "Full story ↑",
+      "sub": "Every number sourced",
+      "vi": {
+       "kicker": "Xem tiếp",
+       "title": "Câu chuyện đầy đủ ↑",
+       "sub": "Mọi con số đều có nguồn"
+      }
+     }
     }
-   }
+   ]
   }
  ]
 }

@@ -16,3 +16,7 @@ Niche, rules and voice live in `channel/channel.json`. Read `docs/` for research
 - Each video needs its own thesis/angle; vary visual types and structure — mass-produced sameness loses monetization.
 - Do not upload or publish anything; a human does the final review/upload.
 - Keep narration scenes ≤90 words; hook in the first 15 seconds; no filler intros.
+
+## Voices & look
+- EN narration: edge-tts. VI narration: VieNeu (preset voices only; never clone a real person). Offline test: `VPIPE_TTS_EN=piper PIPER_VOICE_EN=...`.
+- Visuals are illustrated scenes on a cream background (see `tools/vpipe/scenes.py`); prefer diagrams/pictograms over text slides; use `beats` so the picture changes every sentence or two.

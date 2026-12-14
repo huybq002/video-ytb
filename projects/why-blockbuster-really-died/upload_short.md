@@ -14,6 +14,8 @@ Sources:
 - https://www.sec.gov/Archives/edgar/data/0001085734/000119312504189685/d10q.htm
 - https://www.sec.gov/Archives/edgar/data/0001085734/000119312504145440/ds4a.htm
 - https://www.nexttv.com/news/blockbusters-famous-netflix-2002-rebuff-that-didnt-happen-says-video-chains-former-ceo
+- https://fortune.com/2023/04/14/netflix-cofounder-marc-randolph-recalls-blockbuster-rejecting-chance-to-buy-it/
+- https://newsweek.com/fact-check-did-blockbuster-turn-downchance-buy-netflix-50-million-1575557
 
 Image credits:
 - (none: no third-party images used)

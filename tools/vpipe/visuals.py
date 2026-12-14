@@ -52,11 +52,22 @@ def centered(d, W, text, f, y, fill, maxw, gap=14):
     return y
 
 
+def prepare(v: dict, theme: dict, out: Path, base: Path, size=(1920, 1080)):
+    """Returns HTML text if this visual must be screenshotted by Playwright (caller batches), else renders PNG now and returns None."""
+    if v["type"] == "scene":
+        from .scenes import render_html
+        return render_html(v)
+    if v["type"] == "html":
+        return v.get("html") or (base / v["path"]).read_text()
+    render_visual(v, theme, out, base, size)
+    return None
+
+
 def render_visual(v: dict, theme: dict, out: Path, base: Path, size=(1920, 1080)):
     W, H = size
     V = H > W                      # vertical (Shorts)
     acc = hex2rgb(theme.get("accent", "#ffb703"))
-    white, soft = (255, 255, 255), (190, 200, 220)
+    white, soft = hex2rgb(theme.get("ink", "#FFFFFF")), hex2rgb(theme.get("muted", "#BEC8DC"))
     maxw = int(W * (0.84 if V else 0.81))
     t = v["type"]
     if t == "image":

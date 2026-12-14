@@ -1,10 +1,13 @@
 """script json -> MP4. One call = one (script, language) variant.
-Variants: long.en (EN voice + VI subtitles), long.vi (VI voice, VI captions, visual.vi overrides), same for short (9:16)."""
-import json, subprocess, sys, shutil
+A scene = one narration clip + 1..n visual *beats* (each beat covers whole sentences, so the picture changes at sentence boundaries).
+  scene: {"id","narration","narration_vi","beats":[{"n": sentences, "visual": {...}}]}   (or legacy "visual")
+Visual `vi:{}` overrides apply to the VI variant. Playwright is launched once per variant (batched)."""
+import json, re, subprocess, sys, shutil, hashlib
 from pathlib import Path
 from . import tts, visuals, captions, schema
 
 PAD, FPS = 0.45, 30
+CODE_V = hashlib.md5(b"".join((Path(__file__).parent / f).read_bytes() for f in ("scenes.py", "icons.py", "visuals.py", "captions.py"))).hexdigest()[:8]
 
 
 def channel():
@@ -19,12 +22,50 @@ def load(project: Path, script_file: str):
     return s
 
 
-def ken_burns(i, dur, size):
+def sentences(text):
+    return [p for p in re.split(r"(?<=[.!?…])\s+", text.strip()) if p]
+
+
+def beat_times(text, words, dur, weights):
+    """Beat durations. `weights` = relative share of the narration per beat; each boundary snaps to the nearest sentence end,
+    so the picture changes at natural pauses (works for EN and VI even if sentence counts differ)."""
+    k = len(weights)
+    sents = sentences(text)
+    tot_w = sum(weights)
+    if k == 1:
+        return [dur]
+    if len(sents) < k:
+        return [dur * w / tot_w for w in weights]
+    sw = [len(x.split()) for x in sents]
+    wc, tw = sum(sw), len(words)
+    if tot_w == len(sents):                    # exact mode: weights are sentence counts per beat
+        j, ends = 0, []
+        for w in weights[:-1]:
+            j += w
+            idx = min(max(round(sum(sw[:j]) / wc * tw) - 1, 0), tw - 1)
+            ends.append(max(words[idx][2] + 0.12, (ends[-1] if ends else 0) + 1.2))
+        ends.append(dur)
+        starts = [0.0] + ends[:-1]
+        return [max(e - s_, 0.8) for s_, e in zip(starts, ends)]
+    cumw = [sum(sw[:j + 1]) for j in range(len(sw))]
+    tgt, last, ends = 0.0, 0, []
+    for i in range(k - 1):
+        tgt += weights[i] / tot_w
+        cand = range(last, len(sents) - (k - 1 - i))            # index of the last sentence of beat i
+        j = min(cand, key=lambda j: abs(cumw[j] / wc - tgt))
+        last = j + 1
+        idx = min(max(round(cumw[j] / wc * tw) - 1, 0), tw - 1)
+        ends.append(max(words[idx][2] + 0.12, (ends[-1] if ends else 0) + 1.2))
+    ends.append(dur)
+    starts = [0.0] + ends[:-1]
+    return [max(e - s_, 0.8) for s_, e in zip(starts, ends)]
+
+
+def kb(i, frames, size):
     W, H = size
-    frames = int(dur * FPS) + 1
-    z = ["zoompan=z='min(zoom+0.0002,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'",
-         "zoompan=z='if(eq(on,1),1.06,max(zoom-0.0002,1.0))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"][i % 2]
-    return f"scale={W * 2}:-1,{z}:d={frames}:s={W}x{H}:fps={FPS}"
+    z = ["zoompan=z='min(zoom+0.00012,1.035)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'",
+         "zoompan=z='if(eq(on,1),1.035,max(zoom-0.00012,1.0))':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"][i % 2]
+    return f"scale={W * 2}:-1,{z}:d={frames}:s={W}x{H}:fps={FPS},setsar=1"
 
 
 def build(project: Path, script_file="script.json", lang="en", subs=True):
@@ -37,52 +78,96 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
     voice = (s.get("voices") or ch.get("voices", {})).get(lang) or sys.exit(f"no voice configured for '{lang}'")
     work = project / "build" / f"{stem}_{lang}"
     work.mkdir(parents=True, exist_ok=True)
-    clips, total = [], 0.0
-    for i, sc in enumerate(s["scenes"]):
+
+    plans, html_jobs = [], []
+    for sc in s["scenes"]:
         sid = sc["id"]
         text = sc["narration_vi"] if lang == "vi" else sc["narration"]
-        vis = dict(sc["visual"])
-        ov = vis.pop("vi", {})
-        if lang == "vi":
-            vis.update(ov)
+        beats = []
+        for b in (sc.get("beats") or [{"visual": sc["visual"]}]):
+            vis = dict(b["visual"])
+            ov = vis.pop("vi", {})
+            if lang == "vi":
+                vis.update(ov)
+            beats.append({"n": b.get("n"), "v": vis})
         sub = sc.get("narration_vi") if (lang == "en" and subs and "vi" in s.get("languages", [])) else None
-        key = json.dumps([text, vis, sub, voice, theme, size, lang, (project / vis["path"]).stat().st_mtime if vis.get("path") and (project / vis["path"]).exists() else 0], sort_keys=True)
-        meta, out = work / f"{sid}.json", work / f"{sid}.mp4"
-        if meta.exists() and out.exists() and json.loads(meta.read_text())["key"] == key:
-            total += json.loads(meta.read_text())["dur"]
-            clips.append(out)
-            print(f"[{stem}.{lang}:{sid}] cached")
+        key = hashlib.md5(json.dumps([CODE_V, text, beats, sub, voice, theme, size, lang], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        plans.append(dict(sid=sid, text=text, beats=beats, sub=sub, key=key))
+
+    # 1) TTS + beat timing (cached per scene)
+    for p in plans:
+        meta = work / f"{p['sid']}.json"
+        out = work / f"{p['sid']}.mp4"
+        if meta.exists() and out.exists() and json.loads(meta.read_text()).get("key") == p["key"]:
+            p["cached"] = True
+            p["dur"] = json.loads(meta.read_text())["dur"]
             continue
-        print(f"[{stem}.{lang}:{sid}] tts+render")
-        audio, words = tts.synth(text, work / sid, voice, lang)
-        adur = tts.duration(audio)
-        dur = adur + PAD
-        png = work / f"{sid}.png"
-        visuals.render_visual(vis, theme, png, project, size)
-        (work / f"{sid}.ass").write_text(captions.build_ass(words, theme.get("accent", "#ffb703"), size, sub, adur))
-        vf = f"{ken_burns(i, dur, size)},ass={sid}.ass"
-        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", png.name, "-i", audio.name,
-                            "-filter_complex", f"[0:v]{vf},format=yuv420p[v];[1:a]apad=pad_dur={PAD},aresample=48000[a]",
-                            "-map", "[v]", "-map", "[a]", "-t", f"{dur:.3f}", "-r", str(FPS), "-c:v", "libx264",
-                            "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "192k", out.name],
+        tkey = hashlib.md5(json.dumps([p["text"], voice, lang, bool(__import__("os").environ.get(f"VPIPE_TTS_{lang.upper()}") or __import__("os").environ.get("VPIPE_TTS"))], ensure_ascii=False).encode()).hexdigest()
+        tmeta = work / f"{p['sid']}.tts.json"
+        cached_a = next((a for a in (work / f"{p['sid']}.wav", work / f"{p['sid']}.mp3") if a.exists()), None)
+        if cached_a and tmeta.exists() and json.loads(tmeta.read_text())["key"] == tkey:
+            print(f"[{stem}.{lang}:{p['sid']}] tts cached")
+            audio, words = cached_a, [tuple(w) for w in json.loads(tmeta.read_text())["words"]]
+        else:
+            print(f"[{stem}.{lang}:{p['sid']}] tts")
+            audio, words = tts.synth(p["text"], work / p["sid"], voice, lang)
+            tmeta.write_text(json.dumps({"key": tkey, "words": words}))
+        p["audio"], p["words"], p["adur"] = audio, words, tts.duration(audio)
+        p["dur"] = p["adur"] + PAD
+        ws = [b["n"] or 1 for b in p["beats"]]
+        p["bdur"] = beat_times(p["text"], words, p["dur"], ws)
+
+    # 2) visuals (Pillow now; HTML collected -> one Playwright launch)
+    for p in plans:
+        if p.get("cached"):
+            continue
+        p["pngs"] = []
+        for k, b in enumerate(p["beats"]):
+            png = work / f"{p['sid']}_b{k}.png"
+            h = visuals.prepare(b["v"], theme, png, project, size)
+            if h is not None:
+                (work / f"{p['sid']}_b{k}.html").write_text(h)
+                html_jobs.append({"in": str(work / f"{p['sid']}_b{k}.html"), "out": str(png)})
+            p["pngs"].append(png)
+    if html_jobs:
+        man = work / "html_jobs.json"
+        man.write_text(json.dumps(html_jobs))
+        subprocess.run(["node", str(Path(__file__).with_name("html2png.js")), str(man), str(size[0]), str(size[1])], check=True)
+
+    # 3) one ffmpeg per scene: beats (Ken Burns) -> concat -> captions, + padded audio
+    clips, total = [], 0.0
+    for p in plans:
+        out = work / f"{p['sid']}.mp4"
+        total += p["dur"]
+        clips.append(out)
+        if p.get("cached"):
+            print(f"[{stem}.{lang}:{p['sid']}] cached")
+            continue
+        (work / f"{p['sid']}.ass").write_text(captions.build_ass(p["words"], theme.get("cap_hi", "#FFC857"), size, p["sub"], p["adur"]))
+        inputs, chains = [], []
+        for k, (png, d) in enumerate(zip(p["pngs"], p["bdur"])):
+            inputs += ["-i", png.name]
+            chains.append(f"[{k}:v]{kb(k, max(int(round(d * FPS)), 2), size)}[v{k}]")
+        n = len(p["pngs"])
+        fc = ";".join(chains) + ";" + "".join(f"[v{k}]" for k in range(n)) + f"concat=n={n}:v=1:a=0,ass={p['sid']}.ass,format=yuv420p[v];[{n}:a]apad=pad_dur={PAD},aresample=48000[a]"
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-i", p["audio"].name, "-filter_complex", fc, "-map", "[v]", "-map", "[a]",
+                            "-t", f"{p['dur']:.3f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "192k", out.name],
                            cwd=work, capture_output=True, text=True)
         if r.returncode:
-            sys.exit(f"[{sid}] ffmpeg failed:\n{r.stderr[-1500:]}")
-        meta.write_text(json.dumps({"key": key, "dur": dur}))
-        total += dur
-        clips.append(out)
+            sys.exit(f"[{p['sid']}] ffmpeg failed:\n{r.stderr[-1800:]}")
+        (work / f"{p['sid']}.json").write_text(json.dumps({"key": p["key"], "dur": p["dur"], "beats": [round(x, 2) for x in p["bdur"]]}))
     (work / "concat.txt").write_text("".join(f"file '{c.name}'\n" for c in clips))
-    joined = work / "joined.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "concat.txt", "-c", "copy", "joined.mp4"],
-                   cwd=work, check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "concat.txt", "-c", "copy", "joined.mp4"], cwd=work, check=True)
     (project / "out").mkdir(exist_ok=True)
     final = project / "out" / f"{'long' if stem == 'script' else stem}_{lang}_{aspect}.mp4"
     music = s.get("music") or ""
     if music and (project / music).exists():
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(joined), "-stream_loop", "-1", "-i", str(project / music),
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(work / "joined.mp4"), "-stream_loop", "-1", "-i", str(project / music),
                         "-filter_complex", "[1:a]volume=0.10[m];[0:a][m]amix=inputs=2:duration=first:dropout_transition=3[a]",
                         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", str(final)], check=True)
     else:
-        shutil.copy(joined, final)
-    print(f"done: {final}  ({total:.1f}s, {s['_words']} words, {len(s['scenes'])} scenes)")
+        shutil.copy(work / "joined.mp4", final)
+    nb = sum(len(p["beats"]) for p in plans)
+    longest = max(max(json.loads((work / f"{p['sid']}.json").read_text()).get("beats", [p["dur"]])) for p in plans)
+    print(f"done: {final}  ({total:.1f}s, {s['_words']} words, {len(plans)} scenes, {nb} beats, longest beat {longest:.1f}s)")
     return final

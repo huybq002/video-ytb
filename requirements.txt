@@ -2,7 +2,8 @@
 pillow>=10
 # TTS providers (install what you use)
 edge-tts>=7        # best free English neural voices + exact word timings; needs normal internet (WebSocket)
-piper-tts>=1.3     # fully offline fallback voice (download a .onnx voice from huggingface rhasspy/piper-voices)
+piper-tts>=1.3     # offline fallback/test voice (EN) - set VPIPE_TTS_EN=piper PIPER_VOICE_EN=/path/voice.onnx
+vieneu>=3.8        # Vietnamese TTS (VieNeu-TTS v3 Turbo, Apache-2.0 code; ONNX/CPU ok; first run downloads model from Hugging Face)
 # optional
 feedparser>=6      # not required; research.py uses stdlib only
 pytest>=8

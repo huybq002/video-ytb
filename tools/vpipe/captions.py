@@ -18,18 +18,25 @@ def split_sentences(text, dur):
     return out
 
 
-def build_ass(words, accent="#ffb703", size=(1920, 1080), sub_text=None, dur=None):
+def _bgr(h):
+    h = h.lstrip("#")
+    return f"{h[4:6]}{h[2:4]}{h[0:2]}".upper()
+
+
+def build_ass(words, accent="#FFC857", size=(1920, 1080), sub_text=None, dur=None, box="#1B2A41", sub_color="#BFD8FF"):
+    """Light backgrounds: captions sit in a dark rounded-ish box (BorderStyle 3) so they stay readable on cream."""
     W, H = size
     V = H > W
     r, g, b = (int(accent.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
-    main_fs, sub_fs = (78, 44) if V else (64, 40)
-    mv_main, mv_sub, mlr = (560, 400, 70) if V else (170, 55, 140)
+    main_fs, sub_fs = (74, 42) if V else (60, 38)
+    mv_main, mv_sub, mlr = (590, 420, 70) if V else (170, 52, 140)
     if not sub_text:
         mv_main = 420 if V else 70
+    bx = _bgr(box)
     hdr = (f"[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 0\n\n[V4+ Styles]\n"
            "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
-           f"Style: Default,DejaVu Sans,{main_fs},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,2,2,{mlr},{mlr},{mv_main},1\n"
-           f"Style: Sub,DejaVu Sans,{sub_fs},&H0000D7FF,&H0000D7FF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,3,1,2,{mlr},{mlr},{mv_sub},1\n\n"
+           f"Style: Default,DejaVu Sans,{main_fs},&H00FFFFFF,&H00FFFFFF,&H00{bx},&H00{bx},-1,0,0,0,100,100,0,0,3,14,0,2,{mlr},{mlr},{mv_main},1\n"
+           f"Style: Sub,DejaVu Sans,{sub_fs},&H00{_bgr(sub_color)},&H00{_bgr(sub_color)},&H00{bx},&H00{bx},0,0,0,0,100,100,0,0,3,10,0,2,{mlr},{mlr},{mv_sub},1\n\n"
            "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
     ev, i = [], 0
     starts = [w[1] for w in words]

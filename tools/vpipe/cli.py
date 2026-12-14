@@ -26,11 +26,12 @@ def main():
     if a.cmd in ("thumb", "package") and not short:
         t = s.get("thumbnail", {})
         for v in ("a", "b"):
-            thumbnail.make(p, theme, t.get(f"text_{v}", t.get("text", s["title"])), t.get("image"), p / f"thumb_{v}.jpg", v, t.get("label"), t.get(f"sub_{v}"))
+            thumbnail.make(p, theme, t.get(f"text_{v}", t.get("text", s["title"])), t.get("image"), p / f"thumb_{v}.jpg", v, t.get("label"), t.get(f"sub_{v}"), t.get(f"icon_{v}"))
         print("thumbs written")
     if a.cmd == "package":
         src = "\n".join(f"- {u}" for u in s.get("sources", []))
-        cred = "\n".join(f"- {sc['visual']['credit']}" for sc in s["scenes"] if sc["visual"].get("credit")) or "- (none: no third-party images used)"
+        vis = [v for sc in s["scenes"] for v in ([sc["visual"]] if "visual" in sc else [b["visual"] for b in sc.get("beats", [])])]
+        cred = "\n".join(sorted({f"- {v['credit']}" for v in vis if v.get("credit")})) or "- (none: no third-party images used)"
         funnel = ""
         if short:
             funnel = (f"\n## Funnel (do this in Studio)\n- Upload the Short, then set **Related video** = the long video `{s['funnel']['long_slug']}` (Shorts -> long link).\n"

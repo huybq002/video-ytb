@@ -41,7 +41,10 @@ _PIPER = {}
 
 
 def synth(text, out_base: Path, cfg: dict, lang="en"):
-    provider = "piper" if os.environ.get("VPIPE_TTS") == "piper" else cfg.get("provider", "edge")
+    force = os.environ.get(f"VPIPE_TTS_{lang.upper()}") or os.environ.get("VPIPE_TTS")   # e.g. VPIPE_TTS_EN=piper in offline sandboxes
+    provider = "piper" if force == "piper" else cfg.get("provider", "edge")
+    if provider == "vieneu":
+        return synth_vieneu(text, out_base, cfg)
     if provider == "edge":
         out = out_base.with_suffix(".mp3")
         words = asyncio.run(_edge(text, cfg["voice"], cfg.get("rate", "+0%"), out))
@@ -57,3 +60,16 @@ def synth(text, out_base: Path, cfg: dict, lang="en"):
             v.synthesize_wav(text, wf)
         return out, estimate_words(text, duration(out))
     raise SystemExit(f"unknown tts provider {provider}")
+
+
+# ---- VieNeu (Vietnamese, local ONNX/CPU or CUDA). pip install vieneu ; first run downloads the model from Hugging Face.
+_VN = {}
+
+
+def synth_vieneu(text, out_base: Path, cfg: dict):
+    from vieneu import Vieneu
+    eng = _VN.get("e") or _VN.setdefault("e", Vieneu())
+    audio = eng.infer(text, voice=cfg.get("voice", "Thiện Minh"))
+    out = out_base.with_suffix(".wav")
+    eng.save(audio, str(out))
+    return out, estimate_words(text, duration(out))

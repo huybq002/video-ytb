@@ -29,9 +29,12 @@
     "uploads_per_week": 3
   },
   "theme": {
-    "bg1": "#0b1020",
-    "bg2": "#1b2a4a",
-    "accent": "#ffb703"
+    "bg1": "#FBF4E4",
+    "bg2": "#F0E2BF",
+    "ink": "#1B2A41",
+    "muted": "#5C6B80",
+    "accent": "#D1495B",
+    "cap_hi": "#FFC857"
   },
   "voices": {
     "en": {
@@ -40,9 +43,8 @@
       "rate": "+0%"
     },
     "vi": {
-      "provider": "edge",
-      "voice": "vi-VN-NamMinhNeural",
-      "rate": "+0%"
+      "provider": "vieneu",
+      "voice": "Thiện Minh"
     }
   }
 }

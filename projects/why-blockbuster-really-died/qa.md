@@ -16,3 +16,14 @@ Split each long scene into 2–3 beats of ≤10 s with a changing visual (progre
 - Long is ~4.6 min with Piper; with edge-tts expect ~5.5–6 min. Below the 8–10 min target because only verified facts were used; extending needs more researched beats, not padding.
 - Piper voices are robotic; re-render with `provider: edge` on your machine.
 - Thumbnail uses a text label "BLOCKBUSTER" (no logo). Add a licensed/own image later for CTR.
+
+---
+## Re-check after turn 3 (illustrated cream theme, beats, VieNeu)
+- Retention: **PASS (measured)** — longest single visual 9.2 s (long EN), 9.0 s (long VI), 8.1 s (Short EN), 7.8 s (Short VI). Long = 50 beats, Short = 7 beats.
+- Caveat: EN audio in the sandbox builds was Piper (edge-tts is unreachable here). Real edge voice is slower, so beats may reach ~10 s. Re-render on your machine and re-measure.
+- VI audio = VieNeu preset "Thiện Minh". Not listened to by a human yet — listen before upload.
+- VI translation is machine-written: needs a native read.
+- Visuals are original SVG illustrations/pictograms (Wikimedia blocked in sandbox), so no third-party image credits are needed.
+- Medium-confidence facts (see research.md): ~16% late-fee figure, Icahn's role, peak store count, $1.0–1.47B debt range.
+- Length 4.7 min (below the 8–10 min mid-roll target) because only verified facts were used.
+- Not uploaded or published; human review required.
