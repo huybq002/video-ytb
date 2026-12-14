@@ -66,14 +66,15 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "grid",
-      "icon": "store",
-      "total": 91,
-      "lit": 91,
-      "big": "9,100",
-      "caption": "Blockbuster stores at the 2004 peak",
+      "layout": "cover",
+      "art": "storefront",
+      "variant": "open",
+      "label": "VIDEO",
+      "top": "9,100 stores in 2004",
+      "bottom": "What happened to <b>Blockbuster?</b>",
       "vi": {
-       "caption": "Số cửa hàng Blockbuster lúc đỉnh cao năm 2004"
+       "top": "9.100 cửa hàng năm 2004",
+       "bottom": "Chuyện gì đã xảy ra với <b>Blockbuster?</b>"
       }
      }
     },
@@ -375,16 +376,30 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "illus",
-      "art": "storefront",
-      "variant": "open",
-      "label": "VIDEO",
-      "big": "1985",
-      "bigsize": 10,
-      "caption": "First store opens in Dallas, October 19",
+      "layout": "map",
+      "map": "us",
+      "pins": [
+       {
+        "lat": 32.78,
+        "lon": -96.8,
+        "label": "Dallas, 1985"
+       }
+      ],
+      "kicker": "The first store",
+      "caption": "Opened October 19, 1985",
+      "sub": "Map: Natural Earth (public domain)",
       "src": "Source: History.com",
       "vi": {
-       "caption": "Cửa hàng đầu tiên mở ở Dallas, 19/10",
+       "pins": [
+        {
+         "lat": 32.78,
+         "lon": -96.8,
+         "label": "Dallas, 1985"
+        }
+       ],
+       "kicker": "Cửa hàng đầu tiên",
+       "caption": "Khai trương 19/10/1985",
+       "sub": "Bản đồ: Natural Earth (phạm vi công cộng)",
        "src": "Nguồn: History.com"
       }
      }
@@ -1317,7 +1332,7 @@
      }
     },
     {
-     "n": 1,
+     "n": 2,
      "visual": {
       "type": "scene",
       "layout": "stat",
@@ -1407,9 +1422,30 @@
   },
   {
    "id": "s17",
-   "narration": "The damage showed up in the numbers. Blockbuster lost three hundred seventy-four million dollars in two thousand eight. In two thousand nine, revenue fell twenty percent to about four point one billion dollars, and the loss grew to five hundred fifty-eight million. It closed three hundred seventy-four stores that year and planned to close at least five hundred more.",
-   "narration_vi": "Thiệt hại hiện rõ trong các con số. Năm hai nghìn không trăm linh tám, Blockbuster lỗ ba trăm bảy mươi bốn triệu đô la. Năm hai nghìn không trăm linh chín, doanh thu giảm hai mươi phần trăm xuống khoảng bốn phẩy một tỷ đô la, và khoản lỗ tăng lên năm trăm năm mươi tám triệu. Hãng đóng ba trăm bảy mươi bốn cửa hàng trong năm đó và dự định đóng thêm ít nhất năm trăm cửa hàng nữa.",
+   "narration": "At the start of two thousand nine, Blockbuster still ran more than seven thousand four hundred stores, in the United States and twenty other countries. The damage showed up in the numbers. Blockbuster lost three hundred seventy-four million dollars in two thousand eight. In two thousand nine, revenue fell twenty percent to about four point one billion dollars, and the loss grew to five hundred fifty-eight million. It closed three hundred seventy-four stores that year and planned to close at least five hundred more.",
+   "narration_vi": "Đầu năm hai nghìn không trăm linh chín, Blockbuster vẫn điều hành hơn bảy nghìn bốn trăm cửa hàng, tại Hoa Kỳ và hai mươi quốc gia khác. Thiệt hại hiện rõ trong các con số. Năm hai nghìn không trăm linh tám, Blockbuster lỗ ba trăm bảy mươi bốn triệu đô la. Năm hai nghìn không trăm linh chín, doanh thu giảm hai mươi phần trăm xuống khoảng bốn phẩy một tỷ đô la, và khoản lỗ tăng lên năm trăm năm mươi tám triệu. Hãng đóng ba trăm bảy mươi bốn cửa hàng trong năm đó và dự định đóng thêm ít nhất năm trăm cửa hàng nữa.",
    "beats": [
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "map",
+      "map": "world",
+      "highlight": [
+       "USA"
+      ],
+      "kicker": "January 2009",
+      "caption": "7,400+ stores",
+      "sub": "US, its territories and 20 other countries",
+      "src": "Source: Blockbuster Form 10-K (SEC). Map: Natural Earth",
+      "vi": {
+       "kicker": "Tháng 1/2009",
+       "caption": "Hơn 7.400 cửa hàng",
+       "sub": "Hoa Kỳ, lãnh thổ và 20 quốc gia khác",
+       "src": "Nguồn: Blockbuster Form 10-K (SEC). Bản đồ: Natural Earth"
+      }
+     }
+    },
     {
      "n": 1,
      "visual": {
@@ -1517,44 +1553,53 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "bars",
-      "title": "Netflix subscribers, year-end",
-      "rows": [
+      "layout": "line",
+      "title": "Netflix subscribers",
+      "ymax": 24,
+      "pts": [
        {
-        "icon": "monitor",
-        "tone": "blue",
-        "label": "2009",
-        "value": 12.3,
+        "x": 0.0,
+        "y": 6,
+        "label": "Mar 2007",
+        "text": "6M+"
+       },
+       {
+        "x": 0.72,
+        "y": 12.3,
+        "label": "End 2009",
         "text": "12.3M"
        },
        {
-        "icon": "monitor",
-        "tone": "teal",
-        "label": "2010",
-        "value": 20.0,
+        "x": 1.0,
+        "y": 20.0,
+        "label": "End 2010",
         "text": "20.0M"
        }
       ],
-      "note": "Source: Netflix Form 10-K, FY2010",
+      "note": "Sources: NPR (Mar 2007), Netflix Form 10-K FY2010",
       "vi": {
-       "title": "Thuê bao Netflix, cuối năm",
-       "rows": [
+       "title": "Thuê bao Netflix",
+       "pts": [
         {
-         "icon": "monitor",
-         "tone": "blue",
-         "label": "2009",
-         "value": 12.3,
-         "text": "12,3 triệu"
+         "x": 0.0,
+         "y": 6,
+         "label": "3/2007",
+         "text": "6M+"
         },
         {
-         "icon": "monitor",
-         "tone": "teal",
-         "label": "2010",
-         "value": 20.0,
-         "text": "20,0 triệu"
+         "x": 0.72,
+         "y": 12.3,
+         "label": "Cuối 2009",
+         "text": "12,3M"
+        },
+        {
+         "x": 1.0,
+         "y": 20.0,
+         "label": "Cuối 2010",
+         "text": "20,0M"
         }
        ],
-       "note": "Nguồn: Netflix Form 10-K năm 2010"
+       "note": "Nguồn: NPR (3/2007), Netflix Form 10-K năm 2010"
       }
      }
     },

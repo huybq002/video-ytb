@@ -52,3 +52,10 @@ Nên làm tiếp: (1) khung đầu kiểu "text sandwich" (tiêu đề trên, v�
 
 ## Giới hạn
 Không có retention, nguồn traffic, doanh thu hay nhân khẩu học. Không xem được nội dung bên trong video (chỉ metadata và bìa). Ảnh bìa thuộc về kênh gốc, chỉ xem để nghiên cứu, không lưu vào repo và không đưa vào video.
+
+## Cập nhật: đã làm tiếp (khung đầu + bản đồ + biểu đồ)
+- **Layout `cover` ("text sandwich")**: tiêu đề trên, vật thể/minh họa lớn ở giữa, câu hỏi dưới với từ khóa tô đỏ. Hook mới: "9.100 cửa hàng năm 2004 / Chuyện gì đã xảy ra với **Blockbuster**?" (`tools/vpipe/scenes.py`).
+- **Layout `map`** (`tools/vpipe/maps.py`, dữ liệu Natural Earth 110m, phạm vi công cộng, lưu ở `assets/geo/`): bản đồ Mỹ ghim Dallas 1985 (History.com) và bản đồ thế giới với "7.400+ cửa hàng tại Mỹ và 20 quốc gia khác" (Form 10-K, 1/2009). Bản đồ thế giới chỉ tô Mỹ, không đánh dấu quốc gia nào khác vì nguồn không nêu tên.
+- **Layout `line`**: biểu đồ đường Netflix 6M+ (3/2007, NPR) → 12,3M (cuối 2009) → 20,0M (cuối 2010), đều có nguồn; trục thời gian tỉ lệ.
+- Sửa lệch số câu/số beat ở cảnh streaming 1/2007.
+- Còn lại: ảnh thật có credit, thêm biểu đồ khi có thêm số liệu có nguồn, A/B tiêu đề.

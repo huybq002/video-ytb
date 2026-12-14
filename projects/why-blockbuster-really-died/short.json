@@ -57,14 +57,15 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "grid",
-      "icon": "store",
-      "total": 91,
-      "lit": 91,
-      "big": "9,100",
-      "caption": "Blockbuster stores at the 2004 peak",
+      "layout": "cover",
+      "art": "storefront",
+      "variant": "open",
+      "label": "VIDEO",
+      "top": "9,100 stores in 2004",
+      "bottom": "What happened to <b>Blockbuster?</b>",
       "vi": {
-       "caption": "Số cửa hàng Blockbuster lúc đỉnh cao năm 2004"
+       "top": "9.100 cửa hàng năm 2004",
+       "bottom": "Chuyện gì đã xảy ra với <b>Blockbuster?</b>"
       }
      }
     },
@@ -621,44 +622,53 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "bars",
-      "title": "Netflix subscribers, year-end",
-      "rows": [
+      "layout": "line",
+      "title": "Netflix subscribers",
+      "ymax": 24,
+      "pts": [
        {
-        "icon": "monitor",
-        "tone": "blue",
-        "label": "2009",
-        "value": 12.3,
+        "x": 0.0,
+        "y": 6,
+        "label": "Mar 2007",
+        "text": "6M+"
+       },
+       {
+        "x": 0.72,
+        "y": 12.3,
+        "label": "End 2009",
         "text": "12.3M"
        },
        {
-        "icon": "monitor",
-        "tone": "teal",
-        "label": "2010",
-        "value": 20.0,
+        "x": 1.0,
+        "y": 20.0,
+        "label": "End 2010",
         "text": "20.0M"
        }
       ],
-      "note": "Source: Netflix Form 10-K, FY2010",
+      "note": "Sources: NPR (Mar 2007), Netflix Form 10-K FY2010",
       "vi": {
-       "title": "Thuê bao Netflix, cuối năm",
-       "rows": [
+       "title": "Thuê bao Netflix",
+       "pts": [
         {
-         "icon": "monitor",
-         "tone": "blue",
-         "label": "2009",
-         "value": 12.3,
-         "text": "12,3 triệu"
+         "x": 0.0,
+         "y": 6,
+         "label": "3/2007",
+         "text": "6M+"
         },
         {
-         "icon": "monitor",
-         "tone": "teal",
-         "label": "2010",
-         "value": 20.0,
-         "text": "20,0 triệu"
+         "x": 0.72,
+         "y": 12.3,
+         "label": "Cuối 2009",
+         "text": "12,3M"
+        },
+        {
+         "x": 1.0,
+         "y": 20.0,
+         "label": "Cuối 2010",
+         "text": "20,0M"
         }
        ],
-       "note": "Nguồn: Netflix Form 10-K năm 2010"
+       "note": "Nguồn: NPR (3/2007), Netflix Form 10-K năm 2010"
       }
      }
     },

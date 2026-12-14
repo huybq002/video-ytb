@@ -2,7 +2,7 @@
 spec = {"layout": ..., ...}; text fields may contain <b>..</b>. Tones: blue teal red gold ink."""
 import html as H
 from .icons import svg
-from . import illus
+from . import illus, maps
 
 TONE = {"blue": "var(--blue)", "teal": "var(--teal)", "red": "var(--red)", "gold": "var(--gold)", "ink": "var(--ink)"}
 CSS = """
@@ -12,6 +12,7 @@ html,body{width:100vw;height:100vh;overflow:hidden}
 body{background:radial-gradient(120vmax 90vmax at 20% 10%,var(--bg) 40%,var(--bg2));font-family:'DejaVu Sans','Liberation Sans',sans-serif;color:var(--ink);position:relative}
 body:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(27,42,65,.07) 1.5px,transparent 1.6px);background-size:3.2vmin 3.2vmin}
 svg.art{width:min(68vmin,92vw);height:auto;filter:drop-shadow(.6vmin .8vmin 0 rgba(27,42,65,.18))}@media (orientation:portrait){svg.art{width:84vmin}}
+.cv{font-size:8.2vmin;font-weight:900;line-height:1.08;text-transform:uppercase;letter-spacing:.2vmin;max-width:92%}.cv b{color:var(--red)}svg.cvart{width:min(72vmin,92vw)!important}.cv.top{margin-bottom:-.5vmin}svg.map{width:min(86vmin,92vw);height:auto;filter:drop-shadow(.6vmin .8vmin 0 rgba(27,42,65,.18))}svg.chart{width:min(84vmin,94vw);height:auto;filter:drop-shadow(.6vmin .8vmin 0 rgba(27,42,65,.18))}@media (orientation:portrait){svg.map,svg.chart{width:88vmin}.cv{font-size:9vmin}}
 .deco{position:absolute;inset:0;overflow:hidden;pointer-events:none}.blob{position:absolute;border-radius:50%}.frame{position:absolute;inset:2.2vmin;border:.4vmin dashed rgba(27,42,65,.16);border-radius:3.4vmin}.dc{position:absolute;opacity:.17}.sp{position:absolute;width:1.1vmin;height:1.1vmin;border-radius:50%;opacity:.35}
 .wrap{position:absolute;left:7vmin;right:7vmin;top:8vmin;bottom:25vmin;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2vmin;text-align:center}
 @media (orientation:portrait){.wrap{left:5vmin;right:5vmin;top:14vmin;bottom:62vmin}}
@@ -76,6 +77,15 @@ def body(s):
         big = f'<div class="big" style="--c:{TONE.get(s.get("tone_big", "red"))};font-size:{min(s.get("bigsize", 9), 9)}vmin">{s["big"]}</div>' if s.get("big") else ""
         out += [f'<div class="kick">{s["kicker"]}</div>' if s.get("kicker") else "", illus.art(s["art"], s.get("variant"), s.get("label")), big,
                 f'<div class="cap">{s["caption"]}</div>' if s.get("caption") else "", f'<div class="sub">{s["sub"]}</div>' if s.get("sub") else ""]
+    elif L == "cover":  # "text sandwich": headline above and below a central object (art or icon)
+        mid = illus.art(s["art"], s.get("variant"), s.get("label")).replace('class="art"', 'class="art cvart"') if s.get("art") else ic(s.get("icon", "store"), s.get("tone", "blue"), s.get("s", 30))
+        out += [f'<div class="cv top">{s["top"]}</div>', mid, f'<div class="cv bot">{s["bottom"]}</div>']
+    elif L == "map":
+        out += [f'<div class="kick">{s["kicker"]}</div>' if s.get("kicker") else "", maps.map_svg(s.get("map", "us"), s.get("pins", []), tuple(s.get("highlight", ["USA"]))),
+                f'<div class="cap">{s["caption"]}</div>' if s.get("caption") else "", f'<div class="sub">{s["sub"]}</div>' if s.get("sub") else ""]
+    elif L == "line":
+        out += [f'<div class="h2">{s["title"]}</div>' if s.get("title") else "", maps.line_svg(s["pts"], s["ymax"], s.get("unit", "M")),
+                f'<div class="sub">{s["note"]}</div>' if s.get("note") else ""]
     elif L == "flow":
         parts = []
         for i, n in enumerate(s["nodes"]):
