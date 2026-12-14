@@ -44,7 +44,7 @@
     },
     "vi": {
       "provider": "vieneu",
-      "voice": "Thiện Minh",
+      "voice": "Thanh Bình",
       "allowed": [
         "Adam bựa",
         "Hải Đăng",
@@ -73,6 +73,23 @@
         "Đức Trí",
         "Kim Thanh",
         "Adam"
+      ],
+      "by_style": {
+        "story": "Thanh Bình",
+        "casual": "Hải Đăng"
+      },
+      "style_notes": {
+        "Thanh Bình": "Nam · Bắc · kể chuyện — video dài, phân tích/lịch sử/case study, nhịp chậm, cần uy tín",
+        "Hải Đăng": "Nam · Bắc · tự nhiên — Short, mẹo nhanh, giải thích đời thường, nhịp nhanh thân mật"
+      },
+      "fallback_when_off_style": [
+        "Thiện Minh",
+        "Quốc Tuấn",
+        "Xuân Vĩnh",
+        "Adam bựa",
+        "Ngọc Huyền",
+        "Trúc Ly",
+        "Mỹ Duyên"
       ]
     }
   }

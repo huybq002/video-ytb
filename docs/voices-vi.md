@@ -25,3 +25,10 @@ Mai Anh, Thùy Dung, Thiền Tâm Đức, Quang Sơn, Ngọc Trân, Minh Đức,
 ## Chọn giọng cho từng video
 
 Mặc định: `voices.vi.voice` trong `channel/channel.json` (hiện `Thiện Minh`). Ghi đè một video: thêm `"voices": {"vi": {"provider":"vieneu","voice":"Hải Đăng"}}` vào đầu `script.json` (`allowed`/`blacklist` của kênh luôn được áp dụng, không thể ghi đè từ script).
+
+## Quy tắc chọn giọng theo nội dung (ưu tiên Thanh Bình & Hải Đăng)
+| Phong cách (`voice_style` trong script) | Giọng | Dùng khi |
+|---|---|---|
+| `story` (mặc định cho video 16:9) | **Thanh Bình** (kể chuyện) | Video dài: lịch sử, case study, phân tích; cần giọng uy tín, nhịp chậm |
+| `casual` (mặc định cho Short 9:16) | **Hải Đăng** (tự nhiên) | Short, giải thích đời thường, mẹo nhanh; nhịp nhanh, thân mật |
+Chỉ chuyển sang giọng khác (Thiện Minh, Quốc Tuấn, Xuân Vĩnh, Adam bựa, Ngọc Huyền, Trúc Ly, Mỹ Duyên) khi nội dung đòi hỏi — ví dụ cần giọng nữ, hoặc cần phân biệt series — bằng cách đặt `voices.vi.voice` trong script. Không có `voice_style` thì tự chọn theo khung hình.

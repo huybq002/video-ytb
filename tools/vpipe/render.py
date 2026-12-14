@@ -76,6 +76,11 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
     aspect = "9x16" if size[1] > size[0] else "16x9"
     theme = s.get("theme") or ch.get("theme", {})
     voice = (s.get("voices") or ch.get("voices", {})).get(lang) or sys.exit(f"no voice configured for '{lang}'")
+    if lang == "vi" and not (s.get("voices") or {}).get("vi"):  # auto-pick by content style: prefers Thanh Binh (story) / Hai Dang (casual)
+        st = s.get("voice_style") or ("casual" if s.get("format") == "9:16" else "story")
+        by = ch.get("voices", {}).get("vi", {}).get("by_style", {})
+        if st in by: voice = {**voice, "voice": by[st]}
+        print(f"[voice] vi style={st} -> {voice.get('voice')}")
     voice = {**voice, **{k: ch.get("voices", {}).get(lang, {})[k] for k in ("allowed", "blacklist") if k in ch.get("voices", {}).get(lang, {})}}  # channel allow/blacklist always applies
     work = project / "build" / f"{stem}_{lang}"
     work.mkdir(parents=True, exist_ok=True)
