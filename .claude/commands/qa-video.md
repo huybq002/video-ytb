@@ -1,0 +1,12 @@
+---
+description: Policy + quality gate before a human uploads
+argument-hint: <slug>
+---
+QA `projects/$ARGUMENTS`. Be adversarial; output a PASS/FAIL table with evidence for each:
+1. Facts: every number in narration appears in `research.md` with a source; flag any that doesn't.
+2. Originality: is there a stated thesis not just a summary of one article? Compare structure/visual mix with other folders in `projects/` — fail if the same template/sequence repeats with only the topic swapped.
+3. Policy: no personalised advice/predictions; no real-person voice/likeness; no sensitive-topic AI persona; synthetic-content disclosure noted in `upload.md` if realistic AI media is used.
+4. Rights: every image has credit with a permitted license; music license noted; no copied transcripts.
+5. Technical: `ffprobe` 1920x1080, 30fps, audio present, no silent gaps > 1.5s; check frames at 10 evenly spaced timestamps for clipped/overlapping text.
+6. Retention: hook in first 15s; no scene > 12s without a visual change; ends with payoff, not "like and subscribe" padding.
+Verdict: PASS only if all pass. List concrete fixes otherwise.

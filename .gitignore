@@ -1,0 +1,7 @@
+projects/*/build/
+projects/*/*.mp4
+__pycache__/
+*.pyc
+.env
+assets/music/*.mp3
+.claude/hezbit/

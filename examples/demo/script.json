@@ -1,0 +1,15 @@
+{
+  "title": "Why Blockbuster Really Died (It Wasn't Netflix)",
+  "slug": "demo-blockbuster",
+  "description": "Demo project used to test the render pipeline.",
+  "tags": ["business case study", "blockbuster", "netflix"],
+  "sources": ["https://en.wikipedia.org/wiki/Blockbuster_LLC"],
+  "thumbnail": {"text_a": "Not Netflix", "text_b": "Blockbuster's Real Killer"},
+  "voice": {"provider": "piper", "voice": ""},
+  "scenes": [
+    {"id": "s01", "narration": "In two thousand four, Blockbuster had nine thousand stores. Six years later, it was bankrupt. Everyone blames Netflix. They're wrong.", "visual": {"type": "title", "text": "Why Blockbuster Really Died", "subtext": "It wasn't Netflix"}},
+    {"id": "s02", "narration": "Blockbuster earned roughly sixteen percent of its revenue from late fees. That was the business model, not a side effect.", "visual": {"type": "stat", "value": "~16%", "text": "of revenue came from late fees", "source_label": "Reporting at the time; verify before publishing"}},
+    {"id": "s03", "narration": "Three things quietly broke the company. Debt from the Viacom spin-off, the end of late fees, and a board that wanted fast cash.", "visual": {"type": "card", "text": "What actually broke it", "bullets": ["Heavy debt after the Viacom spin-off", "Late-fee income removed overnight", "Board pushed short-term cash over strategy"]}},
+    {"id": "s04", "narration": "Compare the two models. One sold convenience and punished you for being late. The other sold a subscription that never punished anyone.", "visual": {"type": "compare", "left": {"title": "Blockbuster", "points": ["Pay per rental", "Late fees", "Thousands of leases"]}, "right": {"title": "Netflix", "points": ["Flat subscription", "No late fees", "Warehouses, then streaming"]}}}
+  ]
+}

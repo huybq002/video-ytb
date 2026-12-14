@@ -1,0 +1,8 @@
+# core (always needed)
+pillow>=10
+# TTS providers (install what you use)
+edge-tts>=7        # best free English neural voices + exact word timings; needs normal internet (WebSocket)
+piper-tts>=1.3     # fully offline fallback voice (download a .onnx voice from huggingface rhasspy/piper-voices)
+# optional
+feedparser>=6      # not required; research.py uses stdlib only
+pytest>=8

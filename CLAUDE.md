@@ -1,0 +1,18 @@
+# video-ytb — English YouTube channel (US/UK), AI-assisted
+
+Niche, rules and voice live in `channel/channel.json`. Read `docs/` for research and workflow.
+
+## Commands
+- `/daily-research` — collect signals, score ideas into `ideas/backlog.json`
+- `/make-video [slug]` — idea → researched script → rendered MP4 + thumbnails
+- `/qa-video <slug>` — policy/quality gate before upload
+- `python -m tools.vpipe validate|build|thumb|package projects/<slug>` (run from repo root, `PYTHONPATH=.`)
+- `python tools/ideas.py list|pick|add|done`
+
+## Hard rules
+- Never invent facts or numbers. Every figure must trace to a URL in `script.json.sources`; if unverified, say so in narration or cut it.
+- No personalised financial/medical/legal advice, no stock picks, no real-person likeness/voice cloning.
+- Every image needs a `credit` (PD/CC0/CC-BY/own work). No random web images.
+- Each video needs its own thesis/angle; vary visual types and structure — mass-produced sameness loses monetization.
+- Do not upload or publish anything; a human does the final review/upload.
+- Keep narration scenes ≤90 words; hook in the first 15 seconds; no filler intros.

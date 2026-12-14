@@ -1,0 +1,6 @@
+{
+  "trends_geo": ["US", "GB"],
+  "subreddits": ["business", "economics", "todayilearned", "TrueReddit", "BusinessHistory", "AskHistorians"],
+  "yt_keywords": ["how company went bankrupt", "rise and fall company", "how does it make money", "economic history explained", "why brand failed"],
+  "yt_filter": {"days": 60, "max_subs": 100000, "min_views": 100000}
+}
