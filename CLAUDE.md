@@ -7,6 +7,7 @@ Niche, rules and voice live in `channel/channel.json`. Read `docs/` for research
 - `/make-video [slug]` — idea → researched script → rendered MP4 + thumbnails
 - `/qa-video <slug>` — policy/quality gate before upload
 - `python -m tools.vpipe validate|build|thumb|package projects/<slug> [--script short.json] [--lang en|vi]` (repo root, `PYTHONPATH=.`)
+- `python -m tools.vpipe publish projects/<slug>` — YouTube kit EN+VI (titles/description/tags/chapters/SRT) from `metadata.json`; required after every video
 - `python tools/ideas.py list|pick|add|done`
 
 ## Hard rules

@@ -1,0 +1,399 @@
+1
+00:00:00,000 --> 00:00:01,918
+Chín nghìn cửa hàng. Sáu năm sau,
+
+2
+00:00:01,918 --> 00:00:03,591
+phá sản. Ai cũng đổ lỗi cho
+
+3
+00:00:03,591 --> 00:00:05,903
+Netflix. Nhưng Blockbuster đã chi cho cổ
+
+4
+00:00:05,903 --> 00:00:07,280
+đông gần một tỷ đô la.
+
+5
+00:00:07,730 --> 00:00:09,248
+Đó mới chỉ là một nửa câu
+
+6
+00:00:09,248 --> 00:00:11,043
+chuyện. Nửa còn lại là một khoản
+
+7
+00:00:11,043 --> 00:00:12,653
+chi trả, một loại phí và một
+
+8
+00:00:12,653 --> 00:00:14,079
+cuộc đấu đá. Và đó là lý
+
+9
+00:00:14,079 --> 00:00:16,104
+do Blockbuster không thể ứng phó khi
+
+10
+00:00:16,104 --> 00:00:16,610
+cần nhất.
+
+11
+00:00:17,060 --> 00:00:18,534
+Để hiểu vì sao điều đó quan
+
+12
+00:00:18,534 --> 00:00:20,429
+trọng, hãy bắt đầu từ cách Blockbuster
+
+13
+00:00:20,429 --> 00:00:22,114
+kiếm tiền. Năm hai nghìn, năm cuối
+
+14
+00:00:22,114 --> 00:00:23,630
+cùng hãng công bố con số này,
+
+15
+00:00:23,630 --> 00:00:25,273
+phí trả muộn mang về khoảng tám
+
+16
+00:00:25,273 --> 00:00:26,831
+trăm triệu đô la. Theo các ước
+
+17
+00:00:26,831 --> 00:00:28,390
+tính được lặp lại rộng rãi, đó
+
+18
+00:00:28,390 --> 00:00:30,158
+là khoảng mười sáu phần trăm doanh
+
+19
+00:00:30,158 --> 00:00:31,759
+thu. Không phải khoản phụ. Mà là
+
+20
+00:00:31,759 --> 00:00:33,275
+một trụ cột của mô hình kinh
+
+21
+00:00:33,275 --> 00:00:33,570
+doanh.
+
+22
+00:00:34,020 --> 00:00:35,786
+Quyết định thứ nhất đến vào tháng
+
+23
+00:00:35,786 --> 00:00:37,596
+chín năm hai nghìn không trăm linh
+
+24
+00:00:37,596 --> 00:00:39,491
+bốn. Blockbuster tách khỏi công ty mẹ
+
+25
+00:00:39,491 --> 00:00:41,387
+Viacom. Trong thỏa thuận này, hãng chi
+
+26
+00:00:41,387 --> 00:00:43,024
+một khoản đặc biệt cho cổ đông,
+
+27
+00:00:43,024 --> 00:00:44,877
+trong đó có Viacom: khoảng chín trăm
+
+28
+00:00:44,877 --> 00:00:46,384
+linh năm triệu đô la, năm đô
+
+29
+00:00:46,384 --> 00:00:47,849
+la mỗi cổ phiếu. Gần một tỷ
+
+30
+00:00:47,849 --> 00:00:48,840
+đô la, ra khỏi két.
+
+31
+00:00:49,290 --> 00:00:50,741
+Vậy số tiền đó từ đâu ra?
+
+32
+00:00:50,741 --> 00:00:52,601
+Từ đi vay. Blockbuster ký một thỏa
+
+33
+00:00:52,601 --> 00:00:54,370
+thuận tín dụng một phẩy một năm
+
+34
+00:00:54,370 --> 00:00:55,821
+tỷ đô la và phát hành ba
+
+35
+00:00:55,821 --> 00:00:57,590
+trăm triệu đô la trái phiếu lãi
+
+36
+00:00:57,590 --> 00:00:59,494
+chín phần trăm. Đến cuối tháng chín,
+
+37
+00:00:59,494 --> 00:01:00,991
+dư nợ khoảng một tỷ đô la.
+
+38
+00:01:00,991 --> 00:01:02,578
+Công ty cần tự đổi mới nhất
+
+39
+00:01:02,578 --> 00:01:04,120
+lại phải lo trả một núi nợ
+
+40
+00:01:04,120 --> 00:01:04,710
+trước tiên.
+
+41
+00:01:05,160 --> 00:01:06,821
+Quyết định thứ hai. Tháng mười hai
+
+42
+00:01:06,821 --> 00:01:08,483
+năm hai nghìn không trăm linh bốn,
+
+43
+00:01:08,483 --> 00:01:10,387
+Blockbuster thông báo từ mùng một tháng
+
+44
+00:01:10,387 --> 00:01:11,887
+một sẽ ngừng thu phí trả muộn
+
+45
+00:01:11,887 --> 00:01:13,305
+tại các cửa hàng do hãng sở
+
+46
+00:01:13,305 --> 00:01:14,804
+hữu. Nghe có vẻ thân thiện với
+
+47
+00:01:14,804 --> 00:01:16,506
+khách hàng. Ước tính của chính công
+
+48
+00:01:16,506 --> 00:01:17,844
+ty là khoản phí này lẽ ra
+
+49
+00:01:17,844 --> 00:01:19,383
+mang thêm từ hai trăm năm mươi
+
+50
+00:01:19,383 --> 00:01:20,802
+đến ba trăm triệu đô la thu
+
+51
+00:01:20,802 --> 00:01:22,544
+nhập trong năm hai nghìn không trăm
+
+52
+00:01:22,544 --> 00:01:22,990
+linh năm.
+
+53
+00:01:23,440 --> 00:01:24,893
+Quyết định thứ ba là một cuộc
+
+54
+00:01:24,893 --> 00:01:26,385
+đấu đá. Đầu năm hai nghìn không
+
+55
+00:01:26,385 --> 00:01:27,838
+trăm linh năm, nhà đầu tư Carl
+
+56
+00:01:27,838 --> 00:01:29,526
+Icahn phát động cuộc chiến ủy quyền
+
+57
+00:01:29,526 --> 00:01:31,018
+và giành ghế hội đồng quản trị
+
+58
+00:01:31,018 --> 00:01:32,510
+cho mình và hai người khác. Ông
+
+59
+00:01:32,510 --> 00:01:33,923
+chỉ trích cả việc bỏ phí trả
+
+60
+00:01:33,923 --> 00:01:35,455
+muộn lẫn chi tiêu quảng cáo của
+
+61
+00:01:35,455 --> 00:01:36,947
+công ty. Theo một bài phân tích,
+
+62
+00:01:36,947 --> 00:01:38,478
+vị CEO chưa bao giờ thuyết phục
+
+63
+00:01:38,478 --> 00:01:38,910
+được ông.
+
+64
+00:01:39,360 --> 00:01:41,138
+Cuối năm hai nghìn không trăm mười,
+
+65
+00:01:41,138 --> 00:01:42,916
+Netflix có hai mươi triệu thuê bao,
+
+66
+00:01:42,916 --> 00:01:44,525
+tăng từ mười hai phẩy ba triệu
+
+67
+00:01:44,525 --> 00:01:46,260
+một năm trước. Phần lớn thành viên
+
+68
+00:01:46,260 --> 00:01:47,996
+giờ xem qua phát trực tuyến nhiều
+
+69
+00:01:47,996 --> 00:01:49,562
+hơn xem đĩa DVD. Thị trường mà
+
+70
+00:01:49,562 --> 00:01:51,552
+Blockbuster được xây dựng cho đang dịch
+
+71
+00:01:51,552 --> 00:01:52,060
+chuyển đi.
+
+72
+00:01:52,510 --> 00:01:54,262
+Tháng chín năm hai nghìn không trăm
+
+73
+00:01:54,262 --> 00:01:56,014
+mười, Blockbuster nộp đơn xin bảo hộ
+
+74
+00:01:56,014 --> 00:01:57,643
+phá sản Chapter mười một. Các báo
+
+75
+00:01:57,643 --> 00:01:59,110
+cáo cho biết nợ vượt quá một
+
+76
+00:01:59,110 --> 00:02:00,454
+tỷ đô la. Tháng tư năm hai
+
+77
+00:02:00,454 --> 00:02:02,329
+nghìn không trăm mười một, Dish Network
+
+78
+00:02:02,329 --> 00:02:03,877
+thắng phiên đấu giá với mức ba
+
+79
+00:02:03,877 --> 00:02:05,425
+trăm hai mươi triệu đô la. Hãng
+
+80
+00:02:05,425 --> 00:02:07,014
+dự kiến chi khoảng hai trăm hai
+
+81
+00:02:07,014 --> 00:02:08,725
+mươi tám triệu tiền mặt, cho khoảng
+
+82
+00:02:08,725 --> 00:02:10,110
+một nghìn bảy trăm cửa hàng.
+
+83
+00:02:10,560 --> 00:02:12,780
+Vậy Netflix có giết chết Blockbuster không?
+
+84
+00:02:12,780 --> 00:02:14,334
+Netflix là mối đe dọa, và đã
+
+85
+00:02:14,334 --> 00:02:16,066
+thắng. Nhưng một công ty đang bị
+
+86
+00:02:16,066 --> 00:02:17,753
+tấn công cần tiền mặt, thu nhập
+
+87
+00:02:17,753 --> 00:02:19,440
+và một hội đồng quản trị thống
+
+88
+00:02:19,440 --> 00:02:21,305
+nhất. Blockbuster đã tiêu hết cả ba
+
+89
+00:02:21,305 --> 00:02:23,081
+trước khi cuộc chiến thật sự bắt
+
+90
+00:02:23,081 --> 00:02:24,680
+đầu. Đó là cách chúng tôi đọc
+
+91
+00:02:24,680 --> 00:02:26,100
+vấn đề, dựa trên hồ sơ và
+
+92
+00:02:26,100 --> 00:02:27,699
+báo chí trong phần mô tả. Bài
+
+93
+00:02:27,699 --> 00:02:29,475
+học không chỉ là thích nghi hoặc
+
+94
+00:02:29,475 --> 00:02:31,118
+chết. Mà là: hãy thận trọng với
+
+95
+00:02:31,118 --> 00:02:32,583
+thứ bạn vay nợ để chi trả,
+
+96
+00:02:32,583 --> 00:02:34,093
+thứ bạn từ bỏ, và người bạn
+
+97
+00:02:34,093 --> 00:02:35,780
+đấu với, khi tương lai đang đến.
+
+98
+00:02:36,230 --> 00:02:37,737
+Mọi nguồn và toàn bộ dòng thời
+
+99
+00:02:37,737 --> 00:02:39,323
+gian nằm trong video dài. Hãy bấm
+
+100
+00:02:39,323 --> 00:02:40,870
+vào video liên quan ở phía trên.

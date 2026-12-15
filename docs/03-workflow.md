@@ -29,6 +29,7 @@ Các bước (có cổng kiểm tra, dừng khi lỗi):
 | 7 | Xem lại khung hình (trích frame bằng ffmpeg) sửa lỗi layout | Không chữ bị cắt |
 | 8 | `python -m tools.vpipe package projects/<slug>` → 2 thumbnail A/B + `upload.md` (mô tả, nguồn, credit, tags) | – |
 | 9 | `/qa-video` | PASS checklist |
+| 9b | `python -m tools.vpipe publish projects/<slug>` → `publish/{long,short}_{en,vi}.md/.json/.srt`: 3–5 title (A/B), mô tả (hook, chapters có timestamp thật, nguồn, credit, khai báo AI), tags, hashtags, pinned comment, phụ đề SRT — từ `metadata.json` (Claude soạn; tool kiểm giới hạn YouTube + chặn số liệu không có trong script/research) | Người duyệt chọn title |
 | 10 | **Người** xem, upload bằng Studio, bật khai báo synthetic nếu cần | Người duyệt cuối |
 
 ### script.json (rút gọn)

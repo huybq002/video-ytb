@@ -1,5 +1,5 @@
 """python -m tools.vpipe <cmd> projects/<slug>
- cmds: validate | build | thumb | package"""
+ cmds: validate | build | thumb | package | publish   (publish = YouTube title/description/tags/chapters/SRT in EN+VI, needs metadata.json)"""
 import argparse, json, sys
 from pathlib import Path
 from . import schema, render, thumbnail
@@ -7,13 +7,16 @@ from . import schema, render, thumbnail
 
 def main():
     ap = argparse.ArgumentParser(prog="vpipe")
-    ap.add_argument("cmd", choices=["validate", "build", "thumb", "package"])
+    ap.add_argument("cmd", choices=["validate", "build", "thumb", "package", "publish"])
     ap.add_argument("project")
     ap.add_argument("--script", default="script.json")
     ap.add_argument("--lang", default="en")
     ap.add_argument("--no-subs", action="store_true")
     a = ap.parse_args()
     p = Path(a.project)
+    if a.cmd == "publish":
+        from . import metadata
+        sys.exit(1 if metadata.publish(p) else 0)
     s = json.loads((p / a.script).read_text())
     if a.cmd == "validate":
         errs = schema.validate(s)
@@ -43,6 +46,9 @@ def main():
             "## Disclosure\nVoice is synthetic (AI TTS). In Studio, answer the 'altered or synthetic content' question honestly: realistic-looking AI footage of real events/people = YES. This video uses only graphics/charts + licensed archive images.\n"
             "## Opinion flag\nThesis/analysis is the channel's interpretation; facts are sourced in research.md.\n")
         print("upload md written")
+        if (p / "metadata.json").exists():
+            from . import metadata
+            metadata.publish(p)
 
 
 if __name__ == "__main__":

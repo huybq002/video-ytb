@@ -1,0 +1,158 @@
+{
+  "chapters": [
+    {
+      "scene": "s01",
+      "en": "9,100 stores and one question",
+      "vi": "9.100 cửa hàng và một câu hỏi"
+    },
+    {
+      "scene": "s04",
+      "en": "How Blockbuster made its money",
+      "vi": "Blockbuster kiếm tiền như thế nào"
+    },
+    {
+      "scene": "s07",
+      "en": "Decision 1: The $905.6M payout",
+      "vi": "Quyết định 1: Khoản chi 905,6 triệu USD"
+    },
+    {
+      "scene": "s10",
+      "en": "Decision 2: Giving up late fees",
+      "vi": "Quyết định 2: Bỏ phí trả muộn"
+    },
+    {
+      "scene": "s12",
+      "en": "Decision 3: The boardroom fight",
+      "vi": "Quyết định 3: Cuộc chiến phòng họp"
+    },
+    {
+      "scene": "s14",
+      "en": "Total Access vs. streaming",
+      "vi": "Total Access và cuộc đua phát trực tuyến"
+    },
+    {
+      "scene": "s20",
+      "en": "Chapter 11",
+      "vi": "Nộp đơn bảo hộ phá sản"
+    },
+    {
+      "scene": "s22",
+      "en": "So did Netflix kill Blockbuster?",
+      "vi": "Netflix có giết chết Blockbuster?"
+    }
+  ],
+  "long": {
+    "en": {
+      "titles": [
+        "Why Blockbuster Really Died (It Wasn't Just Netflix)",
+        "The $905.6M Payout That Hurt Blockbuster More Than Netflix",
+        "Everyone Blames Netflix. The Filings Tell a Different Story",
+        "Blockbuster: 9,100 Stores and Three Costly Decisions",
+        "Blockbuster Didn't Lose to Netflix Alone"
+      ],
+      "hook": "Everyone blames Netflix for Blockbuster's collapse. But the filings and reporting point to three decisions made between 2004 and 2007.",
+      "body": "Blockbuster ran about 9,100 stores in 2004 and filed for Chapter 11 in 2010. Netflix was the threat, but a $905.6M payout funded by debt, the decision to give up late fees, and a boardroom fight left the company weaker before the real fight began.\nThis video is our reading of SEC filings and press reports. Every figure is traced to a source listed below; where a number is an estimate or disputed, we say so in the video.",
+      "tags": [
+        "blockbuster",
+        "netflix",
+        "why blockbuster failed",
+        "blockbuster bankruptcy",
+        "business case study",
+        "business history",
+        "why companies fail",
+        "late fees",
+        "blockbuster netflix",
+        "carl icahn",
+        "james keyes",
+        "john antioco",
+        "chapter 11",
+        "redbox",
+        "video rental"
+      ],
+      "hashtags": [
+        "#Blockbuster",
+        "#Netflix",
+        "#BusinessHistory"
+      ],
+      "pinned_comment": "Which of the three decisions do you think hurt Blockbuster most - the $905.6M payout, giving up late fees, or the boardroom fight? Every source is listed in the description."
+    },
+    "vi": {
+      "titles": [
+        "Blockbuster thực sự sụp đổ thế nào (không chỉ vì Netflix)",
+        "Khoản chi 905,6 triệu USD làm Blockbuster yếu hơn cả Netflix",
+        "Ai cũng đổ lỗi cho Netflix. Hồ sơ cho thấy điều khác",
+        "Blockbuster: 9.100 cửa hàng và ba quyết định đắt giá",
+        "Blockbuster không chỉ thua mỗi Netflix"
+      ],
+      "hook": "Ai cũng đổ lỗi cho Netflix khiến Blockbuster sụp đổ. Nhưng hồ sơ và báo chí chỉ ra ba quyết định từ 2004 đến 2007.",
+      "body": "Năm 2004 Blockbuster có khoảng 9.100 cửa hàng, và nộp đơn bảo hộ phá sản Chapter 11 vào năm 2010. Netflix là mối đe dọa, nhưng khoản chi 905,6 triệu USD bằng nợ vay, quyết định bỏ phí trả muộn và cuộc chiến phòng họp đã làm công ty yếu đi trước khi cuộc đối đầu thật sự bắt đầu.\nVideo là cách chúng tôi đọc hồ sơ SEC và báo chí. Mọi số liệu đều dẫn nguồn bên dưới; con số nào là ước tính hay còn tranh cãi, video đều nói rõ.",
+      "tags": [
+        "blockbuster",
+        "netflix",
+        "vì sao blockbuster sụp đổ",
+        "blockbuster phá sản",
+        "lịch sử kinh doanh",
+        "case study kinh doanh",
+        "vì sao doanh nghiệp thất bại",
+        "phí trả muộn",
+        "blockbuster và netflix",
+        "carl icahn",
+        "chapter 11",
+        "redbox",
+        "cho thuê đĩa"
+      ],
+      "hashtags": [
+        "#Blockbuster",
+        "#Netflix",
+        "#LichSuKinhDoanh"
+      ],
+      "pinned_comment": "Theo bạn quyết định nào hại Blockbuster nhất: khoản chi 905,6 triệu USD, bỏ phí trả muộn hay cuộc chiến phòng họp? Nguồn đầy đủ nằm ở phần mô tả."
+    }
+  },
+  "short": {
+    "en": {
+      "titles": [
+        "Everyone blames Netflix. They're missing this.",
+        "Blockbuster's $905.6M mistake in 3 minutes",
+        "Why Blockbuster really died (3-minute version)"
+      ],
+      "hook": "Everyone blames Netflix for Blockbuster. In 3 minutes: the $905.6M debt-funded payout, the late-fee decision, and the boardroom war.",
+      "body": "A short recap of our full analysis of Blockbuster's collapse. Sources are listed below and in the full video.",
+      "tags": [
+        "blockbuster",
+        "netflix",
+        "business history",
+        "shorts",
+        "why companies fail"
+      ],
+      "hashtags": [
+        "#Shorts",
+        "#Blockbuster",
+        "#Netflix"
+      ],
+      "pinned_comment": "Full story with every source listed: {LONG_URL}"
+    },
+    "vi": {
+      "titles": [
+        "Ai cũng đổ lỗi cho Netflix. Họ bỏ sót điều này.",
+        "Sai lầm 905,6 triệu USD của Blockbuster trong 3 phút",
+        "Blockbuster sụp đổ thế nào (bản 3 phút)"
+      ],
+      "hook": "Ai cũng đổ lỗi cho Netflix. Trong 3 phút: khoản chi 905,6 triệu USD bằng nợ vay, quyết định bỏ phí trả muộn và cuộc chiến phòng họp.",
+      "body": "Bản tóm tắt ngắn của phân tích đầy đủ về sự sụp đổ của Blockbuster. Nguồn nằm bên dưới và trong video đầy đủ.",
+      "tags": [
+        "blockbuster",
+        "netflix",
+        "lịch sử kinh doanh",
+        "shorts",
+        "vì sao doanh nghiệp thất bại"
+      ],
+      "hashtags": [
+        "#Shorts",
+        "#Blockbuster",
+        "#Netflix"
+      ],
+      "pinned_comment": "Câu chuyện đầy đủ, kèm mọi nguồn: {LONG_URL}"
+    }
+  }
+}

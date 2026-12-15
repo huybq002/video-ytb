@@ -9,4 +9,5 @@ QA `projects/$ARGUMENTS`. Be adversarial; output a PASS/FAIL table with evidence
 4. Rights: every image has credit with a permitted license; music license noted; no copied transcripts.
 5. Technical: `ffprobe` 1920x1080, 30fps, audio present, no silent gaps > 1.5s; check frames at 10 evenly spaced timestamps for clipped/overlapping text.
 6. Retention: hook in first 15s; no scene > 12s without a visual change; ends with payoff, not "like and subscribe" padding.
+7. Publish kit: `projects/$ARGUMENTS/publish/*.md` exist for long+short x en+vi with `Checks: ok`; titles not misleading vs the video; VI reads natural; Short kit links to the long video via `{LONG_URL}` placeholder; SRT present; no invented numbers.
 Verdict: PASS only if all pass. List concrete fixes otherwise.
