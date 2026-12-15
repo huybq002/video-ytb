@@ -1,0 +1,13 @@
+{
+  "name": "vpipe-remotion",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Remotion (React) animation layer for vpipe: renders each beat's illustrated HTML as an animated clip",
+  "dependencies": {
+    "@remotion/bundler": "4.0.250",
+    "@remotion/renderer": "4.0.250",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.250"
+  }
+}

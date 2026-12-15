@@ -59,3 +59,8 @@ Split each long scene into 2–3 beats of ≤10 s with a changing visual (progre
 - ~35 remaining stat/list/quote slides now use composed original SVG art (`tools/vpipe/illus.py`, own work, no third-party images). No figures changed; every number still traces to `script.json.sources`.
 - Rebuilt 4 variants; validate OK; frames reviewed on contact sheets. Not auditioned by ear. EN voice still Piper placeholder (edge-tts blocked in sandbox).
 - By design still data slides: timeline, bars, flows, grids, donut, line chart, maps.
+
+## Re-check: Remotion animation layer + finance background
+- Beats now render via Remotion (`tools/remotion`, docs/06-animation-remotion.md): 7 entrance styles, 6 camera moves, assemble/count-up/draw-on, 12 transitions. Durations unchanged; no content/figure changes.
+- Background decorations switched to finance motifs (coin, banknote, bars, trend, bank, card, %, coin stack). Own work.
+- Frames reviewed on contact sheets only; motion smoothness and audio not judged by ear/eye in real time.

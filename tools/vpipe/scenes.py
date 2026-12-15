@@ -137,19 +137,22 @@ def body(s):
 
 
 
-# ---- decorative background (original, generic cinema/rental motifs; seeded per scene so frames differ) ----
-_DECO = {
- "reel": '<circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="9" fill="currentColor"/>' + "".join(f'<circle cx="{50+27*__import__("math").cos(a*1.0472):.1f}" cy="{50+27*__import__("math").sin(a*1.0472):.1f}" r="8" fill="currentColor"/>' for a in range(6)),
- "ticket": '<path d="M8 24h84v16a10 10 0 000 20v16H8V60a10 10 0 000-20z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M62 24v52" stroke="currentColor" stroke-width="4" stroke-dasharray="6 5"/><path d="M30 50h20" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
- "popcorn": '<path d="M24 44h52l-7 46H31z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M40 46l3 42M50 46v42M60 46l-3 42" stroke="currentColor" stroke-width="4"/><circle cx="34" cy="34" r="11" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="52" cy="28" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="68" cy="36" r="10" fill="none" stroke="currentColor" stroke-width="5"/>',
- "clap": '<rect x="10" y="38" width="80" height="48" rx="5" fill="none" stroke="currentColor" stroke-width="5"/><path d="M10 38l8-20h70l-8 20M30 38l8-20M52 38l8-20M72 38l8-20" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>',
- "disc": '<circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="14" fill="none" stroke="currentColor" stroke-width="5"/><path d="M20 38a34 34 0 0122-18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+# ---- decorative background (original finance motifs; seeded per scene so frames differ) ----
+_DECO = {   # finance motifs (the channel's topic): coin, banknote, bar chart, trend line, bank, card, percent, coin stack
+ "coin": '<circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="33" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4 5"/><path d="M60 37c-3-5-17-6-19 1-2 8 19 6 18 15-1 8-16 7-20 1M50 29v8M50 63v8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
+ "bill": '<rect x="8" y="26" width="84" height="48" rx="6" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="13" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="22" cy="50" r="4" fill="currentColor"/><circle cx="78" cy="50" r="4" fill="currentColor"/><path d="M50 43v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+ "bars": '<path d="M10 90H92M10 90V10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="22" y="62" width="14" height="28" fill="none" stroke="currentColor" stroke-width="5"/><rect x="44" y="44" width="14" height="46" fill="none" stroke="currentColor" stroke-width="5"/><rect x="66" y="24" width="14" height="66" fill="none" stroke="currentColor" stroke-width="5"/>',
+ "trend": '<path d="M8 76l24-26 16 14 34-40" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 24h22v22" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 92H92" stroke="currentColor" stroke-width="4" stroke-dasharray="6 6"/>',
+ "bank": '<path d="M8 38L50 12l42 26z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M18 46v30M38 46v30M62 46v30M82 46v30M10 84H90M14 76H86" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
+ "card": '<rect x="8" y="22" width="84" height="56" rx="8" fill="none" stroke="currentColor" stroke-width="5"/><path d="M8 40H92" stroke="currentColor" stroke-width="10"/><path d="M20 62h22M60 62h20" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+ "pct": '<circle cx="28" cy="30" r="14" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="72" cy="70" r="14" fill="none" stroke="currentColor" stroke-width="6"/><path d="M80 18L20 82" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
+ "stack": '<ellipse cx="50" cy="26" rx="32" ry="10" fill="none" stroke="currentColor" stroke-width="5"/><path d="M18 26v16c0 6 14 10 32 10s32-4 32-10V26M18 42v16c0 6 14 10 32 10s32-4 32-10V42M18 58v16c0 6 14 10 32 10s32-4 32-10V58" fill="none" stroke="currentColor" stroke-width="5"/>',
 }
-_POS = [  # (icon, left, top, size vmin, rotate, color)  -- landscape-friendly; clipped by overflow
- [("reel", -6, -8, 34, -12, "--gold"), ("ticket", 84, 62, 30, 14, "--red"), ("disc", 88, 4, 18, 10, "--blue")],
- [("popcorn", 86, -4, 28, 12, "--red"), ("clap", -5, 66, 30, -10, "--blue"), ("reel", 90, 66, 20, 0, "--gold")],
- [("clap", 85, 2, 26, 9, "--teal"), ("disc", -6, -6, 26, -8, "--gold"), ("ticket", 78, 70, 28, -10, "--red")],
- [("ticket", -6, 2, 28, -14, "--blue"), ("reel", 84, -6, 30, 8, "--red"), ("popcorn", 3, 68, 26, 8, "--gold")],
+_POS = [  # (icon, left, top, size vmin, rotate, color)  -- clipped by overflow
+ [("coin", -6, -8, 34, -12, "--gold"), ("bars", 84, 62, 30, 8, "--teal"), ("pct", 88, 4, 18, 10, "--red"), ("bill", 2, 70, 24, -8, "--blue")],
+ [("bank", 86, -4, 28, 8, "--blue"), ("trend", -5, 66, 30, -6, "--teal"), ("coin", 90, 66, 20, 10, "--gold"), ("card", 4, -2, 20, -10, "--red")],
+ [("stack", 85, 2, 24, 9, "--gold"), ("bill", -6, -6, 28, -10, "--teal"), ("bars", 78, 70, 26, -6, "--blue"), ("pct", 6, 72, 18, 12, "--red")],
+ [("card", -6, 2, 26, -12, "--blue"), ("trend", 84, -6, 30, 6, "--red"), ("stack", 3, 68, 22, 8, "--gold"), ("coin", 88, 70, 22, -8, "--teal")],
 ]
 def deco(s):
     import hashlib, json

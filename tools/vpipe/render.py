@@ -7,9 +7,16 @@ from pathlib import Path
 from . import tts, visuals, captions, schema
 
 PAD, FPS = 0.45, 30
-CODE_V = hashlib.md5(b"".join((Path(__file__).parent / f).read_bytes() for f in ("scenes.py", "icons.py", "visuals.py", "captions.py")) + b"xfade1").hexdigest()[:8]
-XF = 0.3  # beat-to-beat dissolve seconds
-XF_KINDS = ["fade", "smoothleft", "fade", "smoothup", "fade", "wipeleft"]
+REMO = Path(__file__).resolve().parents[1] / "remotion"
+ANIM_SRC = b"".join(f.read_bytes() for f in sorted((REMO / "src").glob("*"))) if (REMO / "src").exists() else b""
+CODE_V = hashlib.md5(b"".join((Path(__file__).parent / f).read_bytes() for f in ("scenes.py", "icons.py", "visuals.py", "captions.py")) + b"xfade2" + ANIM_SRC).hexdigest()[:8]
+XF = 0.3  # beat-to-beat transition seconds
+# landscape / portrait pools of ffmpeg xfade styles (cycled with variety so no two neighbours look alike)
+XF_KINDS = ["fade", "smoothleft", "circleopen", "slideleft", "smoothup", "radial", "wipeleft", "rectcrop", "slideup", "fade", "vertopen", "diagtl"]
+XF_KINDS_V = ["fade", "smoothup", "circleopen", "slideup", "smoothleft", "radial", "wipeup", "rectcrop", "slidedown", "fade", "horzopen", "diagtl"]
+PRESETS = ["pop", "slide", "rise", "drop", "tilt", "wipe", "flip"]   # entrance styles (see tools/remotion/src/anim.js)
+CAMERAS = ["push", "panL", "pull", "panR", "rise", "rock"]
+USE_REMOTION = (REMO / "node_modules" / "remotion").exists() and __import__("os").environ.get("VPIPE_ANIM", "remotion") != "kb"
 
 
 def channel():
@@ -91,7 +98,7 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
     work = project / "build" / f"{stem}_{lang}"
     work.mkdir(parents=True, exist_ok=True)
 
-    plans, html_jobs = [], []
+    plans, html_jobs, remo_jobs = [], [], []
     for sc in s["scenes"]:
         sid = sc["id"]
         text = sc["narration_vi"] if lang == "vi" else sc["narration"]
@@ -130,18 +137,42 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
         ws = [b["n"] or 1 for b in p["beats"]]
         p["bdur"] = beat_times(p["text"], words, p["dur"], ws)
 
-    # 2) visuals (Pillow now; HTML collected -> one Playwright launch)
+    # 2) visuals (Pillow now; HTML collected -> Remotion animated clips, or one Playwright launch for stills)
+    gcount = [0]
     for p in plans:
         if p.get("cached"):
+            gcount[0] += len(p["beats"])
             continue
         p["pngs"] = []
         for k, b in enumerate(p["beats"]):
+            g = gcount[0]; gcount[0] += 1
             png = work / f"{p['sid']}_b{k}.png"
             h = visuals.prepare(b["v"], theme, png, project, size)
+            if h is not None and USE_REMOTION:
+                hp = work / f"{p['sid']}_b{k}.html"
+                hp.write_text(h)
+                nb_ = len(p["beats"])
+                frames = max(int(round((p["bdur"][k] + ((0.12 if p['hook'] else XF) if k < nb_ - 1 else 0)) * FPS)), 2)
+                job = dict(html=str(hp.resolve()), out=str((work / f"{p['sid']}_b{k}.mp4").resolve()), frames=frames, width=size[0], height=size[1], fps=FPS,
+                           preset=(["pop", "drop", "tilt"][g % 3] if p["hook"] else PRESETS[g % len(PRESETS)]), camera=CAMERAS[(g + g // 6) % len(CAMERAS)],
+                           seed=g, hook=p["hook"], exit=(k == nb_ - 1), delay=(0.0 if p["hook"] else 0.05 if k == 0 else 0.12))
+                jk = hashlib.md5((h + json.dumps({a: b for a, b in job.items() if a not in ("html", "out")}, sort_keys=True) + CODE_V).encode()).hexdigest()
+                kf = work / f"{p['sid']}_b{k}.rk"
+                if not (kf.exists() and kf.read_text() == jk and Path(job["out"]).exists()):
+                    remo_jobs.append((job, kf, jk))
+                p["pngs"].append(Path(job["out"]))
+                continue
             if h is not None:
                 (work / f"{p['sid']}_b{k}.html").write_text(h)
                 html_jobs.append({"in": str(work / f"{p['sid']}_b{k}.html"), "out": str(png)})
             p["pngs"].append(png)
+    if remo_jobs:
+        man = work / "remotion_jobs.json"
+        man.write_text(json.dumps([j for j, _, _ in remo_jobs]))
+        print(f"[remotion] rendering {len(remo_jobs)} animated beat clips ({sum(j['frames'] for j, _, _ in remo_jobs)} frames)")
+        subprocess.run(["node", str(REMO / "render.mjs"), str(man.resolve())], cwd=REMO, check=True)
+        for j, kf, jk in remo_jobs:
+            kf.write_text(jk)
     if html_jobs:
         man = work / "html_jobs.json"
         man.write_text(json.dumps(html_jobs))
@@ -163,14 +194,18 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
             inputs += ["-i", png.name]
             xf = 0.12 if p["hook"] else XF
             dd = d + (xf if k < n - 1 else 0)  # extend by the overlap so total length is unchanged
-            chains.append(f"[{k}:v]{kb(k, max(int(round(dd * FPS)), 2), size, p["hook"])},format=yuv420p,setsar=1[v{k}]")
+            if png.suffix == ".mp4":   # Remotion-animated clip (already includes the xfade overlap)
+                chains.append(f"[{k}:v]fps={FPS},format=yuv420p,setsar=1[v{k}]")
+            else:
+                chains.append(f"[{k}:v]{kb(k, max(int(round(dd * FPS)), 2), size, p["hook"])},format=yuv420p,setsar=1[v{k}]")
         if n == 1:
             vc = "[v0]null[vx]"
         else:
             parts, cur, acc = [], "v0", 0.0
             for k in range(1, n):
                 acc += p["bdur"][k - 1]
-                kind = "zoomin" if p["hook"] else XF_KINDS[(k + len(p["sid"]) + int(p["sid"][1:3] or 0)) % len(XF_KINDS)]
+                pool = XF_KINDS_V if size[1] > size[0] else XF_KINDS
+                kind = "zoomin" if p["hook"] else pool[(k * 5 + int(p["sid"][1:3] or 0) * 7 + len(p["sid"])) % len(pool)]
                 parts.append(f"[{cur}][v{k}]xfade=transition={kind}:duration={0.12 if p["hook"] else XF}:offset={acc - 0.0:.3f}[x{k}]")
                 cur = f"x{k}"
             vc = ";".join(parts) + f";[{cur}]null[vx]"
