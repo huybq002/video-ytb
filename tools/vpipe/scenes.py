@@ -6,14 +6,14 @@ from . import illus, maps
 
 TONE = {"blue": "var(--blue)", "teal": "var(--teal)", "red": "var(--red)", "gold": "var(--gold)", "ink": "var(--ink)"}
 CSS = """
-:root{--ink:#1B2A41;--muted:#55657C;--red:#E5384F;--gold:#F6B41E;--blue:#2F6FD0;--teal:#17A58F;--paper:#FFFDF6;--sand:#EBD9A8;--bg:#FFF6DC;--bg2:#FFE3A6}
+:root{--ink:#1D2B53;--muted:#5A6A8F;--red:#FF4D6D;--gold:#F5A300;--blue:#2E7CF6;--teal:#12C4A5;--violet:#7C5CFF;--paper:#FFFFFF;--sand:#DDE8FF;--bg:#F4FAFF;--bg2:#DDEFFF}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100vw;height:100vh;overflow:hidden}
-body{background:radial-gradient(90vmax 70vmax at 12% 6%,#FFFBEE 0%,rgba(255,251,238,0) 60%),radial-gradient(80vmax 60vmax at 100% 100%,rgba(255,170,120,.55),rgba(255,170,120,0) 62%),radial-gradient(70vmax 60vmax at 100% 0%,rgba(110,200,190,.38),rgba(110,200,190,0) 60%),linear-gradient(160deg,var(--bg),var(--bg2));font-family:'DejaVu Sans','Liberation Sans',sans-serif;color:var(--ink);position:relative}
-body:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(27,42,65,.07) 1.5px,transparent 1.6px);background-size:3.2vmin 3.2vmin}
-svg.art{width:min(68vmin,92vw);height:auto;filter:drop-shadow(.6vmin .8vmin 0 rgba(27,42,65,.18))}@media (orientation:portrait){svg.art{width:84vmin}}
-.cv{font-size:8.2vmin;font-weight:900;line-height:1.08;text-transform:uppercase;letter-spacing:.2vmin;max-width:92%}.cv b{color:var(--red)}svg.cvart{width:min(72vmin,92vw)!important}.cv.top{margin-bottom:-.5vmin}svg.map{width:min(86vmin,92vw);height:auto;filter:drop-shadow(.6vmin .8vmin 0 rgba(27,42,65,.18))}svg.chart{width:min(84vmin,94vw);height:auto;filter:drop-shadow(.6vmin .8vmin 0 rgba(27,42,65,.18))}@media (orientation:portrait){svg.map,svg.chart{width:88vmin}.cv{font-size:9vmin}}
-.deco{position:absolute;inset:0;overflow:hidden;pointer-events:none}.blob{position:absolute;border-radius:50%}.frame{position:absolute;inset:2.2vmin;border:.4vmin dashed rgba(27,42,65,.16);border-radius:3.4vmin}.dc{position:absolute;opacity:.34}.sp{position:absolute;width:1.1vmin;height:1.1vmin;border-radius:50%;opacity:.35}
+body{background:radial-gradient(70vmax 55vmax at 8% 4%,rgba(255,226,120,.55),rgba(255,226,120,0) 62%),radial-gradient(80vmax 60vmax at 100% 100%,rgba(255,140,190,.42),rgba(255,140,190,0) 62%),radial-gradient(70vmax 60vmax at 100% 0%,rgba(110,230,205,.40),rgba(110,230,205,0) 60%),radial-gradient(60vmax 50vmax at 0% 100%,rgba(150,130,255,.30),rgba(150,130,255,0) 60%),linear-gradient(165deg,var(--bg),var(--bg2));font-family:'DejaVu Sans','Liberation Sans',sans-serif;color:var(--ink);position:relative}
+body:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(29,43,83,.07) 1.5px,transparent 1.6px);background-size:3.2vmin 3.2vmin}
+svg.art{width:min(68vmin,92vw);height:auto;filter:drop-shadow(.6vmin .8vmin 0 rgba(29,43,83,.16))}@media (orientation:portrait){svg.art{width:84vmin}}
+.cv{font-size:8.2vmin;font-weight:900;line-height:1.08;text-transform:uppercase;letter-spacing:.2vmin;max-width:92%}.cv b{color:var(--red)}svg.cvart{width:min(72vmin,92vw)!important}.cv.top{margin-bottom:-.5vmin}svg.map{width:min(86vmin,92vw);height:auto;filter:drop-shadow(.6vmin .8vmin 0 rgba(29,43,83,.16))}svg.chart{width:min(84vmin,94vw);height:auto;filter:drop-shadow(.6vmin .8vmin 0 rgba(29,43,83,.16))}@media (orientation:portrait){svg.map,svg.chart{width:88vmin}.cv{font-size:9vmin}}
+.deco{position:absolute;inset:0;overflow:hidden;pointer-events:none}.blob{position:absolute;border-radius:50%}.frame{position:absolute;inset:2.2vmin;border:.4vmin dashed rgba(29,43,83,.14);border-radius:3.4vmin}.dc{position:absolute;opacity:.34}.sp{position:absolute;width:1.1vmin;height:1.1vmin;border-radius:50%;opacity:.35}
 .wrap{position:absolute;left:7vmin;right:7vmin;top:8vmin;bottom:25vmin;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2vmin;text-align:center}
 @media (orientation:portrait){.wrap{left:5vmin;right:5vmin;top:14vmin;bottom:62vmin}}
 .src{z-index:2;position:absolute;left:4vmin;top:2.2vmin;font-size:2.1vmin;color:var(--muted)}
@@ -38,13 +38,13 @@ svg.art{width:min(68vmin,92vw);height:auto;filter:drop-shadow(.6vmin .8vmin 0 rg
 /* richer object shading: tone fills become gradients (defs injected in render_html) */
 [fill="var(--blue)"]{fill:url(#gBlue)}[fill="var(--teal)"]{fill:url(#gTeal)}[fill="var(--red)"]{fill:url(#gRed)}[fill="var(--gold)"]{fill:url(#gGold)}[fill="var(--paper)"]{fill:url(#gPaper)}[fill="var(--sand)"]{fill:url(#gSand)}
 svg[style*="--a:var(--blue)"] [fill="var(--a)"]{fill:url(#gBlue)}svg[style*="--a:var(--teal)"] [fill="var(--a)"]{fill:url(#gTeal)}svg[style*="--a:var(--red)"] [fill="var(--a)"]{fill:url(#gRed)}svg[style*="--a:var(--gold)"] [fill="var(--a)"]{fill:url(#gGold)}
-svg.art,svg.cvart{background:radial-gradient(closest-side,rgba(255,196,90,.55),rgba(255,196,90,.18) 55%,rgba(255,196,90,0) 78%);padding:3vmin;overflow:visible}
-.ic{filter:drop-shadow(.5vmin .7vmin 0 rgba(27,42,65,.16))}
-.big{text-shadow:.45vmin .6vmin 0 rgba(27,42,65,.16)}
-.card{background:linear-gradient(180deg,#FFFFFF,#FFF4D6);border-width:.55vmin}
-.rays{position:absolute;left:50%;top:44%;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.30) 0 7deg,rgba(255,255,255,0) 7deg 18deg);border-radius:50%;-webkit-mask-image:radial-gradient(circle,transparent 0,transparent 5%,#000 30%);mask-image:radial-gradient(circle,transparent 0,transparent 5%,#000 30%)}
-.fc{position:absolute;width:5.6vmin;height:5.6vmin;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE08A,#F6B41E 60%,#D98E0B);border:.45vmin solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:3.2vmin;color:var(--ink);opacity:.85}
-.fb{position:absolute;width:9vmin;height:5vmin;border-radius:.8vmin;background:linear-gradient(135deg,#9FE3C3,#37B58A);border:.45vmin solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:3vmin;color:var(--ink);opacity:.8}
+svg.art,svg.cvart{background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(190,225,255,.55) 52%,rgba(190,225,255,0) 78%);padding:3vmin;overflow:visible}
+.ic{filter:drop-shadow(.5vmin .7vmin 0 rgba(29,43,83,.14))}.ic svg,svg.art>g{filter:url(#shine)}
+.big{text-shadow:.45vmin .6vmin 0 rgba(29,43,83,.14)}
+.card{background:linear-gradient(180deg,#FFFFFF,#E9F3FF);border-width:.5vmin;box-shadow:0 1.1vmin 0 rgba(29,43,83,.16),0 2.6vmin 4.5vmin rgba(46,124,246,.22)}
+.rays{position:absolute;left:50%;top:44%;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.65) 0 7deg,rgba(255,255,255,0) 7deg 18deg);border-radius:50%;-webkit-mask-image:radial-gradient(circle,transparent 0,transparent 5%,#000 30%);mask-image:radial-gradient(circle,transparent 0,transparent 5%,#000 30%)}
+.fc{position:absolute;width:5.6vmin;height:5.6vmin;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF0A8,#FFC53D 55%,#F29D0B);border:.45vmin solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:3.2vmin;color:var(--ink);opacity:.85}
+.fb{position:absolute;width:9vmin;height:5vmin;border-radius:.8vmin;background:linear-gradient(135deg,#B8F5DE,#2FD3A6);border:.45vmin solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:3vmin;color:var(--ink);opacity:.8}
 .band{position:absolute;left:0;right:0;bottom:0;height:9vmin;opacity:.42}
 
 .q{font-size:5.6vmin;font-weight:800;line-height:1.2;max-width:85%}.bubble{position:relative}
@@ -168,9 +168,9 @@ _POS = [  # (icon, left, top, size vmin, rotate, color)  -- clipped by overflow
 ]
 GRAD = ("<svg width='0' height='0' style='position:absolute'><defs>"
         + "".join(f"<linearGradient id='g{n}' x1='0' y1='0' x2='0.35' y2='1'><stop offset='0' stop-color='{a}'/><stop offset='1' stop-color='{b}'/></linearGradient>"
-                  for n, a, b in (("Blue", "#5C97EC", "#2158B0"), ("Teal", "#3CD3BA", "#0E8C79"), ("Red", "#FF6B7E", "#C42A41"), ("Gold", "#FFD76A", "#E69A0A"),
-                                  ("Paper", "#FFFFFF", "#FFF1CC"), ("Sand", "#F6E8BE", "#DCC48B")))
-        + "</defs></svg>")
+                  for n, a, b in (("Blue", "#7DBBFF", "#2468E8"), ("Teal", "#6DF2D4", "#0BAE92"), ("Red", "#FF9DB0", "#F0335A"), ("Gold", "#FFEB8A", "#FFAE1A"),
+                                  ("Paper", "#FFFFFF", "#E8F2FF"), ("Sand", "#F4F8FF", "#C9D8F7")))
+        + "<filter id='shine' x='-6%' y='-6%' width='112%' height='112%'><feGaussianBlur in='SourceAlpha' stdDeviation='2.2' result='bl'/><feSpecularLighting in='bl' surfaceScale='5' specularConstant='.85' specularExponent='24' lighting-color='#ffffff' result='sp'><feDistantLight azimuth='235' elevation='58'/></feSpecularLighting><feComposite in='sp' in2='SourceAlpha' operator='in' result='sp2'/><feComposite in='SourceGraphic' in2='sp2' operator='arithmetic' k1='0' k2='1' k3='.5' k4='0'/></filter></defs></svg>")
 
 
 def deco(s):
@@ -178,9 +178,9 @@ def deco(s):
     h = int(hashlib.md5(json.dumps(s, sort_keys=True, default=str).encode()).hexdigest(), 16)
     k = h % len(_POS)
     out = ['<div class="deco"><div class="rays"></div>',
-      '<div class="blob" style="left:-12vmin;top:-14vmin;width:60vmin;height:60vmin;background:radial-gradient(circle,rgba(246,180,30,.5),transparent 68%)"></div>',
-      '<div class="blob" style="right:-14vmin;bottom:8vmin;width:70vmin;height:70vmin;background:radial-gradient(circle,rgba(246,150,60,.42),transparent 68%)"></div>',
-      '<div class="blob" style="right:12%;top:-10vmin;width:40vmin;height:40vmin;background:radial-gradient(circle,rgba(229,56,79,.28),transparent 68%)"></div>',
+      '<div class="blob" style="left:-12vmin;top:-14vmin;width:60vmin;height:60vmin;background:radial-gradient(circle,rgba(255,205,70,.55),transparent 68%)"></div>',
+      '<div class="blob" style="right:-14vmin;bottom:8vmin;width:70vmin;height:70vmin;background:radial-gradient(circle,rgba(255,120,170,.42),transparent 68%)"></div>',
+      '<div class="blob" style="right:12%;top:-10vmin;width:40vmin;height:40vmin;background:radial-gradient(circle,rgba(124,92,255,.30),transparent 68%)"></div>',
       '<div class="frame"></div>']
     for ic, l, tp, sz, rot, col in _POS[k]:
         out.append(f'<svg class="dc" viewBox="0 0 100 100" style="left:{l}%;top:{tp}%;width:{sz}vmin;height:{sz}vmin;transform:rotate({rot}deg);color:var({col})">{_DECO[ic]}</svg>')
@@ -195,7 +195,7 @@ def deco(s):
             out.append(f'<i class="fb" style="left:{x}%;top:{y}%;transform:rotate({(h >> i) % 40 - 20}deg)">$</i>')
         else:
             out.append(f'<i class="fc" style="left:{x}%;top:{y}%">$</i>')
-    bars = "".join(f'<rect x="{i*40+6}" y="{60-(((h >> i) % 7)+2)*6}" width="28" height="80" rx="4" fill="{("#2F6FD0","#17A58F","#F6B41E","#E5384F")[(h >> (i+3)) % 4]}"/>' for i in range(48))
+    bars = "".join(f'<rect x="{i*40+6}" y="{60-(((h >> i) % 7)+2)*6}" width="28" height="80" rx="4" fill="{("#2E7CF6","#12C4A5","#FFC53D","#FF4D6D")[(h >> (i+3)) % 4]}"/>' for i in range(48))
     out.append(f'<svg class="band" viewBox="0 0 1920 60" preserveAspectRatio="none">{bars}</svg>')
     out.append('</div>')
     return "".join(out)

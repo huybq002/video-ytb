@@ -4,8 +4,14 @@ S = 'stroke="var(--ink)" stroke-width="4" stroke-linejoin="round" stroke-linecap
 
 def _person(x, y, body="var(--blue)", k=1.0, arm=False):
     a = f'<path d="M{x+16*k} {y-14*k} l{22*k} {-14*k}" fill="none" {S}/>' if arm else ""
-    return (f'<g><path d="M{x-20*k} {y} q0 {-30*k} {20*k} {-30*k} q{20*k} 0 {20*k} {30*k}z" fill="{body}" {S}/>'
-            f'<circle cx="{x}" cy="{y-42*k}" r="{13*k}" fill="#EBD7B0" {S}/>{a}</g>')
+    hx, hy, r = x, y - 42 * k, 13 * k
+    face = (f'<circle cx="{hx}" cy="{hy}" r="{r}" fill="#FFD9B5" {S}/>'
+            f'<path d="M{hx-r} {hy-r*.05} A{r} {r} 0 0 1 {hx+r} {hy-r*.05} Q{hx} {hy-r*.62} {hx-r} {hy-r*.05}Z" fill="#4A2F5E" stroke="var(--ink)" stroke-width="{2.4*k:.1f}" stroke-linejoin="round"/>'
+            f'<circle cx="{hx-r*.38}" cy="{hy+r*.12}" r="{1.7*k:.1f}" fill="var(--ink)"/><circle cx="{hx+r*.38}" cy="{hy+r*.12}" r="{1.7*k:.1f}" fill="var(--ink)"/>'
+            f'<path d="M{hx-r*.34} {hy+r*.46} q{r*.34} {r*.34} {r*.68} 0" fill="none" stroke="var(--ink)" stroke-width="{2*k:.1f}" stroke-linecap="round"/>'
+            f'<circle cx="{hx-r*.66}" cy="{hy+r*.42}" r="{2.3*k:.1f}" fill="#FF8FA8" opacity=".65"/><circle cx="{hx+r*.66}" cy="{hy+r*.42}" r="{2.3*k:.1f}" fill="#FF8FA8" opacity=".65"/>')
+    collar = f'<path d="M{x-7*k} {y-29*k} L{x} {y-17*k} L{x+7*k} {y-29*k}Z" fill="#fff" stroke="var(--ink)" stroke-width="{2.2*k:.1f}" stroke-linejoin="round"/><circle cx="{x}" cy="{y-9*k}" r="{1.8*k:.1f}" fill="#fff"/>'
+    return (f'<g><path d="M{x-20*k} {y} q0 {-30*k} {20*k} {-30*k} q{20*k} 0 {20*k} {30*k}z" fill="{body}" {S}/>{collar}{face}{a}</g>')
 
 
 def _bag(x, y, r=14):
@@ -85,22 +91,28 @@ def kiosk():
 # ---------- batch 2: replaces the remaining text slides ----------
 def _store(x, y, w=110, awn="var(--blue)"):
     h = w * .8
-    return (f'<g><rect x="{x}" y="{y+h*.32}" width="{w}" height="{h*.68}" fill="var(--paper)" {S}/><path d="M{x-8} {y+h*.32}L{x+6} {y}H{x+w-6}L{x+w+8} {y+h*.32}Z" fill="{awn}" {S}/>'
-            f'<rect x="{x+w*.38}" y="{y+h*.55}" width="{w*.24}" height="{h*.45}" fill="{awn}" {S}/></g>')
+    win = "".join(f'<rect x="{x+w*fx}" y="{y+h*.52}" width="{w*.24}" height="{h*.26}" rx="2" fill="#BFE8FF" {S}/><path d="M{x+w*fx+w*.04} {y+h*.74}L{x+w*fx+w*.12} {y+h*.56}" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>' for fx in (.08, .68))
+    stripes = "".join(f'<path d="M{x+w*f-3} {y}L{x+w*f-6+ (f-.5)*6} {y+h*.32}" stroke="#fff" stroke-width="{w*.07:.1f}" opacity=".7"/>' for f in (.25, .5, .75))
+    return (f'<g><rect x="{x}" y="{y+h*.32}" width="{w}" height="{h*.68}" fill="var(--paper)" {S}/><path d="M{x-8} {y+h*.32}L{x+6} {y}H{x+w-6}L{x+w+8} {y+h*.32}Z" fill="{awn}" {S}/>{stripes}'
+            f'<path d="M{x-8} {y+h*.32}q{w*.07} {h*.1} {w*.14} 0t{w*.14} 0t{w*.14} 0t{w*.14} 0t{w*.14} 0t{w*.14} 0t{w*.14} 0" fill="none" stroke="var(--ink)" stroke-width="2.6"/>'
+            f'{win}<rect x="{x+w*.38}" y="{y+h*.55}" width="{w*.24}" height="{h*.45}" rx="2" fill="{awn}" {S}/><circle cx="{x+w*.57}" cy="{y+h*.78}" r="2.2" fill="#fff"/></g>')
 
 
 def _monitor(x, y, w=150, h=100, col="var(--red)"):
     return (f'<g><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="var(--ink)" {S}/><rect x="{x+8}" y="{y+8}" width="{w-16}" height="{h-16}" rx="4" fill="{col}"/>'
-            f'<path d="M{x+w*.42} {y+h*.28}L{x+w*.64} {y+h*.5}L{x+w*.42} {y+h*.72}Z" fill="var(--paper)" {S}/><path d="M{x+w*.5} {y+h}v14M{x+w*.3} {y+h+16}h{w*.4}" {S}/></g>')
+            f'<path d="M{x+8} {y+8}H{x+w*.55}L{x+8} {y+h*.62}Z" fill="#fff" opacity=".22"/><circle cx="{x+w-14}" cy="{y+h-5}" r="2.4" fill="#5CF2C2"/>'
+            f'<path d="M{x+w*.42} {y+h*.28}L{x+w*.64} {y+h*.5}L{x+w*.42} {y+h*.72}Z" fill="var(--paper)" {S}/><path d="M{x+w*.5} {y+h}v14" {S}/><rect x="{x+w*.28}" y="{y+h+12}" width="{w*.44}" height="7" rx="3.5" fill="var(--sand)" {S}/></g>')
 
 
 def _weight(x, y, k=1.0, txt="DEBT"):
     return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-44 90L-26 6H26L44 90Z" fill="var(--red)" {S}/><path d="M0 6V-24" {S}/><circle cx="0" cy="-28" r="7" fill="none" {S}/>'
+            f'<path d="M-34 78L-22 18" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".4"/><circle cx="-30" cy="80" r="2.6" fill="#fff" opacity=".8"/><circle cx="30" cy="80" r="2.6" fill="#fff" opacity=".8"/>'
             f'<text x="0" y="66" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">{txt}</text></g>')
 
 
 def _clock(x, y, r=26):
-    return f'<g><circle cx="{x}" cy="{y}" r="{r}" fill="var(--paper)" {S}/><path d="M{x} {y}V{y-r*.6}M{x} {y}l{r*.5} {r*.3}" fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/></g>'
+    ticks = "".join(f'<path d="M{x+r*.82*__import__("math").sin(a*1.5708):.1f} {y-r*.82*__import__("math").cos(a*1.5708):.1f}l{-r*.1*__import__("math").sin(a*1.5708):.1f} {r*.1*__import__("math").cos(a*1.5708):.1f}" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>' for a in range(4))
+    return f'<g><circle cx="{x}" cy="{y}" r="{r}" fill="var(--paper)" {S}/>{ticks}<circle cx="{x}" cy="{y}" r="2.6" fill="var(--ink)"/><path d="M{x} {y}V{y-r*.6}M{x} {y}l{r*.5} {r*.3}" fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/></g>'
 
 
 def _arrow(x1, y1, x2, y2, col="var(--ink)", dash=False):
@@ -111,7 +123,9 @@ def _arrow(x1, y1, x2, y2, col="var(--ink)", dash=False):
 
 
 def _coin(x, y, r=20):
-    return f'<g><circle cx="{x}" cy="{y}" r="{r}" fill="var(--gold)" {S}/><text x="{x}" y="{y+r*.38}" text-anchor="middle" font-size="{r*1.1}" font-weight="900" fill="var(--ink)">$</text></g>'
+    return (f'<g><circle cx="{x}" cy="{y}" r="{r}" fill="var(--gold)" {S}/><circle cx="{x}" cy="{y}" r="{r*.76}" fill="none" stroke="var(--ink)" stroke-width="1.6" opacity=".35" stroke-dasharray="2 3"/>'
+            f'<text x="{x}" y="{y+r*.38}" text-anchor="middle" font-size="{r*1.1}" font-weight="900" fill="var(--ink)">$</text>'
+            f'<path d="M{x-r*.62} {y-r*.15} A{r*.66} {r*.66} 0 0 1 {x-r*.12} {y-r*.66}" fill="none" stroke="#fff" stroke-width="{max(r*.12,2):.1f}" stroke-linecap="round" opacity=".9"/></g>')
 
 
 def half():

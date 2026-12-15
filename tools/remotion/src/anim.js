@@ -102,7 +102,7 @@ export class Stage {
     wrap.querySelectorAll('.node .v').forEach((el) => { const n = fmtNum(el); if (n) this.counts.push({el, n}); });
     // highlighter underline on <b> keywords
     wrap.querySelectorAll('b').forEach((b, i) => {
-      b.style.backgroundImage = 'linear-gradient(transparent 62%, rgba(237,174,73,.55) 62%)';
+      b.style.backgroundImage = 'linear-gradient(transparent 62%, rgba(255,197,61,.6) 62%)';
       b.style.backgroundRepeat = 'no-repeat';
       b.style.backgroundSize = '0% 100%';
       b.style.boxDecorationBreak = 'clone';
@@ -119,7 +119,7 @@ export class Stage {
     }
     // punch flash overlay (hook)
     this.flash = document.createElement('div');
-    this.flash.style.cssText = 'position:absolute;inset:0;background:#FFFDF6;opacity:0;pointer-events:none;z-index:50';
+    this.flash.style.cssText = 'position:absolute;inset:0;background:#FFFFFF;opacity:0;pointer-events:none;z-index:50';
     this.root.appendChild(this.flash);
     this.curtain = document.createElement('div');
     this.curtain.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:60;overflow:hidden';
@@ -131,8 +131,8 @@ export class Stage {
   curtainSetup(kind) {
     this.curtain.innerHTML = '';
     this.cKind = kind;
-    const COL = ['#E5384F', '#F6B41E', '#17A58F', '#2F6FD0', '#1B2A41'];
-    const mk = (css, i) => { const d = document.createElement('div'); d.style.cssText = css + `;position:absolute;background:${COL[i % 5]};border:0.6vmin solid #1B2A41;box-sizing:border-box`; this.curtain.appendChild(d); return d; };
+    const COL = ['#FF4D6D', '#FFC53D', '#12C4A5', '#2E7CF6', '#7C5CFF'];
+    const mk = (css, i) => { const d = document.createElement('div'); d.style.cssText = css + `;position:absolute;background:${COL[i % 5]};border:0.6vmin solid #1D2B53;box-sizing:border-box`; this.curtain.appendChild(d); return d; };
     if (kind === 'stripes') this.cp = [0, 1, 2, 3, 4].map((i) => mk(`left:${i * 20 - 0.3}%;width:20.6%;top:-1%;height:102%`, i));
     else if (kind === 'iris') this.cp = [mk('left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;border-radius:50%', 4), mk('left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;border-radius:50%', 1), mk('left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;border-radius:50%', 0)];
     else if (kind === 'slash') this.cp = [mk('left:-60%;top:-60%;width:220%;height:220%', 0), mk('left:-60%;top:-60%;width:220%;height:220%', 1), mk('left:-60%;top:-60%;width:220%;height:220%', 3)];

@@ -67,3 +67,7 @@ Split each long scene into 2–3 beats of ≤10 s with a changing visual (progre
 
 ## Re-check: scene transitions + SFX
 - Curtain transitions on scene cuts; animation-synced SFX (all original/procedural, no third-party audio). Loudness −17.0 (EN) / −19.9 (VI) LUFS, peak ≤ −0.9 dBFS. Not auditioned by ear.
+
+## Re-check: bright palette + more detailed illustrations
+- Palette moved from cream/sepia to a bright clean look (sky/white base with yellow/mint/pink/violet glows; vivid blue/mint/coral/gold). Objects have gradient fills + specular shine; people got faces/hair/collars; stores got windows/awning stripes; monitors/coins/clocks got glare/ticks. All own work.
+- 4 variants rebuilt; frames reviewed on contact sheets only.

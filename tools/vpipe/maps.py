@@ -49,7 +49,7 @@ def map_svg(kind="us", pins=(), highlight=("USA",)):
         pin_svg += (f'<g><circle cx="{x:.1f}" cy="{y:.1f}" r="22" fill="var(--red)" opacity=".25"/><circle cx="{x:.1f}" cy="{y:.1f}" r="10" fill="var(--red)" stroke="var(--ink)" stroke-width="4"/>'
                     f'<text x="{x+20:.1f}" y="{y-16:.1f}" font-size="34" font-weight="900" fill="var(--ink)" stroke="var(--paper)" stroke-width="7" paint-order="stroke">{lab}</text></g>')
     return (f'<svg class="map" viewBox="0 0 {W} {H:.0f}" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans,Liberation Sans,sans-serif">'
-            f'<rect x="0" y="0" width="{W}" height="{H:.0f}" rx="22" fill="#DCE7E4" stroke="var(--ink)" stroke-width="5"/>'
+            f'<rect x="0" y="0" width="{W}" height="{H:.0f}" rx="22" fill="#CFE9FF" stroke="var(--ink)" stroke-width="5"/>'
             f'<clipPath id="c"><rect x="0" y="0" width="{W}" height="{H:.0f}" rx="22"/></clipPath><g clip-path="url(#c)">'
             f'<g fill="var(--paper)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" opacity=".95">{"".join(base)}</g>'
             f'<g fill="var(--gold)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round">{"".join(hi)}</g>{pin_svg}</g></svg>')

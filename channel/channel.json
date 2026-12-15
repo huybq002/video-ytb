@@ -29,12 +29,12 @@
     "uploads_per_week": 3
   },
   "theme": {
-    "bg1": "#FBF4E4",
-    "bg2": "#F0E2BF",
-    "ink": "#1B2A41",
-    "muted": "#5C6B80",
-    "accent": "#D1495B",
-    "cap_hi": "#FFC857"
+    "bg1": "#F4FAFF",
+    "bg2": "#DDEFFF",
+    "ink": "#1D2B53",
+    "muted": "#5A6A8F",
+    "accent": "#FF4D6D",
+    "cap_hi": "#FFC53D"
   },
   "voices": {
     "en": {
