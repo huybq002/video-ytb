@@ -6,14 +6,14 @@ from . import illus, maps
 
 TONE = {"blue": "var(--blue)", "teal": "var(--teal)", "red": "var(--red)", "gold": "var(--gold)", "ink": "var(--ink)"}
 CSS = """
-:root{--ink:#1B2A41;--muted:#5C6B80;--red:#D1495B;--gold:#EDAE49;--blue:#3D6FB6;--teal:#2A9D8F;--paper:#FFFDF6;--sand:#E8D9B5;--bg:#FBF4E4;--bg2:#F0E2BF}
+:root{--ink:#1B2A41;--muted:#55657C;--red:#E5384F;--gold:#F6B41E;--blue:#2F6FD0;--teal:#17A58F;--paper:#FFFDF6;--sand:#EBD9A8;--bg:#FFF6DC;--bg2:#FFE3A6}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100vw;height:100vh;overflow:hidden}
-body{background:radial-gradient(120vmax 90vmax at 20% 10%,var(--bg) 40%,var(--bg2));font-family:'DejaVu Sans','Liberation Sans',sans-serif;color:var(--ink);position:relative}
+body{background:radial-gradient(90vmax 70vmax at 12% 6%,#FFFBEE 0%,rgba(255,251,238,0) 60%),radial-gradient(80vmax 60vmax at 100% 100%,rgba(255,170,120,.55),rgba(255,170,120,0) 62%),radial-gradient(70vmax 60vmax at 100% 0%,rgba(110,200,190,.38),rgba(110,200,190,0) 60%),linear-gradient(160deg,var(--bg),var(--bg2));font-family:'DejaVu Sans','Liberation Sans',sans-serif;color:var(--ink);position:relative}
 body:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(27,42,65,.07) 1.5px,transparent 1.6px);background-size:3.2vmin 3.2vmin}
 svg.art{width:min(68vmin,92vw);height:auto;filter:drop-shadow(.6vmin .8vmin 0 rgba(27,42,65,.18))}@media (orientation:portrait){svg.art{width:84vmin}}
 .cv{font-size:8.2vmin;font-weight:900;line-height:1.08;text-transform:uppercase;letter-spacing:.2vmin;max-width:92%}.cv b{color:var(--red)}svg.cvart{width:min(72vmin,92vw)!important}.cv.top{margin-bottom:-.5vmin}svg.map{width:min(86vmin,92vw);height:auto;filter:drop-shadow(.6vmin .8vmin 0 rgba(27,42,65,.18))}svg.chart{width:min(84vmin,94vw);height:auto;filter:drop-shadow(.6vmin .8vmin 0 rgba(27,42,65,.18))}@media (orientation:portrait){svg.map,svg.chart{width:88vmin}.cv{font-size:9vmin}}
-.deco{position:absolute;inset:0;overflow:hidden;pointer-events:none}.blob{position:absolute;border-radius:50%}.frame{position:absolute;inset:2.2vmin;border:.4vmin dashed rgba(27,42,65,.16);border-radius:3.4vmin}.dc{position:absolute;opacity:.17}.sp{position:absolute;width:1.1vmin;height:1.1vmin;border-radius:50%;opacity:.35}
+.deco{position:absolute;inset:0;overflow:hidden;pointer-events:none}.blob{position:absolute;border-radius:50%}.frame{position:absolute;inset:2.2vmin;border:.4vmin dashed rgba(27,42,65,.16);border-radius:3.4vmin}.dc{position:absolute;opacity:.34}.sp{position:absolute;width:1.1vmin;height:1.1vmin;border-radius:50%;opacity:.35}
 .wrap{position:absolute;left:7vmin;right:7vmin;top:8vmin;bottom:25vmin;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3.2vmin;text-align:center}
 @media (orientation:portrait){.wrap{left:5vmin;right:5vmin;top:14vmin;bottom:62vmin}}
 .src{z-index:2;position:absolute;left:4vmin;top:2.2vmin;font-size:2.1vmin;color:var(--muted)}
@@ -35,6 +35,18 @@ svg.art{width:min(68vmin,92vw);height:auto;filter:drop-shadow(.6vmin .8vmin 0 rg
 .tl{display:flex;width:100%;justify-content:space-between;position:relative;padding-top:2vmin}.tl:before{content:"";position:absolute;left:3%;right:3%;top:13vmin;height:.9vmin;background:var(--ink);border-radius:1vmin}
 .ev{display:flex;flex-direction:column;align-items:center;gap:1.1vmin;width:14%}.ev .d{font-size:2.8vmin;font-weight:900}.ev .t{font-size:2.3vmin;line-height:1.2;color:var(--muted);font-weight:600}.ev .dot{width:3vmin;height:3vmin;border-radius:50%;background:var(--c,var(--gold));border:.6vmin solid var(--ink);margin:1.2vmin 0}
 @media (orientation:portrait){.tl{flex-direction:column;gap:1.4vmin;align-items:flex-start;padding-left:3vmin}.tl:before{left:21.2vmin;right:auto;top:2%;bottom:2%;width:.9vmin;height:auto}.ev{flex-direction:row;width:100%;gap:2.4vmin;text-align:left}.ev .d{width:15vmin;text-align:right}.ev .ic{--s:7vmin}.ev .dot{margin:0}.ev .t{font-size:2.9vmin}}
+/* richer object shading: tone fills become gradients (defs injected in render_html) */
+[fill="var(--blue)"]{fill:url(#gBlue)}[fill="var(--teal)"]{fill:url(#gTeal)}[fill="var(--red)"]{fill:url(#gRed)}[fill="var(--gold)"]{fill:url(#gGold)}[fill="var(--paper)"]{fill:url(#gPaper)}[fill="var(--sand)"]{fill:url(#gSand)}
+svg[style*="--a:var(--blue)"] [fill="var(--a)"]{fill:url(#gBlue)}svg[style*="--a:var(--teal)"] [fill="var(--a)"]{fill:url(#gTeal)}svg[style*="--a:var(--red)"] [fill="var(--a)"]{fill:url(#gRed)}svg[style*="--a:var(--gold)"] [fill="var(--a)"]{fill:url(#gGold)}
+svg.art,svg.cvart{background:radial-gradient(closest-side,rgba(255,196,90,.55),rgba(255,196,90,.18) 55%,rgba(255,196,90,0) 78%);padding:3vmin;overflow:visible}
+.ic{filter:drop-shadow(.5vmin .7vmin 0 rgba(27,42,65,.16))}
+.big{text-shadow:.45vmin .6vmin 0 rgba(27,42,65,.16)}
+.card{background:linear-gradient(180deg,#FFFFFF,#FFF4D6);border-width:.55vmin}
+.rays{position:absolute;left:50%;top:44%;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.30) 0 7deg,rgba(255,255,255,0) 7deg 18deg);border-radius:50%;-webkit-mask-image:radial-gradient(circle,transparent 0,transparent 5%,#000 30%);mask-image:radial-gradient(circle,transparent 0,transparent 5%,#000 30%)}
+.fc{position:absolute;width:5.6vmin;height:5.6vmin;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE08A,#F6B41E 60%,#D98E0B);border:.45vmin solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:3.2vmin;color:var(--ink);opacity:.85}
+.fb{position:absolute;width:9vmin;height:5vmin;border-radius:.8vmin;background:linear-gradient(135deg,#9FE3C3,#37B58A);border:.45vmin solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:3vmin;color:var(--ink);opacity:.8}
+.band{position:absolute;left:0;right:0;bottom:0;height:9vmin;opacity:.42}
+
 .q{font-size:5.6vmin;font-weight:800;line-height:1.2;max-width:85%}.bubble{position:relative}
 """
 
@@ -154,14 +166,21 @@ _POS = [  # (icon, left, top, size vmin, rotate, color)  -- clipped by overflow
  [("stack", 85, 2, 24, 9, "--gold"), ("bill", -6, -6, 28, -10, "--teal"), ("bars", 78, 70, 26, -6, "--blue"), ("pct", 6, 72, 18, 12, "--red")],
  [("card", -6, 2, 26, -12, "--blue"), ("trend", 84, -6, 30, 6, "--red"), ("stack", 3, 68, 22, 8, "--gold"), ("coin", 88, 70, 22, -8, "--teal")],
 ]
+GRAD = ("<svg width='0' height='0' style='position:absolute'><defs>"
+        + "".join(f"<linearGradient id='g{n}' x1='0' y1='0' x2='0.35' y2='1'><stop offset='0' stop-color='{a}'/><stop offset='1' stop-color='{b}'/></linearGradient>"
+                  for n, a, b in (("Blue", "#5C97EC", "#2158B0"), ("Teal", "#3CD3BA", "#0E8C79"), ("Red", "#FF6B7E", "#C42A41"), ("Gold", "#FFD76A", "#E69A0A"),
+                                  ("Paper", "#FFFFFF", "#FFF1CC"), ("Sand", "#F6E8BE", "#DCC48B")))
+        + "</defs></svg>")
+
+
 def deco(s):
     import hashlib, json
     h = int(hashlib.md5(json.dumps(s, sort_keys=True, default=str).encode()).hexdigest(), 16)
     k = h % len(_POS)
-    out = ['<div class="deco">',
-      '<div class="blob" style="left:-12vmin;top:-14vmin;width:60vmin;height:60vmin;background:radial-gradient(circle,rgba(237,174,73,.22),transparent 68%)"></div>',
-      '<div class="blob" style="right:-14vmin;bottom:8vmin;width:70vmin;height:70vmin;background:radial-gradient(circle,rgba(237,174,73,.16),transparent 68%)"></div>',
-      '<div class="blob" style="right:12%;top:-10vmin;width:40vmin;height:40vmin;background:radial-gradient(circle,rgba(209,73,91,.12),transparent 68%)"></div>',
+    out = ['<div class="deco"><div class="rays"></div>',
+      '<div class="blob" style="left:-12vmin;top:-14vmin;width:60vmin;height:60vmin;background:radial-gradient(circle,rgba(246,180,30,.5),transparent 68%)"></div>',
+      '<div class="blob" style="right:-14vmin;bottom:8vmin;width:70vmin;height:70vmin;background:radial-gradient(circle,rgba(246,150,60,.42),transparent 68%)"></div>',
+      '<div class="blob" style="right:12%;top:-10vmin;width:40vmin;height:40vmin;background:radial-gradient(circle,rgba(229,56,79,.28),transparent 68%)"></div>',
       '<div class="frame"></div>']
     for ic, l, tp, sz, rot, col in _POS[k]:
         out.append(f'<svg class="dc" viewBox="0 0 100 100" style="left:{l}%;top:{tp}%;width:{sz}vmin;height:{sz}vmin;transform:rotate({rot}deg);color:var({col})">{_DECO[ic]}</svg>')
@@ -170,10 +189,18 @@ def deco(s):
         x, y = (h >> (i * 5)) % 96, (h >> (i * 7 + 3)) % 80
         c = ("--gold", "--red", "--blue", "--teal")[(h >> i) % 4]
         out.append(f'<i class="sp" style="left:{x}%;top:{y}%;background:var({c})"></i>')
+    for i in range(7):   # floating coins / banknotes
+        x, y = ((h >> (i * 4 + 1)) % 6 + 1) if i % 2 == 0 else ((h >> (i * 4 + 1)) % 5 + 89), 6 + (h >> (i * 6 + 5)) % 74
+        if i % 3 == 2:
+            out.append(f'<i class="fb" style="left:{x}%;top:{y}%;transform:rotate({(h >> i) % 40 - 20}deg)">$</i>')
+        else:
+            out.append(f'<i class="fc" style="left:{x}%;top:{y}%">$</i>')
+    bars = "".join(f'<rect x="{i*40+6}" y="{60-(((h >> i) % 7)+2)*6}" width="28" height="80" rx="4" fill="{("#2F6FD0","#17A58F","#F6B41E","#E5384F")[(h >> (i+3)) % 4]}"/>' for i in range(48))
+    out.append(f'<svg class="band" viewBox="0 0 1920 60" preserveAspectRatio="none">{bars}</svg>')
     out.append('</div>')
     return "".join(out)
 
 
 def render_html(s):
     src = f'<div class="src">{s["src"]}</div>' if s.get("src") else ""
-    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{deco(s)}{src}<div class="wrap">{body(s)}</div></body></html>'
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{GRAD}{deco(s)}{src}<div class="wrap">{body(s)}</div></body></html>'

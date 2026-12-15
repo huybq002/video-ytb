@@ -113,7 +113,9 @@ export class Stage {
     if (deco) {
       this.extra.deco = [...deco.querySelectorAll('.blob')].map((el) => ({el, k: 'blob'}))
         .concat([...deco.querySelectorAll('.dc')].map((el) => ({el, k: 'dc'})))
-        .concat([...deco.querySelectorAll('.sp')].map((el) => ({el, k: 'sp', o0: this.base(el)})));
+        .concat([...deco.querySelectorAll('.sp')].map((el) => ({el, k: 'sp', o0: this.base(el)})))
+        .concat([...deco.querySelectorAll('.fc,.fb')].map((el) => ({el, k: 'fc', r0: parseFloat((el.style.transform.match(/-?[\d.]+/) || [0])[0])})))
+        .concat([...deco.querySelectorAll('.rays')].map((el) => ({el, k: 'rays'})));
     }
     // punch flash overlay (hook)
     this.flash = document.createElement('div');
@@ -285,6 +287,8 @@ export class Stage {
       const ph = i * 1.7 + seed;
       if (k === 'blob') { el.style.translate = `${Math.sin(t * 0.55 + ph) * 3}vmin ${Math.cos(t * 0.42 + ph) * 2.4}vmin`; el.style.scale = String(1 + Math.sin(t * 0.5 + ph) * 0.07); }
       else if (k === 'dc') { const q = sp(frame, fps, 0.05 + i * 0.07, 'bouncy'); el.style.rotate = `${Math.sin(t * 0.7 + ph) * 7}deg`; el.style.translate = `${Math.sin(t * 0.5 + ph) * 1.2 - (1 - q) * 6}vmin ${Math.cos(t * 0.6 + ph) * 1.6}vmin`; el.style.scale = String(0.6 + 0.4 * q); }
+      else if (k === 'fc') { el.style.translate = `${Math.sin(t * 0.6 + ph) * 2.5}vmin ${Math.sin(t * 0.9 + ph * 1.3) * 3.5}vmin`; el.style.rotate = `${Math.sin(t * 0.8 + ph) * 25}deg`; el.style.scale = String(0.9 + 0.12 * Math.sin(t * 1.4 + ph)); }
+      else if (k === 'rays') el.style.rotate = `${t * 2.2}deg`;
       else el.style.opacity = String((o0 ?? 0.35) * (0.45 + 0.55 * Math.sin(t * 1.8 + ph * 2) ** 2));
     });
   }
