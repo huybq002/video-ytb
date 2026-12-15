@@ -71,3 +71,7 @@ Split each long scene into 2–3 beats of ≤10 s with a changing visual (progre
 ## Re-check: bright palette + more detailed illustrations
 - Palette moved from cream/sepia to a bright clean look (sky/white base with yellow/mint/pink/violet glows; vivid blue/mint/coral/gold). Objects have gradient fills + specular shine; people got faces/hair/collars; stores got windows/awning stripes; monitors/coins/clocks got glare/ticks. All own work.
 - 4 variants rebuilt; frames reviewed on contact sheets only.
+
+## Fix: hook layout + EN subtitles
+- 16:9 hook (cover) no longer overflows the frame / overlaps captions (smaller art + headline in landscape); hook beat transition changed from zoomin to a quick slide.
+- EN videos now carry English captions only (VI sub-line is opt-in via `"bilingual_subs": true`).

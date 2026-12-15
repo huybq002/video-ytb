@@ -139,7 +139,7 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
             if lang == "vi":
                 vis.update(ov)
             beats.append({"n": b.get("n"), "v": vis})
-        sub = sc.get("narration_vi") if (lang == "en" and subs and "vi" in s.get("languages", [])) else None
+        sub = sc.get("narration_vi") if (lang == "en" and subs and s.get("bilingual_subs", False) and "vi" in s.get("languages", [])) else None
         key = hashlib.md5(json.dumps([CODE_V, text, beats, sub, voice, theme, size, lang, bool(sc.get("hook"))], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         plans.append(dict(sid=sid, text=text, beats=beats, sub=sub, key=key, hook=bool(sc.get("hook"))))
 
@@ -180,6 +180,7 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
             h = visuals.prepare(b["v"], theme, png, project, size)
             if h is not None and USE_REMOTION:
                 hp = work / f"{p['sid']}_b{k}.html"
+                old_h = hp.read_text() if hp.exists() else ""
                 hp.write_text(h)
                 nb_ = len(p["beats"])
                 frames = max(int(round((p["bdur"][k] + ((0.12 if p['hook'] else XF) if k < nb_ - 1 else 0)) * FPS)), 2)
@@ -191,6 +192,10 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
                 p.setdefault("delays", {})[k] = job["delay"]
                 jk = hashlib.md5((h + json.dumps({a: b for a, b in job.items() if a not in ("html", "out")}, sort_keys=True) + CODE_V).encode()).hexdigest()
                 kf = work / f"{p['sid']}_b{k}.rk"
+                strip = lambda x: re.sub(r"<style>.*?</style>", "", x, flags=re.S)
+                adopt = bool(__import__("os").environ.get("VPIPE_ADOPT")) and kf.exists() and Path(job["out"]).exists() and old_h and strip(old_h) == strip(h) and 'class="cv ' not in h
+                if adopt:
+                    kf.write_text(jk)   # CSS-only change that does not touch this beat: keep the rendered clip
                 if not (kf.exists() and kf.read_text() == jk and Path(job["out"]).exists()):
                     remo_jobs.append((job, kf, jk))
                 p["pngs"].append(Path(job["out"]))
@@ -238,7 +243,7 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
             for k in range(1, n):
                 acc += p["bdur"][k - 1]
                 pool = XF_KINDS_V if size[1] > size[0] else XF_KINDS
-                kind = "zoomin" if p["hook"] else pool[(k * 5 + int(p["sid"][1:3] or 0) * 7 + len(p["sid"])) % len(pool)]
+                kind = "slideleft" if p["hook"] else pool[(k * 5 + int(p["sid"][1:3] or 0) * 7 + len(p["sid"])) % len(pool)]
                 parts.append(f"[{cur}][v{k}]xfade=transition={kind}:duration={0.12 if p["hook"] else XF}:offset={acc - 0.0:.3f}[x{k}]")
                 cur = f"x{k}"
             vc = ";".join(parts) + f";[{cur}]null[vx]"
