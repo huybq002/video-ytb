@@ -123,18 +123,100 @@ def boom():
     return (body + click) * 0.9
 
 
+def coin():
+    """bright two-hit 'cha-ching' (inharmonic metallic partials)"""
+    n = int(0.7 * SR); t = np.arange(n) / SR; x = np.zeros(n)
+    for t0, base, g in ((0.0, 1.0, 1.0), (0.085, 1.335, 0.9)):
+        m = t >= t0
+        tt = (t - t0)[m]
+        x[m] += sum(np.sin(2 * np.pi * f * base * tt + i) * w for i, (f, w) in enumerate(((2093, 1), (3136, .7), (4699, .5), (6271, .3)))) * np.exp(-tt * 9) * g * 0.22
+    return x
+
+
+def tick(freq=1800):
+    n = int(0.035 * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * freq * t) + 0.5 * np.random.default_rng(int(freq)).standard_normal(n) * 0.3) * np.exp(-t * 120) * 0.5
+
+
+def thump(f0=68, secs=0.3):
+    n = int(secs * SR); t = np.arange(n) / SR
+    return np.sin(2 * np.pi * np.cumsum(f0 * np.exp(-t * 5) + 30) / SR) * np.exp(-t * 11) * 0.9
+
+
+def sweep(f1, f2, secs=0.35, decay=5.0, harm=0.35):
+    n = int(secs * SR); t = np.arange(n) / SR
+    f = f1 * (f2 / f1) ** (t / secs)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    return (np.sin(ph) + harm * np.sin(2 * ph)) * np.exp(-t * decay) * np.minimum(1, t * 200) * 0.5
+
+
+def riser(secs=0.34, seed=5):
+    n = int(secs * SR); rng = np.random.default_rng(seed)
+    x = rng.standard_normal(n); out = np.zeros(n)
+    for lo, hi in ((500, 1200), (1200, 3500), (3500, 7000)):
+        out += sosfilt(butter(2, [lo, hi], "bp", fs=SR, output="sos"), x)
+    env = np.linspace(0, 1, n) ** 2.2
+    return out * env / (np.abs(out).max() + 1e-9) * 0.55
+
+
+def sparkle(seed=2):
+    rng = np.random.default_rng(seed); n = int(0.5 * SR); x = np.zeros(n)
+    for k in range(5):
+        i0 = int(k * 0.05 * SR); f = 2500 + 700 * k
+        L = int(0.12 * SR); t = np.arange(L) / SR
+        x[i0:i0 + L] += np.sin(2 * np.pi * f * t) * np.exp(-t * 30) * 0.3
+    return x
+
+
+_PENT = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.7, 1318.5]   # C major pentatonic: pops sound musical, not identical
+
+
 def sfx_track(events, total, out):
-    """events: [(time_s, kind)] kind in beat|scene. Returns wav path."""
+    """events: [(time_s, kind[, arg])]. Legacy kinds (offset built in): hit | beat | scene.
+    Absolute-time kinds: coin, tick (arg=freq), down, up, pop (arg=index -> pentatonic note), pin, swell, whoosh(arg=0/1 direction), scenecut."""
     n = int((total + 2) * SR)
     x = np.zeros(n)
-    wb, ws, pp, pd, bm = whoosh(0.32, 1), whoosh(0.55, 2), pop(1046), pop(660), boom()
-    for t, kind in events:
-        i = max(int((t - (0.0 if kind == "hit" else 0.12 if kind == "beat" else 0.2)) * SR), 0)
-        for s, g in ((bm, 1.0), (wb, 0.5)) if kind == "hit" else ((wb, 0.55), (pp, 0.35)) if kind == "beat" else ((ws, 0.9), (pd, 0.45)):
-            m = min(len(s), n - i)
-            if m > 0:
-                x[i:i + m] += s[:m] * g
-    _write(out, x * 0.8)
+    cache = {}
+
+    def get(name, arg=None):
+        k = (name, arg)
+        if k not in cache:
+            cache[k] = {
+                "wb": lambda: whoosh(0.32, 1), "ws": lambda: whoosh(0.55, 2), "bm": boom, "coin": coin, "thump": thump,
+                "tick": lambda: tick(arg or 1800), "down": lambda: sweep(700, 110, 0.4, 6), "up": lambda: (lambda a, b: np.pad(a, (0, len(b) - len(a))) + b)(sweep(380, 1500, 0.32, 5), sparkle()),
+                "pop": lambda: pop(_PENT[(arg or 0) % len(_PENT)]), "pin": lambda: pop(1568) + 0.4 * np.concatenate([np.zeros(int(0.09 * SR)), pop(1568)])[:int(0.16 * SR)],
+                "riser": lambda: riser(0.34), "swell": lambda: riser(0.7, 9) * 0.6,
+                "whd": lambda: whoosh(0.42, 7, up=False), "whu": lambda: whoosh(0.42, 8, up=True),
+            }[name]()
+        return cache[k]
+
+    def put(name, t, g=1.0, arg=None):
+        s_ = get(name, arg); i = max(int(t * SR), 0); m = min(len(s_), n - i)
+        if m > 0:
+            x[i:i + m] += s_[:m] * g
+
+    for ev in events:
+        t, kind = ev[0], ev[1]
+        arg = ev[2] if len(ev) > 2 else None
+        if kind == "hit":
+            put("bm", t, 1.0); put("wb", t, 0.5)
+        elif kind == "beat":
+            put("wb", t - 0.12, 0.5); put("pop", t - 0.12, 0.33, arg)
+        elif kind == "scene":
+            put("ws", t - 0.2, 0.9); put("pop", t - 0.2, 0.4, 2)
+        elif kind == "scenecut":   # curtain covers the cut: riser in, thump on the cut, whoosh as it uncovers
+            put("riser", t - 0.34, 0.8); put("thump", t, 0.75); put("whd" if int(arg or 0) % 2 else "whu", t + 0.02, 0.55)
+        elif kind == "coin":
+            put("coin", t, 0.8)
+        elif kind == "tick":
+            put("tick", t, 0.5, arg)
+        elif kind in ("down", "up", "pin", "swell"):
+            put(kind, t, 0.7)
+        elif kind == "pop":
+            put("pop", t, 0.38, arg)
+        elif kind == "whoosh":
+            put("whd" if arg else "whu", t, 0.5)
+    _write(out, np.tanh(x * 0.8))
     return out
 
 
@@ -142,6 +224,6 @@ def mix_final(joined, bed, sfx, final, music_db=-14, sfx_db=-15):
     fc = (f"[0:a]asplit=2[v1][v2];[1:a]volume={music_db}dB[m];"
           "[m][v2]sidechaincompress=threshold=0.015:ratio=10:attack=15:release=450[md];"
           f"[2:a]volume={sfx_db}dB[sf];[v1][md][sf]amix=inputs=3:duration=first:normalize=0:dropout_transition=0,"
-          "alimiter=limit=0.95[a]")
+          "alimiter=limit=0.89:level=disabled[a]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(joined), "-stream_loop", "-1", "-i", str(bed), "-i", str(sfx),
                     "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(final)], check=True)

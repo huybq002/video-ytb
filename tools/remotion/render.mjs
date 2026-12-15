@@ -17,7 +17,7 @@ const browser = await openBrowser('chrome', {browserExecutable: exe || undefined
 let i = 0;
 for (const j of jobs) {
   const html = fs.readFileSync(j.html, 'utf8');
-  const inputProps = {html, frames: j.frames, width: j.width, height: j.height, fps: j.fps || 30, preset: j.preset, camera: j.camera, seed: j.seed || 0, hook: !!j.hook, exit: !!j.exit, delay: j.delay ?? 0.1};
+  const inputProps = {html, frames: j.frames, width: j.width, height: j.height, fps: j.fps || 30, preset: j.preset, camera: j.camera, seed: j.seed || 0, hook: !!j.hook, exit: !!j.exit, tin: j.tin || '', tout: j.tout || '', delay: j.delay ?? 0.1};
   const comp = await selectComposition({serveUrl, id: 'Beat', inputProps, puppeteerInstance: browser});
   const t0 = Date.now();
   await renderMedia({composition: comp, serveUrl, codec: 'h264', outputLocation: j.out, inputProps, puppeteerInstance: browser, concurrency: conc,

@@ -121,6 +121,35 @@ export class Stage {
     this.flash = document.createElement('div');
     this.flash.style.cssText = 'position:absolute;inset:0;background:#FFFDF6;opacity:0;pointer-events:none;z-index:50';
     this.root.appendChild(this.flash);
+    this.curtain = document.createElement('div');
+    this.curtain.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:60;overflow:hidden';
+    this.root.appendChild(this.curtain);
+    this.cKind = null;
+  }
+
+  // ---- scene transition "curtains": brand-coloured panels sweep over the cut. q: 0 = clear, 1 = fully covered. rev = uncovering (anchor flips)
+  curtainSetup(kind) {
+    this.curtain.innerHTML = '';
+    this.cKind = kind;
+    const COL = ['#E5384F', '#F6B41E', '#17A58F', '#2F6FD0', '#1B2A41'];
+    const mk = (css, i) => { const d = document.createElement('div'); d.style.cssText = css + `;position:absolute;background:${COL[i % 5]};border:0.6vmin solid #1B2A41;box-sizing:border-box`; this.curtain.appendChild(d); return d; };
+    if (kind === 'stripes') this.cp = [0, 1, 2, 3, 4].map((i) => mk(`left:${i * 20 - 0.3}%;width:20.6%;top:-1%;height:102%`, i));
+    else if (kind === 'iris') this.cp = [mk('left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;border-radius:50%', 4), mk('left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;border-radius:50%', 1), mk('left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;border-radius:50%', 0)];
+    else if (kind === 'slash') this.cp = [mk('left:-60%;top:-60%;width:220%;height:220%', 0), mk('left:-60%;top:-60%;width:220%;height:220%', 1), mk('left:-60%;top:-60%;width:220%;height:220%', 3)];
+    else if (kind === 'tiles') { this.cp = []; for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) { const d = mk(`left:${c * 12.5 - 0.2}%;top:${r * 16.67 - 0.2}%;width:12.9%;height:17.1%`, r + c); d.dataset.r = r; d.dataset.c = c; this.cp.push(d); } }
+    else if (kind === 'coins') { this.cp = []; for (let i = 0; i < 7; i++) { const d = mk(`left:${i * 14.3 - 4}%;top:50%;width:26vmin;height:26vmin;margin-top:-13vmin;border-radius:50%`, 1); d.dataset.i = i; this.cp.push(d); } }
+  }
+
+  curtainUpdate(kind, q, rev) {
+    if (!kind) { this.curtain.style.display = 'none'; return; }
+    if (this.cKind !== kind) this.curtainSetup(kind);
+    this.curtain.style.display = q <= 0.001 ? 'none' : 'block';
+    const cp = this.cp, c = (x) => clamp(x);
+    if (kind === 'stripes') cp.forEach((d, i) => { const v = c(q * 1.7 - i * 0.16); d.style.transformOrigin = rev ? 'bottom' : 'top'; d.style.scale = `1 ${v}`; });
+    else if (kind === 'iris') cp.forEach((d, i) => { const v = c(q * 1.5 - i * 0.2); d.style.scale = String(Math.max(v, 0.0001)); });
+    else if (kind === 'slash') cp.forEach((d, i) => { const v = c(q * 1.5 - i * 0.18); d.style.rotate = '-16deg'; d.style.translate = rev ? `${(1 - v) * 110}% 0` : `${-(1 - v) * 110}% 0`; });
+    else if (kind === 'tiles') cp.forEach((d) => { const v = c(q * 1.9 - (+d.dataset.r + +d.dataset.c) * 0.09); d.style.scale = String(v); d.style.rotate = `${(1 - v) * 90}deg`; });
+    else if (kind === 'coins') cp.forEach((d) => { const v = c(q * 1.7 - (+d.dataset.i) * 0.1); d.style.scale = `${v * 2.6} ${v * 2.6}`; d.style.rotate = `${(1 - v) * 180}deg`; });
   }
 
   buildMap(svg) {
@@ -276,8 +305,13 @@ export class Stage {
       ctx += Math.sin(frame * 2.9) * 1.1 * k; cty += Math.cos(frame * 3.7) * 0.9 * k;
       flash = clamp(1 - frame / 5) * 0.8;
     }
+    // scene transition curtains (cover at the end of a scene, uncover at the start of the next)
+    let kind = null, cq = 0, rev = false;
+    if (c.tout) { const q = eio((t - (dur - 0.34)) / 0.3); if (q > 0) { kind = c.tout; cq = q; rev = false; } }
+    if (c.tin && t < 0.4) { const q = 1 - eio(t / 0.36); kind = c.tin; cq = q; rev = true; }
+    this.curtainUpdate(kind, cq, rev);
     let eo_ = 1, es = 1;
-    if (exit) { const q = eio((t - (dur - 0.28)) / 0.28); eo_ = 1 - q; es = 1 - 0.05 * q; cty += q * 1.2; }
+    if (exit && !c.tout) { const q = eio((t - (dur - 0.28)) / 0.28); eo_ = 1 - q; es = 1 - 0.05 * q; cty += q * 1.2; }
     const W = this.wrap;
     W.style.scale = String(cs * es); W.style.translate = `${ctx}vmin ${cty}vmin`; W.style.rotate = `${cr}deg`; W.style.opacity = String(eo_);
     this.flash.style.opacity = String(flash);

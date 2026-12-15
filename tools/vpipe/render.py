@@ -14,6 +14,7 @@ XF = 0.3  # beat-to-beat transition seconds
 # landscape / portrait pools of ffmpeg xfade styles (cycled with variety so no two neighbours look alike)
 XF_KINDS = ["fade", "smoothleft", "circleopen", "slideleft", "smoothup", "radial", "wipeleft", "rectcrop", "slideup", "fade", "vertopen", "diagtl"]
 XF_KINDS_V = ["fade", "smoothup", "circleopen", "slideup", "smoothleft", "radial", "wipeup", "rectcrop", "slidedown", "fade", "horzopen", "diagtl"]
+SCENE_TX = ["stripes", "iris", "slash", "tiles", "coins"]   # brand-coloured curtains over scene cuts (tools/remotion/src/anim.js)
 PRESETS = ["pop", "slide", "rise", "drop", "tilt", "wipe", "flip"]   # entrance styles (see tools/remotion/src/anim.js)
 CAMERAS = ["push", "panL", "pull", "panR", "rise", "rock"]
 USE_REMOTION = (REMO / "node_modules" / "remotion").exists() and __import__("os").environ.get("VPIPE_ANIM", "remotion") != "kb"
@@ -81,6 +82,35 @@ def kb(i, frames, size, hook=False):
     return f"scale={W * 2}:-1,{z}:d={frames}:s={W}x{H}:fps={FPS},setsar=1"
 
 
+DOWN_ART = {"debt_big", "door_out", "down_chart", "bonus_cut", "exit", "threat", "late_fee", "bank_loan", "caution"}
+UP_ART = {"trophy", "shield", "deal", "bag_big", "streaming"}
+
+
+def sfx_for_beat(v, ts, gi):
+    """Sound design that follows what the beat animation does (see tools/remotion/src/anim.js): count-up ticks, coin hits, pins, stagger pops..."""
+    ev, lay, art, big = [], v.get("layout"), v.get("art"), str(v.get("big", ""))
+    has_num = any(ch.isdigit() for ch in big)
+    if has_num and lay in ("illus", "stat", "grid"):
+        if "$" in big:
+            ev.append((ts + 0.08, "coin"))
+        ev += [(ts + 0.05 + i * 0.085, "tick", 1500 + 70 * i) for i in range(11)]
+    if art in DOWN_ART:
+        ev.append((ts + 0.12, "down"))
+    elif art in UP_ART or (art == "coinstack" and v.get("variant") == "up"):
+        ev.append((ts + 0.12, "up"))
+    if lay == "map":
+        ev += [(ts + 0.9 + 0.3 * j, "pin") for j in range(len(v.get("pins", [])))]
+    if lay == "line":
+        ev += [(ts + 0.3 + i * 0.19, "tick", 900 + 170 * i) for i in range(9)]
+    if lay == "bars":
+        ev.append((ts + 0.1, "swell"))
+    n = {"flow": len(v.get("nodes", [])) * 2 - 1, "list": len(v.get("items", [])), "timeline": len(v.get("events", [])), "versus": 3}.get(lay, 0)
+    if n > 1:
+        st = min(max(0.95 / n, 0.05), 0.17)
+        ev += [(ts + i * st, "pop", gi + i) for i in range(n)]
+    return ev
+
+
 def build(project: Path, script_file="script.json", lang="en", subs=True):
     s = load(project, script_file)
     ch = channel()
@@ -139,7 +169,7 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
 
     # 2) visuals (Pillow now; HTML collected -> Remotion animated clips, or one Playwright launch for stills)
     gcount = [0]
-    for p in plans:
+    for si, p in enumerate(plans):
         if p.get("cached"):
             gcount[0] += len(p["beats"])
             continue
@@ -155,7 +185,10 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
                 frames = max(int(round((p["bdur"][k] + ((0.12 if p['hook'] else XF) if k < nb_ - 1 else 0)) * FPS)), 2)
                 job = dict(html=str(hp.resolve()), out=str((work / f"{p['sid']}_b{k}.mp4").resolve()), frames=frames, width=size[0], height=size[1], fps=FPS,
                            preset=(["pop", "drop", "tilt"][g % 3] if p["hook"] else PRESETS[g % len(PRESETS)]), camera=CAMERAS[(g + g // 6) % len(CAMERAS)],
-                           seed=g, hook=p["hook"], exit=(k == nb_ - 1), delay=(0.0 if p["hook"] else 0.05 if k == 0 else 0.12))
+                           seed=g, hook=p["hook"], exit=(k == nb_ - 1), delay=(0.0 if p["hook"] else (0.24 if si > 0 else 0.05) if k == 0 else 0.12),
+                           tin=(SCENE_TX[(si - 1) * 3 % len(SCENE_TX)] if (k == 0 and si > 0) else ""),
+                           tout=(SCENE_TX[si * 3 % len(SCENE_TX)] if (k == nb_ - 1 and si < len(plans) - 1) else ""))
+                p.setdefault("delays", {})[k] = job["delay"]
                 jk = hashlib.md5((h + json.dumps({a: b for a, b in job.items() if a not in ("html", "out")}, sort_keys=True) + CODE_V).encode()).hexdigest()
                 kf = work / f"{p['sid']}_b{k}.rk"
                 if not (kf.exists() and kf.read_text() == jk and Path(job["out"]).exists()):
@@ -227,13 +260,17 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
         bed = audiofx.ROOT / f"bed_{style}.wav"
         if not bed.exists():
             audiofx.gen_bed(style)
-        ev, tcur = [], 0.0
-        for p in plans:
-            ev.append((tcur, "hit" if p["hook"] else "scene"))
+        ev, tcur, gi = [], 0.0, 0
+        for si, p in enumerate(plans):
+            ev.append((tcur, "hit") if p["hook"] else (tcur, "scenecut", si) if si else (tcur, "scene"))
             acc = 0.0
-            for d in p["bdur"][:-1]:
+            for k, (b, d) in enumerate(zip(p["beats"], p["bdur"])):
+                t0 = tcur + acc
+                if k > 0:
+                    ev.append((t0, "hit") if p["hook"] else (t0, "beat", gi))
+                ev += sfx_for_beat(b["v"], t0 + (0.0 if p["hook"] else (0.24 if si > 0 else 0.05) if k == 0 else 0.12), gi)
                 acc += d
-                ev.append((tcur + acc, "hit" if p["hook"] else "beat"))
+                gi += 1
             tcur += p["dur"]
         sfx = audiofx.sfx_track(ev, total, work / "sfx.wav")
         audiofx.mix_final(work / "joined.mp4", bed, sfx, final)

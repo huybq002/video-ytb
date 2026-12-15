@@ -64,3 +64,6 @@ Split each long scene into 2–3 beats of ≤10 s with a changing visual (progre
 - Beats now render via Remotion (`tools/remotion`, docs/06-animation-remotion.md): 7 entrance styles, 6 camera moves, assemble/count-up/draw-on, 12 transitions. Durations unchanged; no content/figure changes.
 - Background decorations switched to finance motifs (coin, banknote, bars, trend, bank, card, %, coin stack). Own work.
 - Frames reviewed on contact sheets only; motion smoothness and audio not judged by ear/eye in real time.
+
+## Re-check: scene transitions + SFX
+- Curtain transitions on scene cuts; animation-synced SFX (all original/procedural, no third-party audio). Loudness −17.0 (EN) / −19.9 (VI) LUFS, peak ≤ −0.9 dBFS. Not auditioned by ear.

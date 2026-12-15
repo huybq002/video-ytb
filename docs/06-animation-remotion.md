@@ -31,3 +31,8 @@ Cost: ~9 frames/s on 4 cores (a 6-minute video ≈ 20 min). Use `VPIPE_ANIM=kb` 
 
 ## To add a motion
 Add an entry to `ENTER` (entrance), `CAMERAS` in `render.py`, or a new layout branch in `Stage.build()`/`update()`.
+
+## Scene transitions + sound design
+- Scene cuts are covered by brand-coloured **curtains** rendered in Remotion (`tin`/`tout` props): stripes, iris, slash, tiles, coins – cycled per scene boundary.
+- `render.py: sfx_for_beat()` builds sound events that follow the animation: count-up ticks + coin "cha-ching" on money numbers, down/up sweeps for bad/good art, map pins, line-chart ticks, bar swell, pentatonic pops on staggered items; scene cuts get riser → thump → whoosh.
+- Mix: music −14 dB sidechain-ducked, SFX −15 dB, limiter −1 dBFS (`level=disabled`). Measured −17/−20 LUFS, true peak ≤ −0.9 dBFS.
