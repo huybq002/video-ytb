@@ -224,6 +224,6 @@ def mix_final(joined, bed, sfx, final, music_db=-14, sfx_db=-15):
     fc = (f"[0:a]asplit=2[v1][v2];[1:a]volume={music_db}dB[m];"
           "[m][v2]sidechaincompress=threshold=0.015:ratio=10:attack=15:release=450[md];"
           f"[2:a]volume={sfx_db}dB[sf];[v1][md][sf]amix=inputs=3:duration=first:normalize=0:dropout_transition=0,"
-          "alimiter=limit=0.89:level=disabled[a]")
+          "loudnorm=I=-16:TP=-1.5:LRA=11,alimiter=limit=0.89:level=disabled[a]")   # loudnorm: edge/VieNeu voices differ in level; target -16 LUFS
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(joined), "-stream_loop", "-1", "-i", str(bed), "-i", str(sfx),
                     "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(final)], check=True)
