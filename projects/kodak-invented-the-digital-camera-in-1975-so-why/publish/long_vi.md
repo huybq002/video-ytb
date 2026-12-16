@@ -47,9 +47,13 @@ NGUỒN
 - https://knowledge.wharton.upenn.edu/podcast/knowledge-at-wharton-podcast/whats-wrong-with-this-picture-kodaks-30-year-slide-into-bankruptcy/
 
 NGUỒN HÌNH ẢNH
-- (không dùng ảnh bên thứ ba; mọi hình minh họa/biểu đồ là tự thiết kế)
+- George Eastman portrait: public domain, https://commons.wikimedia.org/wiki/File:GeorgeEastman2.jpg
+- Kodacolor II film: Joost J. Bakker, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Kodacolor_II_film_C_126-20_126_film_cartridge_(1).jpg
+- Kodak EasyShare CX7330: Sgroey, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Kodak_EasyShare_CX7330.jpg
+- Sony Mavica 1981 prototype (CP+ 2011): Morio, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Sony_Mavica_1981_prototype_CP%2B_2011.jpg
+- Steven Sasson portrait (2010): Aljawad, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Steve_sasson.jpg
 
-Giọng đọc do AI tạo (giọng tổng hợp). Hình ảnh là minh họa và biểu đồ tự thiết kế - không dùng cảnh quay thật hay hình ảnh người thật. Luận điểm là cách chúng tôi diễn giải các nguồn ở trên; số liệu đều có dẫn nguồn.
+Giọng đọc do AI tạo (giọng tổng hợp). Hình ảnh gồm biểu đồ, minh họa tự thiết kế và ảnh thật dùng theo giấy phép mở (ghi nguồn ở trên); không có người hay cảnh quay do AI tạo. Luận điểm là cách chúng tôi diễn giải các nguồn ở trên; số liệu đều có dẫn nguồn.
 
 #Kodak #LichSuKinhDoanh #NhiepAnh
 ```

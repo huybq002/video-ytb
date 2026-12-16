@@ -47,9 +47,13 @@ SOURCES
 - https://knowledge.wharton.upenn.edu/podcast/knowledge-at-wharton-podcast/whats-wrong-with-this-picture-kodaks-30-year-slide-into-bankruptcy/
 
 IMAGE CREDITS
-- (no third-party images; all visuals are original illustrations/charts)
+- George Eastman portrait: public domain, https://commons.wikimedia.org/wiki/File:GeorgeEastman2.jpg
+- Kodacolor II film: Joost J. Bakker, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Kodacolor_II_film_C_126-20_126_film_cartridge_(1).jpg
+- Kodak EasyShare CX7330: Sgroey, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Kodak_EasyShare_CX7330.jpg
+- Sony Mavica 1981 prototype (CP+ 2011): Morio, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Sony_Mavica_1981_prototype_CP%2B_2011.jpg
+- Steven Sasson portrait (2010): Aljawad, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Steve_sasson.jpg
 
-Narration is AI-generated (synthetic voice). Visuals are original illustrations and charts - no real footage or real people's likeness. The thesis is our interpretation of the sources above; figures are cited.
+Narration is AI-generated (synthetic voice). Visuals are charts and original illustrations, plus real photographs used under their open licences (credited above); no AI-generated people or footage. The thesis is our interpretation of the sources above; figures are cited.
 
 #Kodak #BusinessHistory #Photography
 ```
