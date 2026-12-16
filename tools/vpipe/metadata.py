@@ -21,11 +21,11 @@ from pathlib import Path
 LANGS = ("en", "vi")
 LABEL = {
     "en": {"chapters": "CHAPTERS", "sources": "SOURCES", "credits": "IMAGE CREDITS", "none": "- (no third-party images; all visuals are original illustrations/charts)",
-           "disc": "Narration is AI-generated (synthetic voice). Visuals are original illustrations and charts - no real footage or real people's likeness. "
+           "disc": "Narration is AI-generated (synthetic voice). Visuals are charts and original illustrations, plus real photographs used under their open licences (credited above); no AI-generated people or footage. "
                    "The thesis is our interpretation of the sources above; figures are cited.",
            "long_cta": "Watch the full story with every source: {LONG_URL}"},
     "vi": {"chapters": "CÁC PHẦN", "sources": "NGUỒN", "credits": "NGUỒN HÌNH ẢNH", "none": "- (không dùng ảnh bên thứ ba; mọi hình minh họa/biểu đồ là tự thiết kế)",
-           "disc": "Giọng đọc do AI tạo (giọng tổng hợp). Hình ảnh là minh họa và biểu đồ tự thiết kế - không dùng cảnh quay thật hay hình ảnh người thật. "
+           "disc": "Giọng đọc do AI tạo (giọng tổng hợp). Hình ảnh gồm biểu đồ, minh họa tự thiết kế và ảnh thật dùng theo giấy phép mở (ghi nguồn ở trên); không có người hay cảnh quay do AI tạo. "
                    "Luận điểm là cách chúng tôi diễn giải các nguồn ở trên; số liệu đều có dẫn nguồn.",
            "long_cta": "Xem câu chuyện đầy đủ, kèm mọi nguồn: {LONG_URL}"},
 }

@@ -47,6 +47,7 @@ svg.art,svg.cvart{background:radial-gradient(closest-side,rgba(255,255,255,.95),
 .fb{position:absolute;width:9vmin;height:5vmin;border-radius:.8vmin;background:linear-gradient(135deg,#B8F5DE,#2FD3A6);border:.45vmin solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:3vmin;color:var(--ink);opacity:.8}
 .band{position:absolute;left:0;right:0;bottom:0;height:9vmin;opacity:.42}
 
+.photo{padding:1.2vmin;background:#fff;line-height:0;display:flex}.photo img{display:block;max-width:86vw;max-height:62vmin;object-fit:contain;border-radius:1vmin}
 .q{font-size:5.6vmin;font-weight:800;line-height:1.2;max-width:85%}.bubble{position:relative}
 """
 
@@ -143,9 +144,25 @@ def body(s):
     elif L == "list":
         items = "".join(f'<div class="li card" style="padding:1.6vmin 2.4vmin">{ic(i["icon"], i.get("tone", "blue"))}<div>{i["text"]}</div></div>' for i in s["items"])
         out += [f'<div class="h2">{s["title"]}</div>' if s.get("title") else "", f'<div style="display:flex;flex-direction:column;gap:2.2vmin;width:100%">{items}</div>', f'<div class="sub">{s["note"]}</div>' if s.get("note") else ""]
+    elif L == "photo":  # real, licensed photograph (path relative to repo root); credit is mandatory
+        if not s.get("src"):
+            raise ValueError("photo layout needs src=<credit line: author, licence, source>")
+        out += [f'<div class="kick">{s["kicker"]}</div>' if s.get("kicker") else "",
+                f'<div class="card photo"><img src="{_img_uri(s["path"])}" alt=""></div>',
+                f'<div class="cap">{s["caption"]}</div>' if s.get("caption") else "", f'<div class="sub">{s["sub"]}</div>' if s.get("sub") else ""]
     else:
         raise ValueError(f"unknown layout {L}")
     return "".join(out)
+
+
+def _img_uri(path, maxw=1500):
+    import base64, io
+    from pathlib import Path
+    from PIL import Image
+    im = Image.open(Path(path)).convert("RGB")
+    im.thumbnail((maxw, maxw))
+    buf = io.BytesIO(); im.save(buf, "JPEG", quality=88)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
 

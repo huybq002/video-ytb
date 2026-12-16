@@ -62,9 +62,11 @@
       "layout": "cover",
       "art": "proto",
       "label": "",
+      "src": "Illustration of the 1975 prototype (no licensed photo found)",
       "top": "1975: built by Kodak",
       "bottom": "So why did <b>Kodak</b> go bankrupt?",
       "vi": {
+       "src": "Minh họa nguyên mẫu 1975 (chưa tìm được ảnh có giấy phép)",
        "top": "1975: do chính Kodak chế tạo",
        "bottom": "Vậy vì sao <b>Kodak</b> phá sản?"
       }
@@ -249,15 +251,15 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "illus",
-      "art": "proto",
-      "big": "Dec 1975",
-      "bigsize": 9,
-      "tone_big": "blue",
-      "caption": "Steven Sasson's prototype",
+      "layout": "photo",
+      "path": "projects/kodak-invented-the-digital-camera-in-1975-so-why/img/sasson_portrait.jpg",
+      "kicker": "Dec 1975",
+      "caption": "Steven Sasson, the Kodak engineer who built it (photo: 2010)",
+      "src": "Photo: Aljawad, CC BY 3.0, Wikimedia Commons",
+      "credit": "Steven Sasson portrait (2010): Aljawad, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Steve_sasson.jpg",
       "vi": {
-       "big": "Tháng 12/1975",
-       "caption": "Nguyên mẫu của Steven Sasson"
+       "kicker": "Tháng 12/1975",
+       "caption": "Steven Sasson, kỹ sư Kodak đã chế tạo nó (ảnh chụp năm 2010)"
       }
      }
     },
@@ -412,7 +414,7 @@
    "narration_vi": "Để hiểu vì sao, hãy bắt đầu từ cách Kodak kiếm tiền. Từ thời George Eastman, mánh khóe là máy ảnh rẻ và phim đắt. Máy ảnh, rồi phim, rồi ảnh in trên giấy, lặp đi lặp lại. Theo một nhà nghiên cứu của Cambridge, Kodak nắm gần bảy mươi phần trăm thị trường phim ở Mỹ, với biên lợi nhuận gộp gần bảy mươi phần trăm.",
    "beats": [
     {
-     "n": 2,
+     "n": 1,
      "visual": {
       "type": "scene",
       "layout": "illus",
@@ -426,6 +428,23 @@
        "kicker": "Mô hình kinh doanh",
        "big": "Dao cạo và lưỡi dao",
        "caption": "Máy ảnh rẻ, phim đắt"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "photo",
+      "path": "projects/kodak-invented-the-digital-camera-in-1975-so-why/img/george_eastman.jpg",
+      "kicker": "The founder",
+      "caption": "George Eastman, who founded Kodak",
+      "src": "Photo: public domain, via Wikimedia Commons",
+      "credit": "George Eastman portrait: public domain, https://commons.wikimedia.org/wiki/File:GeorgeEastman2.jpg",
+      "vi": {
+       "kicker": "Người sáng lập",
+       "caption": "George Eastman, người sáng lập Kodak",
+       "src": "Ảnh: phạm vi công cộng, qua Wikimedia Commons"
       }
      }
     },
@@ -609,62 +628,15 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "timeline",
-      "title": "Not a blind spot",
-      "events": [
-       {
-        "date": "1975",
-        "icon": "camera",
-        "tone": "blue",
-        "text": "First digital camera"
-       },
-       {
-        "date": "1978",
-        "icon": "cal",
-        "tone": "gold",
-        "text": "Forecast: digital replaces film"
-       },
-       {
-        "date": "1981",
-        "icon": "monitor",
-        "tone": "red",
-        "text": "Sony shows an electronic still camera"
-       },
-       {
-        "date": "1990s+",
-        "icon": "up",
-        "tone": "teal",
-        "text": "Kodak keeps investing"
-       }
-      ],
+      "layout": "photo",
+      "path": "projects/kodak-invented-the-digital-camera-in-1975-so-why/img/sony_mavica.jpg",
+      "kicker": "1981",
+      "caption": "Sony's 1981 Mavica prototype, an electronic still camera",
+      "src": "Photo: Morio, CC BY-SA 3.0, Wikimedia Commons",
+      "credit": "Sony Mavica 1981 prototype (CP+ 2011): Morio, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Sony_Mavica_1981_prototype_CP%2B_2011.jpg",
       "vi": {
-       "title": "Không phải điểm mù",
-       "events": [
-        {
-         "date": "1975",
-         "icon": "camera",
-         "tone": "blue",
-         "text": "Máy ảnh số đầu tiên"
-        },
-        {
-         "date": "1978",
-         "icon": "cal",
-         "tone": "gold",
-         "text": "Dự báo: số thay phim"
-        },
-        {
-         "date": "1981",
-         "icon": "monitor",
-         "tone": "red",
-         "text": "Sony giới thiệu máy ảnh tĩnh điện tử"
-        },
-        {
-         "date": "Thập niên 90+",
-         "icon": "up",
-         "tone": "teal",
-         "text": "Kodak tiếp tục đầu tư"
-        }
-       ]
+       "kicker": "1981",
+       "caption": "Nguyên mẫu Mavica 1981 của Sony, máy ảnh điện tử tĩnh"
       }
      }
     },
@@ -762,15 +734,16 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "illus",
-      "art": "cam_digital",
-      "big": "No film, no blades",
-      "bigsize": 8,
-      "tone_big": "red",
-      "caption": "Every digital photo skipped the profit",
+      "layout": "photo",
+      "path": "projects/kodak-invented-the-digital-camera-in-1975-so-why/img/kodacolor_film.jpg",
+      "kicker": "No film, no blades",
+      "caption": "Every digital photo was a roll of film nobody bought",
+      "src": "Photo: Joost J. Bakker, CC BY 2.0, Wikimedia Commons",
+      "credit": "Kodacolor II film: Joost J. Bakker, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Kodacolor_II_film_C_126-20_126_film_cartridge_(1).jpg",
       "vi": {
-       "big": "Không phim, không lợi nhuận",
-       "caption": "Mỗi ảnh số đều bỏ qua phần lãi"
+       "kicker": "Không phim, không lưỡi dao",
+       "caption": "Mỗi bức ảnh số là một cuộn phim không ai mua",
+       "src": "Ảnh: Joost J. Bakker, CC BY 2.0, Wikimedia Commons"
       }
      }
     }
@@ -1098,15 +1071,16 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "illus",
-      "art": "cam_digital",
-      "big": "It sold",
-      "bigsize": 10,
-      "tone_big": "teal",
-      "caption": "Kodak digital cameras took off",
+      "layout": "photo",
+      "path": "projects/kodak-invented-the-digital-camera-in-1975-so-why/img/easyshare_cx7330.jpg",
+      "kicker": "2004–2005: No. 1 in the US",
+      "caption": "A Kodak EasyShare digital camera",
+      "src": "Photo: Sgroey, CC BY-SA 4.0, Wikimedia Commons",
+      "credit": "Kodak EasyShare CX7330: Sgroey, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Kodak_EasyShare_CX7330.jpg",
       "vi": {
-       "big": "Bán chạy",
-       "caption": "Máy ảnh số Kodak cất cánh"
+       "kicker": "2004–2005: số 1 tại Mỹ",
+       "caption": "Một máy ảnh số Kodak EasyShare",
+       "src": "Ảnh: Sgroey, CC BY-SA 4.0, Wikimedia Commons"
       }
      }
     },

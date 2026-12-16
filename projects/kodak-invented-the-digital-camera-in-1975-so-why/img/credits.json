@@ -1,0 +1,18 @@
+{
+ "sasson_portrait": {
+  "file": "img/sasson_portrait.jpg",
+  "title": "File:Steve sasson.jpg",
+  "license": "CC BY 3.0",
+  "author": "Aljawad",
+  "url": "https://commons.wikimedia.org/wiki/File:Steve_sasson.jpg",
+  "desc": "Steven Sasson, the inventor of digital photography, during an appearance at the Kodak booth at Photokina 2010"
+ },
+ "sony_mavica": {
+  "file": "img/sony_mavica.jpg",
+  "title": "File:Sony Mavica 1981 prototype CP+ 2011.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Morio",
+  "url": "https://commons.wikimedia.org/wiki/File:Sony_Mavica_1981_prototype_CP%2B_2011.jpg",
+  "desc": "CP+ 2011: 1981 Sony Mavica prototype"
+ }
+}

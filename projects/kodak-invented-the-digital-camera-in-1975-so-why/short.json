@@ -51,9 +51,11 @@
       "layout": "cover",
       "art": "proto",
       "label": "",
+      "src": "Illustration of the 1975 prototype (no licensed photo found)",
       "top": "Built by Kodak, 1975",
       "bottom": "Then <b>Kodak</b> went bankrupt",
       "vi": {
+       "src": "Minh họa nguyên mẫu 1975 (chưa tìm được ảnh có giấy phép)",
        "top": "Do Kodak chế tạo, 1975",
        "bottom": "Rồi <b>Kodak</b> phá sản"
       }
@@ -118,16 +120,15 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "illus",
-      "art": "pixels",
-      "big": "100 × 100",
-      "bigsize": 10,
-      "tone_big": "red",
-      "caption": "pixels · about 8 lb",
-      "src": "Source: IEEE Spectrum",
+      "layout": "photo",
+      "path": "projects/kodak-invented-the-digital-camera-in-1975-so-why/img/sasson_portrait.jpg",
+      "kicker": "Dec 1975",
+      "caption": "Steven Sasson built it",
+      "src": "Photo: Aljawad, CC BY 3.0, Wikimedia Commons",
+      "credit": "Steven Sasson portrait (2010): Aljawad, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Steve_sasson.jpg",
       "vi": {
-       "caption": "điểm ảnh · khoảng 8 pound",
-       "src": "Nguồn: IEEE Spectrum"
+       "kicker": "Tháng 12/1975",
+       "caption": "Steven Sasson đã chế tạo nó"
       }
      }
     },
@@ -390,17 +391,16 @@
      "n": 1,
      "visual": {
       "type": "scene",
-      "layout": "illus",
-      "art": "trophy",
-      "big": "No. 1",
-      "bigsize": 11,
-      "tone_big": "gold",
-      "caption": "~25% of US digital cameras, 2005",
-      "src": "Source: IDC via NBC News",
+      "layout": "photo",
+      "path": "projects/kodak-invented-the-digital-camera-in-1975-so-why/img/easyshare_cx7330.jpg",
+      "kicker": "No. 1 in the US, 2005",
+      "caption": "A Kodak EasyShare digital camera",
+      "src": "Photo: Sgroey, CC BY-SA 4.0, Wikimedia Commons",
+      "credit": "Kodak EasyShare CX7330: Sgroey, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Kodak_EasyShare_CX7330.jpg",
       "vi": {
-       "big": "Số 1",
-       "caption": "~25% máy ảnh số Mỹ, 2005",
-       "src": "Nguồn: IDC qua NBC News"
+       "kicker": "Số 1 nước Mỹ, 2005",
+       "caption": "Một máy ảnh số Kodak EasyShare",
+       "src": "Ảnh: Sgroey, CC BY-SA 4.0, Wikimedia Commons"
       }
      }
     },

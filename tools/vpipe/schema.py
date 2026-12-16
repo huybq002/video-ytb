@@ -12,6 +12,8 @@ def _check_visual(err, p, v):
         err.append(f"{p}: image visual needs 'path'")
     if t == "image" and not v.get("credit"):
         err.append(f"{p}: image visual needs 'credit' (license/attribution) - no unlicensed images")
+    if t == "scene" and v.get("layout") == "photo" and (not v.get("path") or not v.get("credit") or not v.get("src")):
+        err.append(f"{p}: photo scene needs 'path', 'credit' (author, licence, URL) and 'src' (on-screen credit)")
     if t == "scene" and not v.get("layout"):
         err.append(f"{p}: scene visual needs 'layout'")
 

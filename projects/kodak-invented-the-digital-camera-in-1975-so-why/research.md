@@ -38,3 +38,14 @@ Others are search-result summaries only (not opened): marked "snippet".
 - **Fujifilm comparison** — PetaPixel not opened -> not used.
 - Peak employment 145,300 vs 17,000: different sources/years; shown as "about 145,000 in 1988" and "about 17,000 at filing", flagged as reported figures.
 - Film share "almost 70%" (S3) vs fact-check "80-90% of film/paper" (older, different measure) -> use "almost 70%, per one Cambridge researcher".
+
+## Images (real photos first — see CLAUDE.md rule)
+| Subject in narration | Image used | Licence / credit | Note |
+|---|---|---|---|
+| Steven Sasson (inventor) | Portrait, Photokina 2010 | CC BY 3.0, Aljawad — commons File:Steve_sasson.jpg | Real photo; taken 2010 (caption says so) |
+| 1975 prototype camera | **Illustration only** (labelled on screen) | - | Searched Commons ("Sasson digital camera", "first digital camera 1975", "Kodak digital camera prototype"): only a hand drawing (CC BY-SA, Bertrand Labévue) exists; Smithsonian/Kodak/IEEE press photos are not openly licensed. Action for human: request a licensed photo (e.g. Smithsonian NMAH / Kodak) before upload if wanted. |
+| Sony 1981 electronic still camera | Mavica 1981 prototype, CP+ 2011 | CC BY-SA 3.0, Morio — File:Sony_Mavica_1981_prototype_CP+_2011.jpg | Real exhibit photo |
+| George Eastman | Portrait | Public domain — File:GeorgeEastman2.jpg | |
+| Film / "roll nobody bought" | Kodacolor II film box + cartridge | CC BY 2.0, Joost J. Bakker | Product photo, 1970s-era film |
+| Kodak digital camera (2004-05 No. 1) | Kodak EasyShare CX7330 | CC BY-SA 4.0, Sgroey | Generic EasyShare example; exact best-selling model not identified |
+| Not used (downloaded, unused) | Kodak DCS 100 (CC BY 2.0, "John"), Brownie 127 (CC BY 4.0), Eastman HQ 1900 (PD) | | available for future cuts |
