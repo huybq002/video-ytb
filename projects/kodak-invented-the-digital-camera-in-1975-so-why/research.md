@@ -26,6 +26,10 @@ Others are search-result summaries only (not opened): marked "snippet".
 | 19 | Dec 2012: ~1,100 digital-imaging patents sold for $525M to a 12-member group (incl. Apple, Google) organised by Intellectual Ventures and RPX; Kodak had hoped for up to $2.6B | $525M; $2.6B; 1,100 | IEEE Spectrum https://spectrum.ieee.org/kodaks-digital-imaging-patents-sold-for-525-million ; TNW (snippets) | medium-high |
 | 20 | Employment: ~145,300 in 1988 (peak); about 17,000 entering bankruptcy; ~8,500 on exit (Sept 2013) | 145,300; 17,000; 8,500 | Daily Record https://thedailyrecord.com/2011/10/05/iconic-kodak-fights-for-its-survival/ ; Bloomberg 2013 https://www.bloomberg.com/news/articles/2013-09-03/kodak-exits-bankruptcy-as-printer-without-photographs (snippets) | medium |
 | 21 | Emerged Sept 2013 as a commercial-printing company with no consumer business | - | Bloomberg 2013 (snippet) | medium-high |
+| 22 | By end of 1998 more than 70 firms sold 250+ digital camera models (Kodak among many entrants) | 70+; 250+ | S2 | high (draft paper) |
+| 23 | Film capture sales fell 31% YoY in Q2 2005 (SEC 10-Q) | 31% | Search summary of Kodak 10-Q Q2 2005 (sec.gov blocked, not opened) | medium - narration attributes it to Kodak's filing |
+| 24 | Study period "1968 to 2012" = range of SEC filings reviewed | 1968-2012 | S2 | high |
+| 25 | Derived (arithmetic, no new source): 3.6 kg = ~8 lb; 100x100 px = 10,000 px; 1975->2005 = 30 yrs; 2005->2012 = 7 yrs; 2001->2012 = 11 yrs | derived | rows 1-3, 12, 17, 18 | high (arithmetic) |
 
 ## Conflicts resolved
 - **Why did Kodak fail?** (a) Inertia/ignored digital (popular story, Wharton podcast, Sasson anecdotes) vs (b) Kodak anticipated and invested (S2, 2022 paper) vs (c) margins (S2, S3). **Our reading:** Kodak was not blind to digital — it forecast it (1978), built it, and led US share in 2004-05. The failure was the business model: each digital sale removed high-margin film and paper. Inertia exists (executives sat on the 1975 camera, S1) but doesn't explain 2005 leadership.

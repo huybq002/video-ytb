@@ -1,0 +1,595 @@
+1
+00:00:00,088 --> 00:00:03,438
+In nineteen seventy-five a Kodak engineer built
+
+2
+00:00:03,438 --> 00:00:06,475
+the first digital camera Kodak shelved it
+
+3
+00:00:06,875 --> 00:00:09,425
+Yet by two thousand five Kodak led
+
+4
+00:00:09,438 --> 00:00:12,338
+US digital camera sales By two thousand
+
+5
+00:00:12,338 --> 00:00:13,888
+twelve it was bankrupt
+
+6
+00:00:14,818 --> 00:00:17,868
+The popular story says Kodak ignored digital
+
+7
+00:00:18,293 --> 00:00:21,281
+The record says something different Kodak saw
+
+8
+00:00:21,281 --> 00:00:23,318
+it coming built it and even led
+
+9
+00:00:23,318 --> 00:00:25,768
+the market It lost anyway This is
+
+10
+00:00:25,768 --> 00:00:27,781
+the story of a profit machine that
+
+11
+00:00:27,781 --> 00:00:29,018
+couldn't be switched off
+
+12
+00:00:29,932 --> 00:00:32,608
+Here's what Steven Sasson built A toaster-sized
+
+13
+00:00:32,608 --> 00:00:36,008
+box about eight pounds with sixteen batteries
+
+14
+00:00:36,408 --> 00:00:39,282
+Its sensor had ten thousand pixels one
+
+15
+00:00:39,282 --> 00:00:41,170
+hundred by one hundred black and white
+
+16
+00:00:41,570 --> 00:00:43,820
+It took fifty milliseconds to capture a
+
+17
+00:00:43,832 --> 00:00:46,820
+photo and twenty-three seconds to record it
+
+18
+00:00:46,995 --> 00:00:47,995
+to a cassette tape
+
+19
+00:00:48,898 --> 00:00:50,760
+Sasson was granted a patent in nineteen
+
+20
+00:00:50,773 --> 00:00:54,136
+seventy-eight but Kodak never produced the camera
+
+21
+00:00:54,523 --> 00:00:56,573
+Executives said they saw no market for
+
+22
+00:00:56,573 --> 00:00:59,473
+it That's the part everyone remembers It's
+
+23
+00:00:59,486 --> 00:01:01,436
+also the part that explains the least
+
+24
+00:01:02,344 --> 00:01:04,368
+To see why start with how Kodak
+
+25
+00:01:04,368 --> 00:01:07,131
+made money Ever since George Eastman the
+
+26
+00:01:07,131 --> 00:01:09,756
+trick was cheap cameras and expensive film
+
+27
+00:01:10,168 --> 00:01:13,868
+Camera then film then paper prints again
+
+28
+00:01:13,944 --> 00:01:16,694
+and again By one Cambridge researcher's account
+
+29
+00:01:17,094 --> 00:01:19,268
+Kodak held almost seventy percent of the
+
+30
+00:01:19,268 --> 00:01:22,144
+US film market with gross margins close
+
+31
+00:01:22,144 --> 00:01:23,206
+to seventy percent
+
+32
+00:01:24,106 --> 00:01:26,293
+Kodak didn't just sell film It taught
+
+33
+00:01:26,306 --> 00:01:28,693
+the world what to photograph Its ads
+
+34
+00:01:28,706 --> 00:01:32,193
+turned birthdays holidays and vacations into Kodak
+
+35
+00:01:32,206 --> 00:01:34,693
+moments and that made photography a habit
+
+36
+00:01:35,093 --> 00:01:36,656
+Every habit meant more film
+
+37
+00:01:37,564 --> 00:01:39,688
+Now the twist As early as nineteen
+
+38
+00:01:39,701 --> 00:01:43,688
+seventy-eight Kodak's own managers forecast that digital
+
+39
+00:01:43,826 --> 00:01:46,464
+would replace film sometime in the two
+
+40
+00:01:46,464 --> 00:01:49,751
+thousands In nineteen eighty-one Sony showed an
+
+41
+00:01:49,751 --> 00:01:53,164
+electronic still camera and Kodak kept investing
+
+42
+00:01:53,551 --> 00:01:56,626
+A recent study of Kodak's archives filings
+
+43
+00:01:56,626 --> 00:01:59,264
+and twenty-three interviews found no blind spot
+
+44
+00:01:59,676 --> 00:02:01,614
+It found a company that anticipated the
+
+45
+00:02:01,614 --> 00:02:02,251
+change
+
+46
+00:02:03,154 --> 00:02:06,292
+So what went wrong Arithmetic Kodak's managers
+
+47
+00:02:06,304 --> 00:02:09,479
+feared digital would look like consumer electronics
+
+48
+00:02:09,716 --> 00:02:12,079
+with thin margins while their whole company
+
+49
+00:02:12,092 --> 00:02:14,592
+was built on high-margin film And every
+
+50
+00:02:14,592 --> 00:02:16,816
+picture taken without film was a roll
+
+51
+00:02:16,829 --> 00:02:17,642
+nobody bought
+
+52
+00:02:18,556 --> 00:02:21,231
+Digital also changed who Kodak was fighting
+
+53
+00:02:21,644 --> 00:02:23,794
+By the end of nineteen ninety-eight more
+
+54
+00:02:23,794 --> 00:02:26,081
+than seventy companies had entered the digital
+
+55
+00:02:26,081 --> 00:02:28,493
+camera market with over two hundred fifty
+
+56
+00:02:28,493 --> 00:02:32,431
+models Digital devices let newcomers like Sony
+
+57
+00:02:32,431 --> 00:02:36,156
+bypass Kodak's biggest strength its distribution network
+
+58
+00:02:37,078 --> 00:02:39,940
+Kodak wasn't alone in worrying In nineteen
+
+59
+00:02:39,940 --> 00:02:43,653
+ninety-seven Polaroid's CEO said there's revenue in
+
+60
+00:02:43,653 --> 00:02:46,240
+digital but he wasn't sure about profit
+
+61
+00:02:46,665 --> 00:02:49,053
+He added that without a consumable the
+
+62
+00:02:49,066 --> 00:02:50,403
+business model falls apart
+
+63
+00:02:51,328 --> 00:02:53,453
+There was a second shift hiding underneath
+
+64
+00:02:53,840 --> 00:02:55,940
+In the nineteen seventies women took more
+
+65
+00:02:55,940 --> 00:02:57,653
+than sixty percent of pictures in the
+
+66
+00:02:57,653 --> 00:03:01,178
+US With digital cameras seen as gadgets
+
+67
+00:03:01,428 --> 00:03:04,178
+one researcher argues the typical buyer became
+
+68
+00:03:04,178 --> 00:03:07,028
+a man about seventy percent And men
+
+69
+00:03:07,290 --> 00:03:08,490
+he says don't print
+
+70
+00:03:09,406 --> 00:03:11,505
+Kodak tried other ways out In nineteen
+
+71
+00:03:11,505 --> 00:03:14,643
+eighty-eight it paid five point one billion
+
+72
+00:03:14,643 --> 00:03:16,293
+dollars for a drug company then the
+
+73
+00:03:16,306 --> 00:03:18,705
+highest price ever paid for a pharmaceutical
+
+74
+00:03:18,705 --> 00:03:20,880
+firm In two thousand one it bought
+
+75
+00:03:20,880 --> 00:03:24,193
+the photo-sharing site Ofoto Eleven years later
+
+76
+00:03:24,418 --> 00:03:26,943
+in bankruptcy it sold that business for
+
+77
+00:03:26,955 --> 00:03:29,293
+twenty-three point eight million dollars
+
+78
+00:03:30,196 --> 00:03:33,271
+And then something surprising happened Kodak's digital
+
+79
+00:03:33,271 --> 00:03:35,708
+cameras sold In two thousand four and
+
+80
+00:03:35,721 --> 00:03:37,796
+two thousand five it was the number
+
+81
+00:03:37,808 --> 00:03:39,733
+one digital camera brand in the United
+
+82
+00:03:39,733 --> 00:03:42,096
+States with almost twenty-five percent of the
+
+83
+00:03:42,108 --> 00:03:44,608
+market in two thousand five By Kodak's
+
+84
+00:03:44,621 --> 00:03:47,333
+own count digital made up fifty-four percent
+
+85
+00:03:47,396 --> 00:03:48,521
+of its revenue that year
+
+86
+00:03:49,438 --> 00:03:50,588
+But look at what number one bought
+
+87
+00:03:50,988 --> 00:03:53,425
+Kodak struggled to make money on digital
+
+88
+00:03:53,838 --> 00:03:55,463
+and the film that paid for everything
+
+89
+00:03:55,475 --> 00:03:58,088
+was falling away Its film capture sales
+
+90
+00:03:58,188 --> 00:04:00,863
+dropped thirty-one percent in the second quarter
+
+91
+00:04:01,000 --> 00:04:03,175
+of two thousand five By early two
+
+92
+00:04:03,188 --> 00:04:05,575
+thousand six Canon had the top spot
+
+93
+00:04:05,825 --> 00:04:07,513
+and Kodak's share had fallen to about
+
+94
+00:04:07,513 --> 00:04:09,338
+fourteen and a half percent
+
+95
+00:04:10,264 --> 00:04:12,989
+In two thousand five Antonio Perez became
+
+96
+00:04:12,989 --> 00:04:15,714
+CEO and made a new bet inkjet
+
+97
+00:04:15,714 --> 00:04:18,751
+printers Kodak would charge about fifty dollars
+
+98
+00:04:18,764 --> 00:04:21,076
+more for the printer and half as
+
+99
+00:04:21,076 --> 00:04:22,751
+much for the ink It was the
+
+100
+00:04:22,751 --> 00:04:26,864
+razor-and-blades model again flipped upside down Analysts
+
+101
+00:04:26,876 --> 00:04:28,814
+doubted that customers would pay more up
+
+102
+00:04:28,826 --> 00:04:30,589
+front to save on ink later
+
+103
+00:04:31,498 --> 00:04:34,936
+On January nineteenth two thousand twelve Kodak
+
+104
+00:04:34,936 --> 00:04:37,636
+filed for Chapter eleven Its filing listed
+
+105
+00:04:37,648 --> 00:04:39,835
+about five point one billion dollars in
+
+106
+00:04:39,848 --> 00:04:42,760
+assets and roughly six point seven five
+
+107
+00:04:42,760 --> 00:04:45,485
+billion in debt In nineteen eighty-eight it
+
+108
+00:04:45,485 --> 00:04:48,573
+had about one hundred forty-five thousand employees
+
+109
+00:04:48,985 --> 00:04:51,460
+By the filing about seventeen thousand were
+
+110
+00:04:51,460 --> 00:04:51,910
+left
+
+111
+00:04:52,803 --> 00:04:55,266
+Even its patents disappointed In December two
+
+112
+00:04:55,278 --> 00:04:58,165
+thousand twelve Kodak sold about eleven hundred
+
+113
+00:04:58,165 --> 00:05:00,440
+digital imaging patents to a group of
+
+114
+00:05:00,453 --> 00:05:03,878
+twelve companies including Apple and Google for
+
+115
+00:05:03,878 --> 00:05:06,990
+five hundred twenty-five million dollars Kodak had
+
+116
+00:05:07,003 --> 00:05:08,503
+once hoped for as much as two
+
+117
+00:05:08,503 --> 00:05:10,978
+point six billion The inventor sold its
+
+118
+00:05:10,978 --> 00:05:12,553
+inventions at a discount
+
+119
+00:05:13,449 --> 00:05:16,337
+Kodak left bankruptcy in September twenty thirteen
+
+120
+00:05:16,574 --> 00:05:18,637
+as a commercial printing company with about
+
+121
+00:05:18,774 --> 00:05:21,974
+eighty-five hundred employees and no consumer business
+
+122
+00:05:22,374 --> 00:05:24,299
+It still exists but as a far
+
+123
+00:05:24,299 --> 00:05:25,100
+smaller company
+
+124
+00:05:26,032 --> 00:05:28,470
+So who's right There are three theories
+
+125
+00:05:28,869 --> 00:05:33,157
+One management buried the technology Two Kodak
+
+126
+00:05:33,170 --> 00:05:35,519
+was trapped in its film identity Three
+
+127
+00:05:35,782 --> 00:05:38,170
+the profit engine itself couldn't survive the
+
+128
+00:05:38,170 --> 00:05:41,019
+switch The record backs the third most
+
+129
+00:05:41,032 --> 00:05:41,657
+strongly
+
+130
+00:05:42,562 --> 00:05:45,199
+To be fair scholars still disagree The
+
+131
+00:05:45,199 --> 00:05:47,674
+Wharton study is a draft and other
+
+132
+00:05:47,674 --> 00:05:51,124
+accounts blame culture and leadership We've listed
+
+133
+00:05:51,262 --> 00:05:53,562
+every source in the description This is
+
+134
+00:05:53,574 --> 00:05:55,649
+our reading not the final word
+
+135
+00:05:56,560 --> 00:05:58,523
+So what's the lesson It isn't adapt
+
+136
+00:05:58,648 --> 00:06:01,723
+or die Kodak adapted its products It
+
+137
+00:06:01,723 --> 00:06:05,035
+built digital cameras an online photo service
+
+138
+00:06:05,310 --> 00:06:07,160
+and a printer business What it couldn't
+
+139
+00:06:07,173 --> 00:06:09,548
+do was replace the profit machine that
+
+140
+00:06:09,548 --> 00:06:11,935
+paid for everything When your best product
+
+141
+00:06:12,285 --> 00:06:14,948
+is also your biggest obstacle a new
+
+142
+00:06:14,948 --> 00:06:17,173
+product isn't enough You need a new
+
+143
+00:06:17,185 --> 00:06:17,898
+way to make money
+
+144
+00:06:18,814 --> 00:06:21,489
+If this was useful our Blockbuster story
+
+145
+00:06:21,501 --> 00:06:23,389
+is a good next watch It's another
+
+146
+00:06:23,389 --> 00:06:26,164
+case where the money not the technology
+
+147
+00:06:26,301 --> 00:06:28,539
+decided the ending And one question for
+
+148
+00:06:28,539 --> 00:06:30,126
+you would you have switched off the
+
+149
+00:06:30,126 --> 00:06:30,751
+film machine

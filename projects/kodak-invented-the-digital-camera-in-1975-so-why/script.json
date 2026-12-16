@@ -52,8 +52,8 @@
  "scenes": [
   {
    "id": "s01",
-   "narration": "In nineteen seventy-five, a Kodak engineer built the first handheld digital camera. Kodak never put it into production. Thirty years later, Kodak was the number one digital camera brand in America. And seven years after that, it filed for bankruptcy.",
-   "narration_vi": "Năm một nghìn chín trăm bảy mươi lăm, một kỹ sư của Kodak chế tạo chiếc máy ảnh số cầm tay đầu tiên. Kodak không bao giờ đưa nó vào sản xuất. Ba mươi năm sau, Kodak là thương hiệu máy ảnh số số một nước Mỹ. Và bảy năm sau đó, hãng nộp đơn phá sản.",
+   "narration": "In nineteen seventy-five, a Kodak engineer built the first digital camera. Kodak shelved it. Yet by two thousand five, Kodak led US digital camera sales. By two thousand twelve, it was bankrupt.",
+   "narration_vi": "Năm một nghìn chín trăm bảy mươi lăm, một kỹ sư Kodak chế tạo chiếc máy ảnh số đầu tiên. Kodak xếp nó xó. Vậy mà đến năm hai nghìn không trăm linh năm, Kodak dẫn đầu doanh số máy ảnh số tại Mỹ. Đến năm hai nghìn không trăm mười hai, hãng phá sản.",
    "beats": [
     {
      "n": 1,
@@ -944,7 +944,23 @@
      }
     },
     {
-     "n": 2,
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "moment",
+      "big": "60%+",
+      "bigsize": 11,
+      "tone_big": "red",
+      "caption": "of US pictures were taken by women in the 1970s",
+      "vi": {
+       "big": "60%+",
+       "caption": "số ảnh ở Mỹ do phụ nữ chụp, thập niên 1970"
+      }
+     }
+    },
+    {
+     "n": 1,
      "visual": {
       "type": "scene",
       "layout": "versus",
@@ -1079,7 +1095,23 @@
    "narration_vi": "Rồi một chuyện bất ngờ xảy ra. Máy ảnh số của Kodak bán được. Năm hai nghìn không trăm linh bốn và hai nghìn không trăm linh năm, đây là thương hiệu máy ảnh số số một nước Mỹ, với gần hai mươi lăm phần trăm thị phần vào năm hai nghìn không trăm linh năm. Theo số liệu của chính Kodak, năm đó mảng kỹ thuật số chiếm năm mươi bốn phần trăm doanh thu.",
    "beats": [
     {
-     "n": 2,
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "cam_digital",
+      "big": "It sold",
+      "bigsize": 10,
+      "tone_big": "teal",
+      "caption": "Kodak digital cameras took off",
+      "vi": {
+       "big": "Bán chạy",
+       "caption": "Máy ảnh số Kodak cất cánh"
+      }
+     }
+    },
+    {
+     "n": 1,
      "visual": {
       "type": "scene",
       "layout": "illus",
@@ -1458,7 +1490,23 @@
    "narration_vi": "Ngay cả bằng sáng chế cũng gây thất vọng. Tháng mười hai năm hai nghìn không trăm mười hai, Kodak bán khoảng một nghìn một trăm bằng sáng chế hình ảnh số cho một nhóm mười hai công ty, trong đó có Apple và Google, với giá năm trăm hai mươi lăm triệu đô la. Kodak từng kỳ vọng tới hai phẩy sáu tỷ. Nhà phát minh đã bán phát minh của mình với giá chiết khấu.",
    "beats": [
     {
-     "n": 2,
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "question",
+      "big": "Even the patents",
+      "bigsize": 9,
+      "tone_big": "red",
+      "caption": "disappointed",
+      "vi": {
+       "big": "Ngay cả bằng sáng chế",
+       "caption": "cũng gây thất vọng"
+      }
+     }
+    },
+    {
+     "n": 1,
      "visual": {
       "type": "scene",
       "layout": "illus",
@@ -1546,7 +1594,7 @@
    "narration_vi": "Kodak thoát khỏi phá sản vào tháng chín năm hai nghìn không trăm mười ba, với tư cách một công ty in thương mại, có khoảng tám nghìn năm trăm nhân viên và không còn mảng kinh doanh cho người tiêu dùng. Hãng vẫn tồn tại, nhưng nhỏ hơn rất nhiều.",
    "beats": [
     {
-     "n": 2,
+     "n": 1,
      "visual": {
       "type": "scene",
       "layout": "flow",
@@ -1593,6 +1641,22 @@
        ]
       }
      }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "printer",
+      "big": "Still here",
+      "bigsize": 10,
+      "tone_big": "blue",
+      "caption": "But a far smaller company",
+      "vi": {
+       "big": "Vẫn còn",
+       "caption": "Nhưng nhỏ hơn rất nhiều"
+      }
+     }
     }
    ]
   },
@@ -1602,7 +1666,7 @@
    "narration_vi": "Vậy ai đúng? Có ba giả thuyết. Một, ban lãnh đạo chôn vùi công nghệ. Hai, Kodak bị mắc kẹt trong bản sắc làm phim. Ba, bản thân cỗ máy lợi nhuận không thể sống sót qua cuộc chuyển đổi. Hồ sơ ủng hộ giả thuyết thứ ba mạnh nhất.",
    "beats": [
     {
-     "n": 2,
+     "n": 1,
      "visual": {
       "type": "scene",
       "layout": "title",
@@ -1613,6 +1677,22 @@
       "vi": {
        "kicker": "Phán quyết",
        "title": "Ba giả thuyết, được cân nhắc"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "question",
+      "big": "Who is right?",
+      "bigsize": 9,
+      "tone_big": "blue",
+      "caption": "Three theories on the table",
+      "vi": {
+       "big": "Ai đúng?",
+       "caption": "Ba giả thuyết trên bàn"
       }
      }
     },
