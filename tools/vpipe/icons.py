@@ -40,6 +40,21 @@ I["bank"] = f'''<path d="M10 36 L50 12 L90 36 Z" fill="var(--a)" {S}/><path d="M
 I["gavel"] = f'''<rect x="18" y="20" width="44" height="22" rx="4" transform="rotate(-30 40 31)" fill="var(--a)" {S}/><path d="M50 44 L84 82" {S} stroke-width="8"/><rect x="12" y="84" width="46" height="8" rx="2" fill="var(--sand)" {S}/>'''
 I["arrowfrom"] = f'''<path d="M18 50 H70 M52 30 L74 50 L52 70" fill="none" {S} stroke-width="6"/>'''
 
+I["camera"] = f'''<rect x="8" y="30" width="84" height="56" rx="8" fill="var(--a)" {S}/><path d="M30 30 L36 18 H58 L64 30" fill="var(--a)" {S}/>
+<circle cx="50" cy="58" r="19" fill="var(--paper)" {S}/><circle cx="50" cy="58" r="11" fill="var(--ink)"/><circle cx="46" cy="54" r="3.5" fill="#fff"/><circle cx="80" cy="42" r="4" fill="var(--paper)"/>'''
+I["film"] = f'''<rect x="22" y="14" width="56" height="74" rx="6" fill="var(--gold)" {S}/><rect x="30" y="24" width="40" height="28" rx="3" fill="var(--paper)" {S}/>
+<circle cx="50" cy="38" r="7" fill="var(--red)"/><path d="M32 66 H68 M32 77 H56" {S}/>'''
+I["phone"] = f'''<rect x="28" y="6" width="44" height="88" rx="8" fill="var(--a)" {S}/><rect x="33" y="16" width="34" height="64" rx="3" fill="var(--paper)" {S}/>
+<circle cx="50" cy="11" r="2.4" fill="var(--paper)"/><path d="M38 70 l8 -12 7 8 5 -5 6 9" fill="none" {S}/>'''
+I["printer"] = f'''<rect x="26" y="10" width="48" height="30" fill="var(--paper)" {S}/><rect x="10" y="36" width="80" height="38" rx="8" fill="var(--a)" {S}/>
+<rect x="24" y="62" width="52" height="28" fill="var(--paper)" {S}/><path d="M32 72 H68 M32 80 H58" {S}/><circle cx="78" cy="48" r="3" fill="var(--paper)"/>'''
+I["pill"] = f'''<g transform="rotate(-40 50 50)"><rect x="12" y="32" width="76" height="36" rx="18" fill="var(--paper)" {S}/><path d="M50 32 H70 a18 18 0 0 1 0 36 H50Z" fill="var(--a)" {S}/></g>'''
+I["tape"] = f'''<rect x="8" y="22" width="84" height="56" rx="6" fill="var(--a)" {S}/><rect x="18" y="32" width="64" height="26" rx="4" fill="var(--paper)" {S}/>
+<circle cx="34" cy="45" r="7" fill="var(--sand)" {S}/><circle cx="66" cy="45" r="7" fill="var(--sand)" {S}/><path d="M24 70 H76" {S}/>'''
+I["pixel"] = "".join(f'<rect x="{12+c*19}" y="{12+r*19}" width="19" height="19" fill="{"var(--a)" if (r+c)%2==0 else "var(--paper)"}" stroke="var(--ink)" stroke-width="2"/>' for r in range(4) for c in range(4))
+I["cal"] = f'''<rect x="12" y="18" width="76" height="72" rx="8" fill="var(--paper)" {S}/><rect x="12" y="18" width="76" height="22" rx="8" fill="var(--a)" {S}/><path d="M30 10 V26 M70 10 V26" {S}/>
+<text x="50" y="76" font-size="26" font-weight="700" text-anchor="middle" fill="var(--ink)" font-family="DejaVu Sans,sans-serif">?</text>'''
+
 
 def svg(name, accent="var(--blue)", size="100%", extra=""):
     inner = I[name]

@@ -1,0 +1,70 @@
+{
+ "chapters": [
+  {"scene": "s01", "en": "1975: the camera Kodak built", "vi": "1975: chiếc máy ảnh Kodak chế tạo"},
+  {"scene": "s03", "en": "The toaster-sized prototype", "vi": "Nguyên mẫu cỡ máy nướng bánh mì"},
+  {"scene": "s05", "en": "How Kodak really made money", "vi": "Kodak thực sự kiếm tiền thế nào"},
+  {"scene": "s07", "en": "Kodak saw digital coming", "vi": "Kodak đã thấy trước kỷ nguyên số"},
+  {"scene": "s08", "en": "The margin trap", "vi": "Bẫy biên lợi nhuận"},
+  {"scene": "s12", "en": "Detours: drugs and photo sharing", "vi": "Những lối rẽ: dược phẩm và chia sẻ ảnh"},
+  {"scene": "s13", "en": "Number one, and still losing", "vi": "Số một nhưng vẫn thua"},
+  {"scene": "s16", "en": "Chapter 11", "vi": "Nộp đơn phá sản Chương 11"},
+  {"scene": "s19", "en": "Three theories, judged", "vi": "Ba giả thuyết, được cân nhắc"},
+  {"scene": "s21", "en": "The lesson", "vi": "Bài học"}
+ ],
+ "long": {
+  "en": {
+   "titles": [
+    "Kodak Invented the Digital Camera. So Why Did It Go Bust?",
+    "Kodak Didn't Miss Digital. It Missed This.",
+    "The 1975 Camera Kodak Never Sold",
+    "Why No. 1 in Digital Cameras Still Sank Kodak",
+    "Kodak's Real Problem Wasn't Technology"
+   ],
+   "hook": "Kodak built the first handheld digital camera in 1975 and was the No. 1 US digital camera brand in 2005. It still filed for bankruptcy in 2012.",
+   "body": "Kodak is usually blamed for ignoring digital. The evidence we found says something different: its managers forecast digital as early as 1978, it invested in it, and it led US digital camera sales. What it couldn't replace was the film-and-paper profit machine that paid for everything.\nThis video is our reading of academic studies, SEC filings and press reports. Scholars disagree about Kodak, and one key study is a draft; we say so in the video. Every figure is traced to a source listed below.",
+   "tags": ["kodak", "kodak bankruptcy", "why kodak failed", "digital camera", "first digital camera", "steven sasson", "business case study", "business history", "why companies fail", "film vs digital", "kodak moment", "chapter 11", "razor and blades", "polaroid"],
+   "hashtags": ["#Kodak", "#BusinessHistory", "#Photography"],
+   "pinned_comment": "Would you have switched off the film machine to save the company, or protected it as long as possible? Every source is listed in the description."
+  },
+  "vi": {
+   "titles": [
+    "Kodak phát minh máy ảnh số. Vậy sao vẫn phá sản?",
+    "Kodak không bỏ lỡ công nghệ số. Họ bỏ lỡ điều này.",
+    "Chiếc máy ảnh năm 1975 mà Kodak không bán",
+    "Số 1 về máy ảnh số vẫn khiến Kodak chìm",
+    "Vấn đề thật của Kodak không phải công nghệ"
+   ],
+   "hook": "Kodak chế tạo máy ảnh số cầm tay đầu tiên năm 1975 và là thương hiệu số 1 tại Mỹ năm 2005. Vậy mà vẫn phá sản năm 2012.",
+   "body": "Kodak thường bị đổ lỗi là phớt lờ công nghệ số. Bằng chứng chúng tôi tìm được cho thấy điều khác: các nhà quản lý dự báo công nghệ số từ năm 1978, hãng đã đầu tư vào nó và dẫn đầu doanh số máy ảnh số tại Mỹ. Thứ hãng không thể thay thế là cỗ máy lợi nhuận từ phim và giấy ảnh, thứ đã nuôi sống mọi thứ.\nVideo là cách chúng tôi đọc các nghiên cứu học thuật, hồ sơ SEC và báo chí. Giới nghiên cứu còn bất đồng về Kodak, và một nghiên cứu quan trọng mới là bản thảo; video nói rõ điều đó. Mọi số liệu đều dẫn nguồn bên dưới.",
+   "tags": ["kodak", "kodak phá sản", "vì sao kodak thất bại", "máy ảnh số", "máy ảnh số đầu tiên", "steven sasson", "case study kinh doanh", "lịch sử kinh doanh", "vì sao doanh nghiệp thất bại", "phim và kỹ thuật số", "chapter 11", "polaroid"],
+   "hashtags": ["#Kodak", "#LichSuKinhDoanh", "#NhiepAnh"],
+   "pinned_comment": "Nếu là lãnh đạo Kodak, bạn sẽ tắt cỗ máy phim để cứu công ty hay bảo vệ nó càng lâu càng tốt? Nguồn đầy đủ nằm ở phần mô tả."
+  }
+ },
+ "short": {
+  "en": {
+   "titles": [
+    "Kodak built the digital camera. Then went bust.",
+    "Why No. 1 still wasn't enough for Kodak",
+    "Kodak's real problem, in 2 minutes"
+   ],
+   "hook": "Kodak built the first digital camera in 1975 and was No. 1 in US digital cameras in 2005. In 2 minutes: why it still went bankrupt.",
+   "body": "A short recap of our full analysis of Kodak. Sources are listed below and in the full video.",
+   "tags": ["kodak", "digital camera", "business history", "shorts", "why companies fail"],
+   "hashtags": ["#Shorts", "#Kodak", "#BusinessHistory"],
+   "pinned_comment": "Full story with every source listed: {LONG_URL}"
+  },
+  "vi": {
+   "titles": [
+    "Kodak chế tạo máy ảnh số rồi vẫn phá sản",
+    "Vì sao số 1 vẫn chưa đủ với Kodak",
+    "Vấn đề thật của Kodak trong 2 phút"
+   ],
+   "hook": "Kodak chế tạo máy ảnh số đầu tiên năm 1975 và là số 1 tại Mỹ năm 2005. Trong 2 phút: vì sao vẫn phá sản.",
+   "body": "Bản tóm tắt ngắn của phân tích đầy đủ về Kodak. Nguồn nằm bên dưới và trong video đầy đủ.",
+   "tags": ["kodak", "máy ảnh số", "lịch sử kinh doanh", "shorts", "vì sao doanh nghiệp thất bại"],
+   "hashtags": ["#Shorts", "#Kodak", "#LichSuKinhDoanh"],
+   "pinned_comment": "Câu chuyện đầy đủ, kèm mọi nguồn: {LONG_URL}"
+  }
+ }
+}

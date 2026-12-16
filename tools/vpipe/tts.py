@@ -25,6 +25,10 @@ def estimate_words(text, dur):
 
 
 async def _edge(text, voice, rate, out):
+    ca = os.environ.get("SSL_CERT_FILE")      # behind a TLS-inspecting proxy edge-tts must trust its CA bundle (certifi ignores SSL_CERT_FILE); patch before import
+    if ca and os.path.exists(ca):
+        import certifi
+        certifi.where = lambda: ca
     import edge_tts
     words = []
     with open(out, "wb") as f:

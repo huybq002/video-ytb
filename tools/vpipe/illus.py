@@ -306,6 +306,141 @@ ART = {"storefront": storefront, "cash_out": cash_out, "boardroom": boardroom, "
        "shield": shield, "magnify": magnify, "fork": fork, "caution": caution}
 
 
+# ---- Kodak case: photography / film / digital arts (original, generic, no logos) ----
+def _film_box(x, y, w=44, h=60, col="var(--gold)"):
+    return (f'<g><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{col}" {S}/>'
+            f'<rect x="{x+5}" y="{y+8}" width="{w-10}" height="{h*.34:.0f}" rx="3" fill="var(--paper)" {S}/>'
+            f'<circle cx="{x+w/2}" cy="{y+8+h*.17:.0f}" r="{w*.12:.0f}" fill="var(--red)"/>'
+            f'<path d="M{x+7} {y+h*.62:.0f}H{x+w-7}M{x+7} {y+h*.78:.0f}H{x+w-16}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></g>')
+
+
+def _cam(x, y, k=1.0, body="var(--ink)"):
+    return (f'<g transform="translate({x} {y}) scale({k})"><rect x="0" y="14" width="120" height="74" rx="10" fill="{body}" {S}/>'
+            f'<path d="M22 14 L32 0 H62 L72 14Z" fill="{body}" {S}/><rect x="12" y="24" width="24" height="12" rx="3" fill="var(--sand)" {S}/>'
+            f'<circle cx="64" cy="54" r="26" fill="var(--paper)" {S}/><circle cx="64" cy="54" r="17" fill="var(--blue)" {S}/><circle cx="58" cy="48" r="5" fill="#fff" opacity=".85"/>'
+            f'<circle cx="104" cy="28" r="5" fill="var(--red)" {S}/></g>')
+
+
+def proto():
+    cass = f'<rect x="236" y="120" width="64" height="44" rx="5" fill="var(--sand)" {S}/><circle cx="254" cy="140" r="9" fill="var(--paper)" {S}/><circle cx="282" cy="140" r="9" fill="var(--paper)" {S}/>'
+    boards = "".join(f'<rect x="{66+i*22}" y="{176+((i%2)*6)}" width="18" height="40" rx="3" fill="var(--teal)" {S}/>' for i in range(6))
+    bats = "".join(f'<rect x="{60+i*13}" y="226" width="10" height="26" rx="3" fill="var(--gold)" {S}/>' for i in range(8))
+    tv = (f'<rect x="276" y="198" width="104" height="76" rx="8" fill="var(--paper)" {S}/><rect x="284" y="206" width="88" height="56" fill="#1D2B53" {S}/>'
+          + "".join(f'<rect x="{292+c*10}" y="{214+r*10}" width="10" height="10" fill="{"#fff" if (r*3+c*7)%5 in (0,1,2) else "#6B7A9F"}"/>' for r in range(4) for c in range(7)))
+    return (f'<path d="M44 262H260" {S}/><rect x="52" y="96" width="190" height="80" rx="6" fill="none" stroke="var(--ink)" stroke-width="5" stroke-dasharray="3 0"/>'
+            f'<rect x="68" y="104" width="100" height="64" rx="8" fill="var(--blue)" {S}/><circle cx="118" cy="136" r="24" fill="var(--paper)" {S}/><circle cx="118" cy="136" r="14" fill="var(--ink)"/><circle cx="112" cy="130" r="4" fill="#fff"/>'
+            + cass + boards + bats + f'<path d="M300 140 Q340 140 330 198" fill="none" stroke="var(--ink)" stroke-width="5"/>' + tv
+            + '<text x="130" y="68" text-anchor="middle" font-size="26" font-weight="900" fill="var(--ink)">1975</text><path d="M130 76V92" ' + S + '/>')
+
+
+def pixels():
+    rows = ["0011111100", "0111111110", "1121111211", "1111111111", "1112111121", "1111222111", "0111111110", "0011111100"]
+    cols = {"0": "var(--sand)", "1": "#FFD9B5", "2": "#4A2F5E"}
+    cell = 26
+    g = "".join(f'<rect x="{70+c*cell}" y="{34+r*cell}" width="{cell}" height="{cell}" fill="{cols[ch]}" stroke="var(--ink)" stroke-width="1.5" opacity=".95"/>' for r, row in enumerate(rows) for c, ch in enumerate(row))
+    return (g + f'<rect x="70" y="34" width="{cell*10}" height="{cell*8}" fill="none" {S}/>'
+            + '<text x="200" y="272" text-anchor="middle" font-size="30" font-weight="900" fill="var(--ink)">100 × 100</text>')
+
+
+def razor():
+    cheap = _cam(30, 110, .8, "var(--blue)")
+    boxes = "".join(_film_box(210 + (i % 4) * 46, 214 - (i // 4) * 62, 42, 56) for i in range(8))
+    return (cheap + '<text x="86" y="286" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)">cheap</text>'
+            + boxes + _coin(236, 70, 20) + _coin(290, 50, 20) + _coin(344, 70, 20)
+            + '<text x="290" y="286" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)">the profit</text><path d="M10 270H390" ' + S + '/>')
+
+
+def film_tower():
+    boxes = "".join(_film_box(60 + c * 62, 206 - r * 66, 56, 62, "var(--gold)" if (r + c) % 2 else "#F6C766") for r in range(3) for c in range(5 - r) for _ in [0] if True)
+    return (boxes + _coin(330, 70, 24) + _coin(300, 112, 20) + '<path d="M10 270H390" ' + S + '/>'
+            )
+
+
+def cam_digital():
+    cam = (f'<rect x="60" y="80" width="200" height="130" rx="16" fill="var(--ink)" {S}/><rect x="78" y="96" width="80" height="98" rx="8" fill="var(--paper)" {S}/>'
+           f'<circle cx="118" cy="145" r="30" fill="var(--blue)" {S}/><circle cx="118" cy="145" r="18" fill="var(--paper)" {S}/><circle cx="108" cy="135" r="6" fill="#fff"/>'
+           f'<rect x="170" y="98" width="76" height="58" rx="6" fill="var(--teal)" {S}/><path d="M184 144 l18 -20 14 14 10 -10 14 16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+           f'<circle cx="236" cy="184" r="10" fill="var(--red)" {S}/>')
+    nofilm = (_film_box(296, 112, 56, 78) + '<path d="M286 96L366 206" stroke="var(--red)" stroke-width="10" stroke-linecap="round"/>')
+    return cam + nofilm + '<path d="M10 262H390" ' + S + '/>'
+
+
+def phone_swallow():
+    ph = (f'<rect x="230" y="30" width="120" height="230" rx="20" fill="var(--ink)" {S}/><rect x="240" y="52" width="100" height="176" rx="8" fill="var(--sky,#DDEFFF)" {S}/>'
+          f'<circle cx="262" cy="70" r="9" fill="var(--blue)" {S}/><path d="M246 214 l22 -30 18 20 14 -14 28 24" fill="none" stroke="var(--teal)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>')
+    return _cam(40, 110, .85, "var(--ink)") + _arrow(150, 170, 220, 170, "var(--red)") + ph + '<path d="M10 270H390" ' + S + '/>'
+
+
+def printer():
+    pr = (f'<rect x="60" y="130" width="200" height="90" rx="12" fill="var(--paper)" {S}/><rect x="90" y="96" width="140" height="40" fill="var(--sand)" {S}/>'
+          f'<rect x="90" y="198" width="140" height="42" fill="#fff" {S}/><path d="M100 212H210M100 224H180" stroke="var(--sand)" stroke-width="5" stroke-linecap="round"/>'
+          f'<circle cx="236" cy="156" r="7" fill="var(--teal)" {S}/>')
+    ink = (f'<rect x="300" y="110" width="52" height="96" rx="8" fill="var(--blue)" {S}/><path d="M312 110 V92 H340 V110" fill="none" {S}/>'
+           f'<path d="M326 140 q-14 18 0 30 q14 -12 0 -30z" fill="#fff" {S}/>')
+    return pr + ink + _coin(326, 238, 18) + '<path d="M10 268H390" ' + S + '/>'
+
+
+def pill():
+    return (f'<g transform="rotate(-35 150 140)"><rect x="70" y="106" width="160" height="68" rx="34" fill="var(--paper)" {S}/><path d="M150 106H196a34 34 0 0 1 0 68H150Z" fill="var(--red)" {S}/></g>'
+            f'<path d="M290 70h40v50l36 80a14 14 0 0 1-13 20H267a14 14 0 0 1-13-20l36-80z" fill="var(--paper)" {S}/><path d="M270 176h80l16 24a14 14 0 0 1-13 20H267a14 14 0 0 1-13-20z" fill="var(--teal)" {S}/>'
+            + _coin(110, 214, 20) + '<text x="110" y="262" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)">$5.1B</text><path d="M10 276H390" ' + S + '/>')
+
+
+def shelf():
+    return (f'<rect x="40" y="206" width="320" height="16" rx="4" fill="#C9A66B" {S}/><path d="M60 222v44M340 222v44" {S}/>'
+            + _cam(130, 118, .8, "var(--blue)")
+            + f'<path d="M126 124 q24 24 56 22 M136 112 q30 20 70 4" fill="none" stroke="var(--sand)" stroke-width="3"/>'
+            + f'<g transform="rotate(-8 300 150)"><rect x="244" y="112" width="104" height="38" rx="6" fill="var(--red)" {S}/><text x="296" y="139" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">SHELVED</text></g>'
+            + '<circle cx="86" cy="150" r="14" fill="var(--gold)" ' + S + '/><rect x="76" y="150" width="20" height="18" rx="3" fill="var(--gold)" ' + S + '/>')
+
+
+def patents():
+    small = _bag(110, 190, 26)
+    big = f'<g opacity=".55"><path d="M300 90 q10 -30 20 0 l14 24 q50 72 -32 96 q-82 -24 -32 -96z" fill="var(--gold)" stroke="var(--ink)" stroke-width="4" stroke-dasharray="8 7"/><text x="302" y="190" text-anchor="middle" font-size="40" font-weight="900" fill="var(--ink)">$</text></g>'
+    docs = "".join(f'<rect x="{36+i*10}" y="{96-i*6}" width="60" height="76" rx="4" fill="var(--paper)" {S}/>' for i in range(3))
+    return (docs + small + big + '<text x="110" y="256" text-anchor="middle" font-size="22" font-weight="900" fill="var(--ink)">sold</text><text x="302" y="256" text-anchor="middle" font-size="22" font-weight="900" fill="var(--red)">hoped</text><path d="M10 270H390" ' + S + '/>')
+
+
+def filing():
+    return (f'<path d="M200 40L350 96H50Z" fill="var(--paper)" {S}/><rect x="70" y="96" width="260" height="130" fill="var(--paper)" {S}/>'
+            + "".join(f'<rect x="{88+i*60}" y="108" width="28" height="104" fill="var(--sand)" {S}/>' for i in range(4))
+            + f'<rect x="50" y="226" width="300" height="24" fill="var(--sand)" {S}/><g transform="rotate(-6 200 170)"><rect x="104" y="146" width="192" height="46" rx="6" fill="var(--red)" {S}/><text x="200" y="179" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">CHAPTER 11</text></g>')
+
+
+def calendar():
+    pg = (f'<rect x="60" y="50" width="130" height="150" rx="10" fill="var(--paper)" {S}/><rect x="60" y="50" width="130" height="38" rx="10" fill="var(--red)" {S}/>'
+          '<text x="125" y="156" text-anchor="middle" font-size="46" font-weight="900" fill="var(--ink)">1978</text>')
+    pg2 = (f'<rect x="230" y="50" width="130" height="150" rx="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="4" stroke-dasharray="8 7"/><rect x="230" y="50" width="130" height="38" rx="10" fill="var(--teal)" {S}/>'
+           '<text x="295" y="150" text-anchor="middle" font-size="38" font-weight="900" fill="var(--ink)">2000s</text><text x="295" y="182" text-anchor="middle" font-size="40" font-weight="900" fill="var(--red)">?</text>')
+    return pg + _arrow(196, 126, 226, 126, "var(--ink)") + pg2 + _cam(150, 214, .5, "var(--blue)") + '<path d="M10 276H390" ' + S + '/>'
+
+
+def inkflow():
+    return printer()
+
+
+ART.update({"proto": proto, "pixels": pixels, "razor": razor, "film_tower": film_tower, "cam_digital": cam_digital, "phone_swallow": phone_swallow,
+            "printer": printer, "pill": pill, "shelf": shelf, "patents": patents, "filing": filing, "calendar": calendar})
+
+
+def moment():
+    cake = (f'<rect x="262" y="190" width="96" height="46" rx="8" fill="#FFD9E4" {S}/><rect x="262" y="190" width="96" height="16" rx="8" fill="var(--red)" {S}/>'
+            f'<path d="M290 190v-22M310 190v-26M330 190v-22" {S}/><path d="M290 160q-6 -10 0 -16q6 6 0 16zM310 156q-6 -10 0 -16q6 6 0 16zM330 160q-6 -10 0 -16q6 6 0 16z" fill="var(--gold)"/>')
+    flash = '<path d="M150 70l8 -22 8 22 22 8 -22 8 -8 22 -8 -22 -22 -8z" fill="var(--gold)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>'
+    return (_person(70, 236, "var(--red)", 1.2) + _person(130, 240, "var(--teal)", .9) + _person(196, 242, "var(--blue)", 1.0) + cake + flash
+            + _cam(30, 60, .5, "var(--ink)") + '<path d="M10 246H390" ' + S + '/>')
+
+ART.update({"moment": moment})
+
+
+def question():
+    return (f'<circle cx="200" cy="140" r="104" fill="var(--paper)" {S}/><circle cx="200" cy="140" r="84" fill="var(--sand)" opacity=".55"/>'
+            '<text x="200" y="196" text-anchor="middle" font-size="150" font-weight="900" fill="var(--red)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round">?</text>'
+            + _cam(300, 190, .55, "var(--blue)") + '<path d="M10 268H390" ' + S + '/>')
+
+ART.update({"question": question})
+
+
 def art(name, variant=None, label=None):
     fn = ART[name]
     if name == "storefront":

@@ -1,0 +1,1940 @@
+{
+ "title": "Kodak Invented the Digital Camera. So Why Did It Go Bankrupt?",
+ "title_vi": "Kodak phát minh ra máy ảnh số. Vậy vì sao vẫn phá sản?",
+ "slug": "kodak-invented-the-digital-camera-in-1975-so-why",
+ "voice_style": "story",
+ "languages": [
+  "en",
+  "vi"
+ ],
+ "format": "16:9",
+ "description": "Kodak built the first handheld digital camera in 1975 and was the No. 1 US digital camera brand in 2005. It still filed for bankruptcy in 2012. The real reason is a margin trap, not ignorance. Our reading of the evidence; sources listed.",
+ "description_vi": "Kodak chế tạo máy ảnh số cầm tay đầu tiên năm 1975 và là thương hiệu số 1 tại Mỹ năm 2005. Vậy mà vẫn phá sản năm 2012. Lý do thật là bẫy biên lợi nhuận, không phải sự thiếu hiểu biết. Cách chúng tôi đọc bằng chứng; có liệt kê nguồn.",
+ "tags": [
+  "kodak",
+  "digital camera",
+  "business case study",
+  "why companies fail",
+  "business history",
+  "kodak bankruptcy",
+  "steven sasson",
+  "film"
+ ],
+ "sources": [
+  "https://spectrum.ieee.org/first-digital-camera-history",
+  "https://web-docs.stern.nyu.edu/management/strategyscience/Kodaks_Surprisingly_Long_Journey.pdf",
+  "https://www.cam.ac.uk/research/news/the-rise-and-fall-of-kodaks-moment",
+  "https://www.nbcnews.com/id/wbna11258928",
+  "https://www.dpreview.com/?p=318157",
+  "https://rbj.net/2006/07/07/kodak-approaches-digital-headwind/",
+  "https://www.sec.gov/Archives/edgar/data/0000031235/000120677405001993/ek109811.htm",
+  "https://www.pcworld.com/article/473722/eastman_kodak_files_for_chapter_11_of_us_bankruptcy_code.html",
+  "https://archive.findlaw.com/?p=29632",
+  "https://iol.co.za/business-report/economy/2012-01-20-kodak-fights-to-continue-operating/",
+  "https://spectrum.ieee.org/kodaks-digital-imaging-patents-sold-for-525-million",
+  "https://thenextweb.com/news/apple-google-and-others-win-as-kodak-sells-patents-to-intellectual-ventures-and-rpx-corporation-for-525m",
+  "https://www.nbcnews.com/business/business-news/kodak-sells-online-business-shutterfly-forges-ahead-turnaround-flna294528",
+  "https://thedailyrecord.com/2011/10/05/iconic-kodak-fights-for-its-survival/",
+  "https://www.bloomberg.com/news/articles/2013-09-03/kodak-exits-bankruptcy-as-printer-without-photographs",
+  "https://knowledge.wharton.upenn.edu/podcast/knowledge-at-wharton-podcast/whats-wrong-with-this-picture-kodaks-30-year-slide-into-bankruptcy/"
+ ],
+ "thumbnail": {
+  "label": "Kodak",
+  "text_a": "It invented it",
+  "text_b": "Then went bust",
+  "sub_a": "The digital camera, 1975",
+  "sub_b": "Chapter 11, 2012",
+  "icon_a": "camera",
+  "icon_b": "film"
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "In nineteen seventy-five, a Kodak engineer built the first handheld digital camera. Kodak never put it into production. Thirty years later, Kodak was the number one digital camera brand in America. And seven years after that, it filed for bankruptcy.",
+   "narration_vi": "Năm một nghìn chín trăm bảy mươi lăm, một kỹ sư của Kodak chế tạo chiếc máy ảnh số cầm tay đầu tiên. Kodak không bao giờ đưa nó vào sản xuất. Ba mươi năm sau, Kodak là thương hiệu máy ảnh số số một nước Mỹ. Và bảy năm sau đó, hãng nộp đơn phá sản.",
+   "beats": [
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "cover",
+      "art": "proto",
+      "label": "",
+      "top": "1975: built by Kodak",
+      "bottom": "So why did <b>Kodak</b> go bankrupt?",
+      "vi": {
+       "top": "1975: do chính Kodak chế tạo",
+       "bottom": "Vậy vì sao <b>Kodak</b> phá sản?"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "shelf",
+      "big": "Never produced",
+      "bigsize": 9,
+      "tone_big": "red",
+      "caption": "The 1975 prototype",
+      "vi": {
+       "big": "Không sản xuất",
+       "caption": "Nguyên mẫu năm 1975"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "cam_digital",
+      "big": "No. 1 in the US",
+      "bigsize": 9,
+      "tone_big": "teal",
+      "caption": "Digital cameras, 2005",
+      "src": "Source: IDC via NBC News",
+      "vi": {
+       "big": "Số 1 nước Mỹ",
+       "caption": "Máy ảnh số, năm 2005",
+       "src": "Nguồn: IDC qua NBC News"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "filing",
+      "big": "Chapter 11",
+      "bigsize": 9,
+      "tone_big": "red",
+      "caption": "January 2012",
+      "vi": {
+       "caption": "Tháng 1/2012"
+      }
+     }
+    }
+   ],
+   "hook": true
+  },
+  {
+   "id": "s02",
+   "narration": "The popular story says Kodak ignored digital. The record says something different. Kodak saw it coming, built it, and even led the market. It lost anyway. This is the story of a profit machine that couldn't be switched off.",
+   "narration_vi": "Câu chuyện phổ biến nói rằng Kodak phớt lờ công nghệ số. Hồ sơ lịch sử lại cho thấy điều khác. Kodak đã thấy trước, tự mình xây dựng, và thậm chí dẫn đầu thị trường. Vậy mà vẫn thua. Đây là câu chuyện về một cỗ máy kiếm tiền không thể tắt đi.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "versus",
+      "left": {
+       "icon": "x",
+       "tone": "red",
+       "title": "The popular story",
+       "points": [
+        "Ignored digital",
+        "Buried the invention"
+       ]
+      },
+      "right": {
+       "icon": "check",
+       "tone": "teal",
+       "title": "The record",
+       "points": [
+        "Forecast it",
+        "Built it",
+        "Led US sales"
+       ]
+      },
+      "vs": "vs",
+      "vi": {
+       "left": {
+        "icon": "x",
+        "tone": "red",
+        "title": "Câu chuyện phổ biến",
+        "points": [
+         "Phớt lờ công nghệ số",
+         "Chôn vùi phát minh"
+        ]
+       },
+       "right": {
+        "icon": "check",
+        "tone": "teal",
+        "title": "Hồ sơ lịch sử",
+        "points": [
+         "Dự báo trước",
+         "Tự xây dựng",
+         "Dẫn đầu doanh số Mỹ"
+        ]
+       },
+       "vs": "vs"
+      }
+     }
+    },
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "flow",
+      "kicker": "Kodak and digital",
+      "arrows": true,
+      "nodes": [
+       {
+        "icon": "cal",
+        "tone": "blue",
+        "label": "Saw it coming"
+       },
+       {
+        "icon": "camera",
+        "tone": "teal",
+        "label": "Built it"
+       },
+       {
+        "icon": "up",
+        "tone": "gold",
+        "label": "Led the market"
+       }
+      ],
+      "vi": {
+       "kicker": "Kodak và kỷ nguyên số",
+       "nodes": [
+        {
+         "icon": "cal",
+         "tone": "blue",
+         "label": "Thấy trước"
+        },
+        {
+         "icon": "camera",
+         "tone": "teal",
+         "label": "Tự xây dựng"
+        },
+        {
+         "icon": "up",
+         "tone": "gold",
+         "label": "Dẫn đầu thị trường"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "film_tower",
+      "big": "A profit machine",
+      "bigsize": 8,
+      "tone_big": "gold",
+      "caption": "…that couldn't be switched off",
+      "vi": {
+       "big": "Cỗ máy kiếm tiền",
+       "caption": "…không thể tắt đi"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Here's what Steven Sasson built. A toaster-sized box, about eight pounds, with sixteen batteries. Its sensor had ten thousand pixels: one hundred by one hundred, black and white. It took fifty milliseconds to capture a photo, and twenty-three seconds to record it to a cassette tape.",
+   "narration_vi": "Đây là thứ Steven Sasson đã chế tạo. Một chiếc hộp cỡ cái máy nướng bánh mì, nặng khoảng tám pound, chạy bằng mười sáu cục pin. Cảm biến của nó có mười nghìn điểm ảnh: một trăm nhân một trăm, đen trắng. Chụp một tấm mất năm mươi mili giây, nhưng ghi vào băng cassette mất hai mươi ba giây.",
+   "beats": [
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "proto",
+      "big": "Dec 1975",
+      "bigsize": 9,
+      "tone_big": "blue",
+      "caption": "Steven Sasson's prototype",
+      "vi": {
+       "big": "Tháng 12/1975",
+       "caption": "Nguyên mẫu của Steven Sasson"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "camera",
+      "tone": "blue",
+      "big": "3.6 kg",
+      "bigsize": 15,
+      "tone_big": "ink",
+      "caption": "about 8 lb · 16 AA batteries",
+      "vi": {
+       "caption": "khoảng 8 pound · 16 pin AA"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "pixels",
+      "big": "10,000 pixels",
+      "bigsize": 8,
+      "tone_big": "red",
+      "caption": "100 × 100, black and white",
+      "vi": {
+       "big": "10.000 điểm ảnh",
+       "caption": "100 × 100, đen trắng"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "flow",
+      "kicker": "One photo",
+      "arrows": true,
+      "nodes": [
+       {
+        "icon": "camera",
+        "tone": "blue",
+        "value": "50 ms",
+        "label": "to capture"
+       },
+       {
+        "icon": "clock",
+        "tone": "red",
+        "value": "23 s",
+        "label": "to record"
+       },
+       {
+        "icon": "tape",
+        "tone": "gold",
+        "label": "cassette tape"
+       }
+      ],
+      "sub": "Source: IEEE Spectrum (Sasson, NYT 2015)",
+      "vi": {
+       "kicker": "Một bức ảnh",
+       "nodes": [
+        {
+         "icon": "camera",
+         "tone": "blue",
+         "value": "50 ms",
+         "label": "để chụp"
+        },
+        {
+         "icon": "clock",
+         "tone": "red",
+         "value": "23 giây",
+         "label": "để ghi"
+        },
+        {
+         "icon": "tape",
+         "tone": "gold",
+         "label": "băng cassette"
+        }
+       ],
+       "sub": "Nguồn: IEEE Spectrum (Sasson, NYT 2015)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Sasson was granted a patent in nineteen seventy-eight, but Kodak never produced the camera. Executives said they saw no market for it. That's the part everyone remembers. It's also the part that explains the least.",
+   "narration_vi": "Sasson được cấp bằng sáng chế năm một nghìn chín trăm bảy mươi tám, nhưng Kodak không bao giờ sản xuất chiếc máy đó. Ban lãnh đạo nói rằng họ không thấy thị trường cho nó. Đó là phần ai cũng nhớ. Cũng là phần giải thích được ít nhất.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "shelf",
+      "big": "1978 patent",
+      "bigsize": 9,
+      "tone_big": "red",
+      "caption": "Never put into production",
+      "sub": "Executives said they saw no market",
+      "src": "Source: IEEE Spectrum",
+      "vi": {
+       "big": "Bằng sáng chế 1978",
+       "caption": "Không bao giờ đưa vào sản xuất",
+       "sub": "Ban lãnh đạo nói họ không thấy thị trường",
+       "src": "Nguồn: IEEE Spectrum"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "magnify",
+      "big": "The famous part",
+      "bigsize": 8,
+      "tone_big": "ink",
+      "caption": "Everyone remembers this",
+      "vi": {
+       "big": "Phần nổi tiếng",
+       "caption": "Ai cũng nhớ chuyện này"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "question",
+      "big": "Explains the least",
+      "bigsize": 8,
+      "tone_big": "red",
+      "caption": "The real story is somewhere else",
+      "vi": {
+       "big": "Giải thích ít nhất",
+       "caption": "Câu chuyện thật nằm ở chỗ khác"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "To see why, start with how Kodak made money. Ever since George Eastman, the trick was cheap cameras and expensive film. Camera, then film, then paper prints, again and again. By one Cambridge researcher's account, Kodak held almost seventy percent of the US film market, with gross margins close to seventy percent.",
+   "narration_vi": "Để hiểu vì sao, hãy bắt đầu từ cách Kodak kiếm tiền. Từ thời George Eastman, mánh khóe là máy ảnh rẻ và phim đắt. Máy ảnh, rồi phim, rồi ảnh in trên giấy, lặp đi lặp lại. Theo một nhà nghiên cứu của Cambridge, Kodak nắm gần bảy mươi phần trăm thị trường phim ở Mỹ, với biên lợi nhuận gộp gần bảy mươi phần trăm.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "razor",
+      "kicker": "The business model",
+      "big": "Razor and blades",
+      "bigsize": 8,
+      "tone_big": "gold",
+      "caption": "Cheap camera, expensive film",
+      "vi": {
+       "kicker": "Mô hình kinh doanh",
+       "big": "Dao cạo và lưỡi dao",
+       "caption": "Máy ảnh rẻ, phim đắt"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "flow",
+      "kicker": "Again and again",
+      "arrows": true,
+      "nodes": [
+       {
+        "icon": "camera",
+        "tone": "blue",
+        "label": "Camera"
+       },
+       {
+        "icon": "film",
+        "tone": "gold",
+        "label": "Film"
+       },
+       {
+        "icon": "doc",
+        "tone": "teal",
+        "label": "Paper prints"
+       }
+      ],
+      "vi": {
+       "kicker": "Lặp đi lặp lại",
+       "nodes": [
+        {
+         "icon": "camera",
+         "tone": "blue",
+         "label": "Máy ảnh"
+        },
+        {
+         "icon": "film",
+         "tone": "gold",
+         "label": "Phim"
+        },
+        {
+         "icon": "doc",
+         "tone": "teal",
+         "label": "Ảnh in"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "donut",
+      "pct": 70,
+      "label": "70%",
+      "caption": "of the US film market",
+      "sub": "Gross margins on film: close to 70% · Source: Cambridge Judge Business School (Munir)",
+      "vi": {
+       "caption": "thị trường phim Mỹ",
+       "sub": "Biên lợi nhuận gộp của phim: gần 70% · Nguồn: Cambridge Judge Business School (Munir)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Kodak didn't just sell film. It taught the world what to photograph. Its ads turned birthdays, holidays and vacations into Kodak moments, and that made photography a habit. Every habit meant more film.",
+   "narration_vi": "Kodak không chỉ bán phim. Hãng dạy cả thế giới phải chụp gì. Quảng cáo của Kodak biến sinh nhật, ngày lễ và kỳ nghỉ thành những khoảnh khắc Kodak, và điều đó biến chụp ảnh thành thói quen. Mỗi thói quen là thêm phim được bán.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "moment",
+      "kicker": "The Kodak moment",
+      "big": "Photography as a habit",
+      "bigsize": 7,
+      "tone_big": "blue",
+      "caption": "Birthdays, holidays, vacations",
+      "src": "Source: Cambridge Judge Business School (Munir)",
+      "vi": {
+       "kicker": "Khoảnh khắc Kodak",
+       "big": "Chụp ảnh thành thói quen",
+       "caption": "Sinh nhật, ngày lễ, kỳ nghỉ",
+       "src": "Nguồn: Cambridge Judge Business School (Munir)"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "flow",
+      "kicker": "The loop",
+      "arrows": true,
+      "nodes": [
+       {
+        "icon": "cal",
+        "tone": "gold",
+        "label": "An occasion"
+       },
+       {
+        "icon": "camera",
+        "tone": "blue",
+        "label": "A photo"
+       },
+       {
+        "icon": "film",
+        "tone": "teal",
+        "label": "More film"
+       }
+      ],
+      "vi": {
+       "kicker": "Vòng lặp",
+       "nodes": [
+        {
+         "icon": "cal",
+         "tone": "gold",
+         "label": "Một dịp đặc biệt"
+        },
+        {
+         "icon": "camera",
+         "tone": "blue",
+         "label": "Một bức ảnh"
+        },
+        {
+         "icon": "film",
+         "tone": "teal",
+         "label": "Thêm phim"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "film_tower",
+      "big": "More film",
+      "bigsize": 9,
+      "tone_big": "gold",
+      "caption": "Every habit fed the machine",
+      "vi": {
+       "big": "Thêm phim",
+       "caption": "Mỗi thói quen nuôi cỗ máy"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Now the twist. As early as nineteen seventy-eight, Kodak's own managers forecast that digital would replace film, sometime in the two thousands. In nineteen eighty-one, Sony showed an electronic still camera, and Kodak kept investing. A recent study of Kodak's archives, filings and twenty-three interviews found no blind spot. It found a company that anticipated the change.",
+   "narration_vi": "Giờ đến cú ngoặt. Ngay từ năm một nghìn chín trăm bảy mươi tám, chính các nhà quản lý của Kodak đã dự báo công nghệ số sẽ thay thế phim, vào khoảng những năm hai nghìn. Năm một nghìn chín trăm tám mươi mốt, Sony giới thiệu một chiếc máy ảnh tĩnh điện tử, và Kodak vẫn tiếp tục đầu tư. Một nghiên cứu gần đây dựa trên tài liệu lưu trữ, hồ sơ nộp cho cơ quan quản lý và hai mươi ba cuộc phỏng vấn không tìm thấy điểm mù nào. Nó thấy một công ty đã lường trước thay đổi.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "calendar",
+      "kicker": "Kodak's own forecast",
+      "big": "1978",
+      "bigsize": 9,
+      "tone_big": "blue",
+      "caption": "Digital will replace film, in the 2000s",
+      "src": "Source: Vinokurova & Kapoor (Wharton), 2022 draft",
+      "vi": {
+       "kicker": "Dự báo của chính Kodak",
+       "caption": "Công nghệ số sẽ thay phim, vào những năm 2000",
+       "src": "Nguồn: Vinokurova & Kapoor (Wharton), bản thảo 2022"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "timeline",
+      "title": "Not a blind spot",
+      "events": [
+       {
+        "date": "1975",
+        "icon": "camera",
+        "tone": "blue",
+        "text": "First digital camera"
+       },
+       {
+        "date": "1978",
+        "icon": "cal",
+        "tone": "gold",
+        "text": "Forecast: digital replaces film"
+       },
+       {
+        "date": "1981",
+        "icon": "monitor",
+        "tone": "red",
+        "text": "Sony shows an electronic still camera"
+       },
+       {
+        "date": "1990s+",
+        "icon": "up",
+        "tone": "teal",
+        "text": "Kodak keeps investing"
+       }
+      ],
+      "vi": {
+       "title": "Không phải điểm mù",
+       "events": [
+        {
+         "date": "1975",
+         "icon": "camera",
+         "tone": "blue",
+         "text": "Máy ảnh số đầu tiên"
+        },
+        {
+         "date": "1978",
+         "icon": "cal",
+         "tone": "gold",
+         "text": "Dự báo: số thay phim"
+        },
+        {
+         "date": "1981",
+         "icon": "monitor",
+         "tone": "red",
+         "text": "Sony giới thiệu máy ảnh tĩnh điện tử"
+        },
+        {
+         "date": "Thập niên 90+",
+         "icon": "up",
+         "tone": "teal",
+         "text": "Kodak tiếp tục đầu tư"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "magnify",
+      "big": "23 interviews",
+      "bigsize": 8,
+      "tone_big": "teal",
+      "caption": "Plus archives and SEC filings",
+      "sub": "1968 to 2012",
+      "vi": {
+       "big": "23 cuộc phỏng vấn",
+       "caption": "Cùng tài liệu lưu trữ và hồ sơ SEC",
+       "sub": "Từ 1968 đến 2012"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "So what went wrong? Arithmetic. Kodak's managers feared digital would look like consumer electronics, with thin margins, while their whole company was built on high-margin film. And every picture taken without film was a roll nobody bought.",
+   "narration_vi": "Vậy điều gì đã sai? Phép tính. Các nhà quản lý Kodak lo rằng công nghệ số sẽ giống ngành điện tử tiêu dùng, biên lợi nhuận mỏng, trong khi cả công ty được xây trên phim có biên lợi nhuận cao. Và mỗi bức ảnh chụp không dùng phim là một cuộn phim không ai mua.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "scale",
+      "big": "Arithmetic",
+      "bigsize": 9,
+      "tone_big": "red",
+      "caption": "Not ignorance",
+      "vi": {
+       "big": "Phép tính",
+       "caption": "Không phải sự thiếu hiểu biết"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "versus",
+      "left": {
+       "icon": "film",
+       "tone": "gold",
+       "title": "Film",
+       "big": "High",
+       "points": [
+        "margins close to 70%"
+       ]
+      },
+      "right": {
+       "icon": "camera",
+       "tone": "blue",
+       "title": "Digital",
+       "big": "Thin?",
+       "points": [
+        "feared: consumer-electronics margins"
+       ]
+      },
+      "vs": "vs",
+      "note": "Source: Cambridge (Munir); Vinokurova & Kapoor (Wharton)",
+      "vi": {
+       "left": {
+        "icon": "film",
+        "tone": "gold",
+        "title": "Phim",
+        "big": "Cao",
+        "points": [
+         "biên lợi nhuận gần 70%"
+        ]
+       },
+       "right": {
+        "icon": "camera",
+        "tone": "blue",
+        "title": "Kỹ thuật số",
+        "big": "Mỏng?",
+        "points": [
+         "lo ngại: biên như đồ điện tử"
+        ]
+       },
+       "vs": "vs",
+       "note": "Nguồn: Cambridge (Munir); Vinokurova & Kapoor (Wharton)"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "cam_digital",
+      "big": "No film, no blades",
+      "bigsize": 8,
+      "tone_big": "red",
+      "caption": "Every digital photo skipped the profit",
+      "vi": {
+       "big": "Không phim, không lợi nhuận",
+       "caption": "Mỗi ảnh số đều bỏ qua phần lãi"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Digital also changed who Kodak was fighting. By the end of nineteen ninety-eight, more than seventy companies had entered the digital camera market, with over two hundred fifty models. Digital devices let newcomers like Sony bypass Kodak's biggest strength, its distribution network.",
+   "narration_vi": "Công nghệ số cũng thay đổi đối thủ mà Kodak phải đối đầu. Đến cuối năm một nghìn chín trăm chín mươi tám, hơn bảy mươi công ty đã gia nhập thị trường máy ảnh số, với hơn hai trăm năm mươi mẫu máy. Thiết bị số cho phép những người mới như Sony vượt qua thế mạnh lớn nhất của Kodak, mạng lưới phân phối.",
+   "beats": [
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "pricewar",
+      "big": "Who Kodak fought",
+      "bigsize": 8,
+      "tone_big": "ink",
+      "caption": "Digital changed the rivals",
+      "vi": {
+       "big": "Đối thủ của Kodak",
+       "caption": "Công nghệ số đổi thay đối thủ"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "camera",
+      "tone": "blue",
+      "big": "70+ firms",
+      "bigsize": 14,
+      "tone_big": "red",
+      "caption": "250+ models · end of 1998",
+      "sub": "Source: Vinokurova & Kapoor (Wharton)",
+      "vi": {
+       "big": "70+ hãng",
+       "caption": "250+ mẫu máy · cuối 1998",
+       "sub": "Nguồn: Vinokurova & Kapoor (Wharton)"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "flow",
+      "kicker": "The bypass",
+      "arrows": true,
+      "nodes": [
+       {
+        "icon": "store",
+        "tone": "gold",
+        "label": "Kodak's distribution network"
+       },
+       {
+        "icon": "monitor",
+        "tone": "blue",
+        "label": "Electronics makers skip it"
+       }
+      ],
+      "src": "Source: Cambridge Judge Business School (Munir)",
+      "vi": {
+       "kicker": "Đường vòng",
+       "nodes": [
+        {
+         "icon": "store",
+         "tone": "gold",
+         "label": "Mạng lưới phân phối của Kodak"
+        },
+        {
+         "icon": "monitor",
+         "tone": "blue",
+         "label": "Hãng điện tử bỏ qua nó"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Kodak wasn't alone in worrying. In nineteen ninety-seven, Polaroid's CEO said there's revenue in digital, but he wasn't sure about profit. He added that without a consumable, the business model falls apart.",
+   "narration_vi": "Kodak không đơn độc trong nỗi lo này. Năm một nghìn chín trăm chín mươi bảy, CEO của Polaroid nói rằng công nghệ số có doanh thu, nhưng ông không chắc về lợi nhuận. Ông nói thêm rằng nếu không có hàng tiêu hao đi kèm, mô hình kinh doanh sẽ sụp đổ.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "quote",
+      "icon": "person",
+      "tone": "blue",
+      "text": "“I think there's revenue there, but I am not sure about profit.”",
+      "who": "Gary DiCamillo, CEO of Polaroid, 1997 · via Vinokurova & Kapoor",
+      "vi": {
+       "text": "“Tôi nghĩ có doanh thu ở đó, nhưng tôi không chắc về lợi nhuận.”",
+       "who": "Gary DiCamillo, CEO Polaroid, 1997 · qua Vinokurova & Kapoor"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "flow",
+      "kicker": "His point",
+      "arrows": true,
+      "nodes": [
+       {
+        "icon": "camera",
+        "tone": "blue",
+        "label": "Hardware"
+       },
+       {
+        "icon": "film",
+        "tone": "gold",
+        "label": "A consumable"
+       },
+       {
+        "icon": "x",
+        "tone": "red",
+        "label": "No consumable = model falls apart"
+       }
+      ],
+      "vi": {
+       "kicker": "Ý của ông",
+       "nodes": [
+        {
+         "icon": "camera",
+         "tone": "blue",
+         "label": "Thiết bị"
+        },
+        {
+         "icon": "film",
+         "tone": "gold",
+         "label": "Hàng tiêu hao"
+        },
+        {
+         "icon": "x",
+         "tone": "red",
+         "label": "Không có = mô hình sụp"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "There was a second shift hiding underneath. In the nineteen seventies, women took more than sixty percent of pictures in the US. With digital cameras seen as gadgets, one researcher argues, the typical buyer became a man, about seventy percent. And men, he says, don't print.",
+   "narration_vi": "Bên dưới còn một sự dịch chuyển thứ hai. Thập niên một nghìn chín trăm bảy mươi, phụ nữ chụp hơn sáu mươi phần trăm số ảnh ở Mỹ. Khi máy ảnh số bị coi là đồ công nghệ, theo lập luận của một nhà nghiên cứu, người mua điển hình trở thành đàn ông, khoảng bảy mươi phần trăm. Và theo ông, đàn ông không in ảnh.",
+   "beats": [
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "title",
+      "icon": "people",
+      "tone": "blue",
+      "kicker": "A hidden shift",
+      "title": "Who takes the pictures",
+      "vi": {
+       "kicker": "Một sự dịch chuyển ngầm",
+       "title": "Ai là người chụp ảnh"
+      }
+     }
+    },
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "versus",
+      "left": {
+       "icon": "person",
+       "tone": "red",
+       "title": "1970s, US",
+       "big": "60%+",
+       "points": [
+        "of pictures taken by women"
+       ]
+      },
+      "right": {
+       "icon": "phone",
+       "tone": "blue",
+       "title": "Digital era",
+       "big": "~70%",
+       "points": [
+        "of takers were men (argued)"
+       ]
+      },
+      "vs": "→",
+      "note": "Interpretation by Kamal Munir, Cambridge Judge Business School",
+      "vi": {
+       "left": {
+        "icon": "person",
+        "tone": "red",
+        "title": "Thập niên 1970, Mỹ",
+        "big": "60%+",
+        "points": [
+         "số ảnh do phụ nữ chụp"
+        ]
+       },
+       "right": {
+        "icon": "phone",
+        "tone": "blue",
+        "title": "Thời kỹ thuật số",
+        "big": "~70%",
+        "points": [
+         "người chụp là nam (theo lập luận)"
+        ]
+       },
+       "vs": "→",
+       "note": "Diễn giải của Kamal Munir, Cambridge Judge Business School"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "printer",
+      "big": "Fewer prints",
+      "bigsize": 9,
+      "tone_big": "red",
+      "caption": "Prints were where film and paper paid",
+      "vi": {
+       "big": "Ít ảnh in hơn",
+       "caption": "Ảnh in là nơi phim và giấy sinh lời"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "Kodak tried other ways out. In nineteen eighty-eight, it paid five point one billion dollars for a drug company, then the highest price ever paid for a pharmaceutical firm. In two thousand one, it bought the photo-sharing site Ofoto. Eleven years later, in bankruptcy, it sold that business for twenty-three point eight million dollars.",
+   "narration_vi": "Kodak đã thử những lối thoát khác. Năm một nghìn chín trăm tám mươi tám, hãng chi năm phẩy một tỷ đô la để mua một công ty dược, mức giá cao nhất từng trả cho một công ty dược vào thời điểm đó. Năm hai nghìn không trăm linh một, hãng mua trang chia sẻ ảnh Ofoto. Mười một năm sau, trong lúc phá sản, hãng bán mảng đó với giá hai mươi ba phẩy tám triệu đô la.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "pill",
+      "kicker": "1988: Sterling Drug",
+      "big": "$5.1B",
+      "bigsize": 9,
+      "tone_big": "blue",
+      "caption": "Highest price paid for a drug company, at the time",
+      "src": "Source: Vinokurova & Kapoor (Wharton)",
+      "vi": {
+       "kicker": "1988: Sterling Drug",
+       "caption": "Mức giá cao nhất từng trả cho một công ty dược, vào thời điểm đó",
+       "src": "Nguồn: Vinokurova & Kapoor (Wharton)"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "phone_swallow",
+      "kicker": "2001",
+      "big": "Photo sharing online",
+      "bigsize": 7,
+      "tone_big": "teal",
+      "caption": "Kodak buys Ofoto",
+      "vi": {
+       "kicker": "2001",
+       "big": "Chia sẻ ảnh trực tuyến",
+       "caption": "Kodak mua Ofoto"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "auction",
+      "kicker": "2012, in bankruptcy",
+      "big": "$23.8M",
+      "bigsize": 9,
+      "tone_big": "red",
+      "caption": "Kodak Gallery sold to Shutterfly",
+      "src": "Source: NBC News",
+      "vi": {
+       "kicker": "2012, trong lúc phá sản",
+       "caption": "Kodak Gallery bán cho Shutterfly",
+       "src": "Nguồn: NBC News"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "And then something surprising happened. Kodak's digital cameras sold. In two thousand four and two thousand five, it was the number one digital camera brand in the United States, with almost twenty-five percent of the market in two thousand five. By Kodak's own count, digital made up fifty-four percent of its revenue that year.",
+   "narration_vi": "Rồi một chuyện bất ngờ xảy ra. Máy ảnh số của Kodak bán được. Năm hai nghìn không trăm linh bốn và hai nghìn không trăm linh năm, đây là thương hiệu máy ảnh số số một nước Mỹ, với gần hai mươi lăm phần trăm thị phần vào năm hai nghìn không trăm linh năm. Theo số liệu của chính Kodak, năm đó mảng kỹ thuật số chiếm năm mươi bốn phần trăm doanh thu.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "trophy",
+      "big": "No. 1",
+      "bigsize": 11,
+      "tone_big": "gold",
+      "caption": "US digital cameras, 2004 and 2005",
+      "vi": {
+       "big": "Số 1",
+       "caption": "Máy ảnh số tại Mỹ, 2004 và 2005"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "bars",
+      "title": "Kodak's US digital camera share",
+      "rows": [
+       {
+        "icon": "camera",
+        "tone": "blue",
+        "label": "2004",
+        "value": 21,
+        "text": "21%"
+       },
+       {
+        "icon": "camera",
+        "tone": "teal",
+        "label": "2005",
+        "value": 24.9,
+        "text": "24.9%"
+       }
+      ],
+      "note": "Source: IDC, via NBC News",
+      "vi": {
+       "title": "Thị phần máy ảnh số của Kodak tại Mỹ",
+       "rows": [
+        {
+         "icon": "camera",
+         "tone": "blue",
+         "label": "2004",
+         "value": 21,
+         "text": "21%"
+        },
+        {
+         "icon": "camera",
+         "tone": "teal",
+         "label": "2005",
+         "value": 24.9,
+         "text": "24,9%"
+        }
+       ],
+       "note": "Nguồn: IDC, qua NBC News"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "donut",
+      "pct": 54,
+      "label": "54%",
+      "caption": "of 2005 revenue was digital",
+      "sub": "The first year digital passed film · Source: DPReview, reporting Kodak",
+      "vi": {
+       "caption": "doanh thu 2005 đến từ kỹ thuật số",
+       "sub": "Năm đầu tiên số vượt phim · Nguồn: DPReview, dẫn lời Kodak"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "But look at what number one bought. Kodak struggled to make money on digital, and the film that paid for everything was falling away. Its film capture sales dropped thirty-one percent in the second quarter of two thousand five. By early two thousand six, Canon had the top spot, and Kodak's share had fallen to about fourteen and a half percent.",
+   "narration_vi": "Nhưng hãy xem vị trí số một đó mua được gì. Kodak vật lộn để kiếm tiền từ kỹ thuật số, còn mảng phim từng nuôi cả công ty thì đang tụt dốc. Doanh số phim chụp của hãng giảm ba mươi mốt phần trăm trong quý hai năm hai nghìn không trăm linh năm. Đến đầu năm hai nghìn không trăm linh sáu, Canon chiếm vị trí dẫn đầu, và thị phần của Kodak rơi xuống còn khoảng mười bốn phẩy năm phần trăm.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "scale",
+      "big": "Number one…",
+      "bigsize": 9,
+      "tone_big": "gold",
+      "caption": "…in a business that struggled to pay",
+      "vi": {
+       "big": "Số một…",
+       "caption": "…trong một ngành khó sinh lời"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "down_chart",
+      "big": "−31%",
+      "bigsize": 11,
+      "tone_big": "red",
+      "caption": "film capture sales, Q2 2005",
+      "src": "Source: Kodak 10-Q/A (SEC)",
+      "vi": {
+       "caption": "doanh số phim chụp, quý 2/2005",
+       "src": "Nguồn: Kodak 10-Q/A (SEC)"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "bars",
+      "title": "Kodak's US digital share",
+      "rows": [
+       {
+        "icon": "camera",
+        "tone": "teal",
+        "label": "2005 (year)",
+        "value": 24.9,
+        "text": "24.9%"
+       },
+       {
+        "icon": "camera",
+        "tone": "red",
+        "label": "Early 2006",
+        "value": 14.5,
+        "text": "~14.5%"
+       }
+      ],
+      "note": "Sources: IDC via NBC News; Rochester Business Journal",
+      "vi": {
+       "title": "Thị phần máy ảnh số Kodak tại Mỹ",
+       "rows": [
+        {
+         "icon": "camera",
+         "tone": "teal",
+         "label": "2005 (cả năm)",
+         "value": 24.9,
+         "text": "24,9%"
+        },
+        {
+         "icon": "camera",
+         "tone": "red",
+         "label": "Đầu 2006",
+         "value": 14.5,
+         "text": "~14,5%"
+        }
+       ],
+       "note": "Nguồn: IDC qua NBC News; Rochester Business Journal"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "In two thousand five, Antonio Perez became CEO and made a new bet: inkjet printers. Kodak would charge about fifty dollars more for the printer, and half as much for the ink. It was the razor-and-blades model again, flipped upside down. Analysts doubted that customers would pay more up front to save on ink later.",
+   "narration_vi": "Năm hai nghìn không trăm linh năm, Antonio Perez trở thành CEO và đặt cược vào một hướng mới: máy in phun. Kodak sẽ bán máy in đắt hơn khoảng năm mươi đô la, và mực rẻ bằng một nửa. Đó lại là mô hình dao cạo và lưỡi dao, nhưng lật ngược. Các nhà phân tích nghi ngờ rằng khách hàng sẽ trả thêm tiền ngay từ đầu để tiết kiệm tiền mực về sau.",
+   "beats": [
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "printer",
+      "kicker": "2005: new CEO",
+      "big": "Inkjet printers",
+      "bigsize": 8,
+      "tone_big": "blue",
+      "caption": "Antonio Perez's bet",
+      "vi": {
+       "kicker": "2005: CEO mới",
+       "big": "Máy in phun",
+       "caption": "Canh bạc của Antonio Perez"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "flow",
+      "kicker": "Versus rivals",
+      "arrows": false,
+      "nodes": [
+       {
+        "icon": "printer",
+        "tone": "red",
+        "value": "+~$50",
+        "label": "the printer"
+       },
+       {
+        "icon": "coin",
+        "tone": "teal",
+        "value": "−50%",
+        "label": "the ink"
+       }
+      ],
+      "src": "Source: Vinokurova & Kapoor (Wharton)",
+      "vi": {
+       "kicker": "So với đối thủ",
+       "nodes": [
+        {
+         "icon": "printer",
+         "tone": "red",
+         "value": "+~$50",
+         "label": "máy in"
+        },
+        {
+         "icon": "coin",
+         "tone": "teal",
+         "value": "−50%",
+         "label": "mực in"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "razor",
+      "big": "Flipped upside down",
+      "bigsize": 7,
+      "tone_big": "gold",
+      "caption": "Pricey razor, cheap blades",
+      "vi": {
+       "big": "Lật ngược",
+       "caption": "Dao cạo đắt, lưỡi dao rẻ"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "critic",
+      "big": "Analysts doubted",
+      "bigsize": 8,
+      "tone_big": "ink",
+      "caption": "Would customers pay more up front?",
+      "vi": {
+       "big": "Giới phân tích nghi ngờ",
+       "caption": "Khách có trả thêm ngay từ đầu không?"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "On January nineteenth, two thousand twelve, Kodak filed for Chapter eleven. Its filing listed about five point one billion dollars in assets, and roughly six point seven five billion in debt. In nineteen eighty-eight, it had about one hundred forty-five thousand employees. By the filing, about seventeen thousand were left.",
+   "narration_vi": "Ngày mười chín tháng một năm hai nghìn không trăm mười hai, Kodak nộp đơn phá sản theo Chương mười một. Hồ sơ ghi khoảng năm phẩy một tỷ đô la tài sản và khoảng sáu phẩy bảy lăm tỷ đô la nợ. Năm một nghìn chín trăm tám mươi tám, hãng có khoảng một trăm bốn mươi lăm nghìn nhân viên. Đến lúc nộp đơn, chỉ còn khoảng mười bảy nghìn.",
+   "beats": [
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "filing",
+      "big": "Jan 19, 2012",
+      "bigsize": 9,
+      "tone_big": "red",
+      "caption": "Chapter 11, New York",
+      "vi": {
+       "big": "19/1/2012",
+       "caption": "Chương 11, New York"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "bars",
+      "title": "What the filing listed",
+      "rows": [
+       {
+        "icon": "bank",
+        "tone": "teal",
+        "label": "Assets",
+        "value": 5.1,
+        "text": "~$5.1B"
+       },
+       {
+        "icon": "weight",
+        "tone": "red",
+        "label": "Debt",
+        "value": 6.75,
+        "text": "~$6.75B"
+       }
+      ],
+      "note": "Sources: PCWorld, FindLaw, Bloomberg (reported figures)",
+      "vi": {
+       "title": "Hồ sơ ghi nhận",
+       "rows": [
+        {
+         "icon": "bank",
+         "tone": "teal",
+         "label": "Tài sản",
+         "value": 5.1,
+         "text": "~5,1 tỷ $"
+        },
+        {
+         "icon": "weight",
+         "tone": "red",
+         "label": "Nợ",
+         "value": 6.75,
+         "text": "~6,75 tỷ $"
+        }
+       ],
+       "note": "Nguồn: PCWorld, FindLaw, Bloomberg (số liệu theo báo cáo)"
+      }
+     }
+    },
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "bars",
+      "title": "Employees",
+      "rows": [
+       {
+        "icon": "people",
+        "tone": "blue",
+        "label": "1988",
+        "value": 145,
+        "text": "~145,000"
+       },
+       {
+        "icon": "people",
+        "tone": "red",
+        "label": "2012",
+        "value": 17,
+        "text": "~17,000"
+       }
+      ],
+      "note": "Sources: The Daily Record, Bloomberg (reported figures)",
+      "vi": {
+       "title": "Nhân viên",
+       "rows": [
+        {
+         "icon": "people",
+         "tone": "blue",
+         "label": "1988",
+         "value": 145,
+         "text": "~145.000"
+        },
+        {
+         "icon": "people",
+         "tone": "red",
+         "label": "2012",
+         "value": 17,
+         "text": "~17.000"
+        }
+       ],
+       "note": "Nguồn: The Daily Record, Bloomberg (số liệu theo báo cáo)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Even its patents disappointed. In December two thousand twelve, Kodak sold about eleven hundred digital imaging patents to a group of twelve companies, including Apple and Google, for five hundred twenty-five million dollars. Kodak had once hoped for as much as two point six billion. The inventor sold its inventions at a discount.",
+   "narration_vi": "Ngay cả bằng sáng chế cũng gây thất vọng. Tháng mười hai năm hai nghìn không trăm mười hai, Kodak bán khoảng một nghìn một trăm bằng sáng chế hình ảnh số cho một nhóm mười hai công ty, trong đó có Apple và Google, với giá năm trăm hai mươi lăm triệu đô la. Kodak từng kỳ vọng tới hai phẩy sáu tỷ. Nhà phát minh đã bán phát minh của mình với giá chiết khấu.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "patents",
+      "kicker": "December 2012",
+      "big": "~1,100 patents",
+      "bigsize": 8,
+      "tone_big": "blue",
+      "caption": "Sold to a group of 12 companies, incl. Apple and Google",
+      "src": "Source: IEEE Spectrum, The Next Web",
+      "vi": {
+       "kicker": "Tháng 12/2012",
+       "big": "~1.100 bằng sáng chế",
+       "caption": "Bán cho nhóm 12 công ty, gồm Apple và Google",
+       "src": "Nguồn: IEEE Spectrum, The Next Web"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "bars",
+      "title": "Patent sale",
+      "rows": [
+       {
+        "icon": "bag",
+        "tone": "gold",
+        "label": "Hoped for, up to",
+        "value": 2600,
+        "text": "$2.6B"
+       },
+       {
+        "icon": "bag",
+        "tone": "red",
+        "label": "Sold for",
+        "value": 525,
+        "text": "$525M"
+       }
+      ],
+      "note": "Sources: IEEE Spectrum, The Next Web",
+      "vi": {
+       "title": "Thương vụ bằng sáng chế",
+       "rows": [
+        {
+         "icon": "bag",
+         "tone": "gold",
+         "label": "Kỳ vọng, tối đa",
+         "value": 2600,
+         "text": "2,6 tỷ $"
+        },
+        {
+         "icon": "bag",
+         "tone": "red",
+         "label": "Bán với giá",
+         "value": 525,
+         "text": "525 triệu $"
+        }
+       ],
+       "note": "Nguồn: IEEE Spectrum, The Next Web"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "auction",
+      "big": "At a discount",
+      "bigsize": 9,
+      "tone_big": "red",
+      "caption": "The inventor sold its inventions",
+      "vi": {
+       "big": "Giá chiết khấu",
+       "caption": "Nhà phát minh bán phát minh của mình"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "Kodak left bankruptcy in September twenty thirteen as a commercial printing company, with about eighty-five hundred employees and no consumer business. It still exists, but as a far smaller company.",
+   "narration_vi": "Kodak thoát khỏi phá sản vào tháng chín năm hai nghìn không trăm mười ba, với tư cách một công ty in thương mại, có khoảng tám nghìn năm trăm nhân viên và không còn mảng kinh doanh cho người tiêu dùng. Hãng vẫn tồn tại, nhưng nhỏ hơn rất nhiều.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "flow",
+      "kicker": "September 2013",
+      "arrows": true,
+      "nodes": [
+       {
+        "icon": "camera",
+        "tone": "red",
+        "label": "Consumer cameras: gone"
+       },
+       {
+        "icon": "film",
+        "tone": "red",
+        "label": "Consumer film: gone"
+       },
+       {
+        "icon": "printer",
+        "tone": "blue",
+        "value": "~8,500",
+        "label": "staff · commercial printing"
+       }
+      ],
+      "src": "Source: Bloomberg, Sept 2013",
+      "vi": {
+       "kicker": "Tháng 9/2013",
+       "nodes": [
+        {
+         "icon": "camera",
+         "tone": "red",
+         "label": "Máy ảnh tiêu dùng: không còn"
+        },
+        {
+         "icon": "film",
+         "tone": "red",
+         "label": "Phim tiêu dùng: không còn"
+        },
+        {
+         "icon": "printer",
+         "tone": "blue",
+         "value": "~8.500",
+         "label": "nhân viên · in thương mại"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "So who's right? There are three theories. One, management buried the technology. Two, Kodak was trapped in its film identity. Three, the profit engine itself couldn't survive the switch. The record backs the third most strongly.",
+   "narration_vi": "Vậy ai đúng? Có ba giả thuyết. Một, ban lãnh đạo chôn vùi công nghệ. Hai, Kodak bị mắc kẹt trong bản sắc làm phim. Ba, bản thân cỗ máy lợi nhuận không thể sống sót qua cuộc chuyển đổi. Hồ sơ ủng hộ giả thuyết thứ ba mạnh nhất.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "title",
+      "icon": "gavel",
+      "tone": "blue",
+      "kicker": "The verdict",
+      "title": "Three theories, judged",
+      "vi": {
+       "kicker": "Phán quyết",
+       "title": "Ba giả thuyết, được cân nhắc"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "shelf",
+      "kicker": "Theory 1",
+      "big": "Buried it",
+      "bigsize": 9,
+      "tone_big": "gold",
+      "caption": "Partly true: the 1975 camera was shelved",
+      "vi": {
+       "kicker": "Giả thuyết 1",
+       "big": "Chôn vùi nó",
+       "caption": "Đúng một phần: máy ảnh 1975 bị xếp xó"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "fork",
+      "kicker": "Theory 2",
+      "big": "Stuck in film",
+      "bigsize": 9,
+      "tone_big": "gold",
+      "caption": "Weak: forecast in 1978, No. 1 in 2005",
+      "vi": {
+       "kicker": "Giả thuyết 2",
+       "big": "Kẹt trong phim",
+       "caption": "Yếu: dự báo 1978, số 1 năm 2005"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "razor",
+      "kicker": "Theory 3",
+      "big": "Profit engine",
+      "bigsize": 9,
+      "tone_big": "teal",
+      "caption": "Strongest: digital killed the blades",
+      "vi": {
+       "kicker": "Giả thuyết 3",
+       "big": "Cỗ máy lợi nhuận",
+       "caption": "Mạnh nhất: số giết chết phần lãi"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "list",
+      "title": "Our reading",
+      "items": [
+       {
+        "icon": "check",
+        "tone": "gold",
+        "text": "Buried it: partly"
+       },
+       {
+        "icon": "x",
+        "tone": "red",
+        "text": "Film identity: weak"
+       },
+       {
+        "icon": "check",
+        "tone": "teal",
+        "text": "Margin trap: strongest"
+       }
+      ],
+      "vi": {
+       "title": "Cách chúng tôi đọc vấn đề",
+       "items": [
+        {
+         "icon": "check",
+         "tone": "gold",
+         "text": "Chôn vùi: một phần"
+        },
+        {
+         "icon": "x",
+         "tone": "red",
+         "text": "Bản sắc phim: yếu"
+        },
+        {
+         "icon": "check",
+         "tone": "teal",
+         "text": "Bẫy biên lợi nhuận: mạnh nhất"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "narration": "To be fair, scholars still disagree. The Wharton study is a draft, and other accounts blame culture and leadership. We've listed every source in the description. This is our reading, not the final word.",
+   "narration_vi": "Công bằng mà nói, giới nghiên cứu vẫn còn bất đồng. Nghiên cứu của Wharton mới là bản thảo, và các nhận định khác đổ lỗi cho văn hóa và ban lãnh đạo. Chúng tôi đã liệt kê mọi nguồn trong phần mô tả. Đây là cách đọc của chúng tôi, không phải lời cuối cùng.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "magnify",
+      "big": "Scholars disagree",
+      "bigsize": 8,
+      "tone_big": "ink",
+      "caption": "The Wharton study is a draft",
+      "vi": {
+       "big": "Giới nghiên cứu bất đồng",
+       "caption": "Nghiên cứu Wharton mới là bản thảo"
+      }
+     }
+    },
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "question",
+      "big": "Our reading",
+      "bigsize": 9,
+      "tone_big": "red",
+      "caption": "Not the final word · every source in the description",
+      "vi": {
+       "big": "Cách đọc của chúng tôi",
+       "caption": "Không phải lời cuối · mọi nguồn có trong phần mô tả"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "narration": "So what's the lesson? It isn't adapt or die. Kodak adapted its products. It built digital cameras, an online photo service, and a printer business. What it couldn't do was replace the profit machine that paid for everything. When your best product is also your biggest obstacle, a new product isn't enough. You need a new way to make money.",
+   "narration_vi": "Vậy bài học là gì? Không phải thích nghi hay là chết. Kodak đã thích nghi sản phẩm của mình. Hãng làm máy ảnh số, dịch vụ ảnh trực tuyến và mảng máy in. Điều hãng không làm được là thay thế cỗ máy lợi nhuận đã nuôi sống mọi thứ. Khi sản phẩm tốt nhất của bạn cũng là trở ngại lớn nhất, một sản phẩm mới là chưa đủ. Bạn cần một cách kiếm tiền mới.",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "fork",
+      "big": "Adapt or die?",
+      "bigsize": 9,
+      "tone_big": "ink",
+      "caption": "Not quite",
+      "vi": {
+       "big": "Thích nghi hay chết?",
+       "caption": "Không hẳn"
+      }
+     }
+    },
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "flow",
+      "kicker": "What Kodak adapted",
+      "arrows": true,
+      "nodes": [
+       {
+        "icon": "camera",
+        "tone": "blue",
+        "label": "Digital cameras"
+       },
+       {
+        "icon": "monitor",
+        "tone": "teal",
+        "label": "Online photos"
+       },
+       {
+        "icon": "printer",
+        "tone": "gold",
+        "label": "Printers"
+       }
+      ],
+      "vi": {
+       "kicker": "Kodak đã thích nghi những gì",
+       "nodes": [
+        {
+         "icon": "camera",
+         "tone": "blue",
+         "label": "Máy ảnh số"
+        },
+        {
+         "icon": "monitor",
+         "tone": "teal",
+         "label": "Ảnh trực tuyến"
+        },
+        {
+         "icon": "printer",
+         "tone": "gold",
+         "label": "Máy in"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "film_tower",
+      "big": "The profit machine",
+      "bigsize": 8,
+      "tone_big": "gold",
+      "caption": "Never replaced",
+      "vi": {
+       "big": "Cỗ máy lợi nhuận",
+       "caption": "Không bao giờ được thay thế"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "flow",
+      "kicker": "The trap",
+      "arrows": true,
+      "seps": [
+       "="
+      ],
+      "nodes": [
+       {
+        "icon": "film",
+        "tone": "gold",
+        "label": "Your best product"
+       },
+       {
+        "icon": "weight",
+        "tone": "red",
+        "label": "Your biggest obstacle"
+       }
+      ],
+      "caption": "A new product isn't enough",
+      "vi": {
+       "kicker": "Cái bẫy",
+       "nodes": [
+        {
+         "icon": "film",
+         "tone": "gold",
+         "label": "Sản phẩm tốt nhất"
+        },
+        {
+         "icon": "weight",
+         "tone": "red",
+         "label": "Trở ngại lớn nhất"
+        }
+       ],
+       "caption": "Một sản phẩm mới là chưa đủ"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "stat",
+      "icon": "coin",
+      "tone": "gold",
+      "big": "A new way to make money",
+      "bigsize": 9,
+      "tone_big": "ink",
+      "caption": "",
+      "vi": {
+       "big": "Một cách kiếm tiền mới"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "narration": "If this was useful, our Blockbuster story is a good next watch. It's another case where the money, not the technology, decided the ending. And one question for you: would you have switched off the film machine?",
+   "narration_vi": "Nếu video này hữu ích, câu chuyện Blockbuster của chúng tôi là lựa chọn tiếp theo. Đó là một trường hợp khác mà tiền, chứ không phải công nghệ, quyết định cái kết. Và một câu hỏi cho bạn: bạn có tắt cỗ máy phim đi không?",
+   "beats": [
+    {
+     "n": 2,
+     "visual": {
+      "type": "scene",
+      "layout": "title",
+      "icon": "monitor",
+      "tone": "red",
+      "kicker": "Watch next",
+      "title": "How Blockbuster really died",
+      "sub": "Money, not technology",
+      "vi": {
+       "kicker": "Xem tiếp",
+       "title": "Blockbuster thực sự sụp đổ thế nào",
+       "sub": "Tiền, không phải công nghệ"
+      }
+     }
+    },
+    {
+     "n": 1,
+     "visual": {
+      "type": "scene",
+      "layout": "illus",
+      "art": "thumbs",
+      "big": "Would you switch it off?",
+      "bigsize": 7,
+      "tone_big": "red",
+      "caption": "Tell us in the comments",
+      "vi": {
+       "big": "Bạn có tắt nó đi không?",
+       "caption": "Hãy cho chúng tôi biết trong phần bình luận"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
