@@ -40,12 +40,14 @@
  ],
  "thumbnail": {
   "label": "Kodak",
-  "text_a": "It invented it",
-  "text_b": "Then went bust",
-  "sub_a": "The digital camera, 1975",
+  "text_a": "It invented digital",
+  "text_b": "Then it went bust",
+  "sub_a": "The first digital camera, 1975",
   "sub_b": "Chapter 11, 2012",
   "icon_a": "camera",
-  "icon_b": "film"
+  "icon_b": "film",
+  "badge_a": "check",
+  "badge_b": "down"
  },
  "scenes": [
   {

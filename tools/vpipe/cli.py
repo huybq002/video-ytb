@@ -29,7 +29,7 @@ def main():
     if a.cmd in ("thumb", "package") and not short:
         t = s.get("thumbnail", {})
         for v in ("a", "b"):
-            thumbnail.make(p, theme, t.get(f"text_{v}", t.get("text", s["title"])), t.get("image"), p / f"thumb_{v}.jpg", v, t.get("label"), t.get(f"sub_{v}"), t.get(f"icon_{v}"))
+            thumbnail.make(p, theme, t.get(f"text_{v}", t.get("text", s["title"])), t.get("image"), p / f"thumb_{v}.jpg", v, t.get("label"), t.get(f"sub_{v}"), t.get(f"icon_{v}"), badge_icon=t.get(f"badge_{v}"))
         print("thumbs written")
     if a.cmd == "package":
         src = "\n".join(f"- {u}" for u in s.get("sources", []))
