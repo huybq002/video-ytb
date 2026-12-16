@@ -51,7 +51,15 @@ def synth(text, out_base: Path, cfg: dict, lang="en"):
         return synth_vieneu(text, out_base, cfg)
     if provider == "edge":
         out = out_base.with_suffix(".mp3")
-        words = asyncio.run(_edge(text, cfg["voice"], cfg.get("rate", "+0%"), out))
+        import time
+        for attempt in range(5):             # the service sometimes drops a connection (rate limiting) -> retry with backoff
+            try:
+                words = asyncio.run(_edge(text, cfg["voice"], cfg.get("rate", "+0%"), out))
+                break
+            except Exception:
+                if attempt == 4:
+                    raise
+                time.sleep(3 * (attempt + 1))
         return out, words or estimate_words(text, duration(out))
     if provider == "piper":
         from piper import PiperVoice
