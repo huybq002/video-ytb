@@ -115,14 +115,25 @@ def sfx_for_beat(v, ts, gi):
 def _conform_clip(v, project, out, size, dur):
     """Loop/trim the source to `dur`, fit it inside the frame over a blurred copy of itself, 30 fps, no audio. Cached by content hash."""
     src = Path(v["path"]) if Path(v["path"]).is_absolute() else project / v["path"]
-    key = hashlib.md5((str(src.stat().st_mtime_ns) + f"{src.stat().st_size}{size}{dur:.3f}{v.get('start', 0)}").encode()).hexdigest()
+    key = hashlib.md5((str(src.stat().st_mtime_ns) + f"{src.stat().st_size}{size}{dur:.3f}{v.get('start', 0)}{v.get('label', '')}top").encode()).hexdigest()
     kf = out.with_suffix(".ck")
     if out.exists() and kf.exists() and kf.read_text() == key:
         return out
     W, H = size
+    extra, lab = [], ""
+    if v.get("label"):   # caption pill (Pillow) overlaid near the bottom
+        from PIL import Image, ImageDraw
+        from .visuals import font
+        f = font(int(H * 0.06), True)
+        im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        tw = d.textlength(v["label"], font=f); x0, y0 = (W - tw) / 2 - 40, int(H * (0.08 if H > W else 0.06))
+        d.rounded_rectangle((x0, y0, x0 + tw + 80, y0 + f.size + 36), 28, fill=(255, 255, 255, 235), outline=(29, 43, 83, 255), width=5)
+        d.text((x0 + 40, y0 + 14), v["label"], font=f, fill=(29, 43, 83, 255))
+        png = out.with_suffix(".lab.png"); im.save(png)
+        extra, lab = ["-i", str(png)], ";[v0][1:v]overlay=0:0[v]"
     fc = (f"[0:v]split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=24:4,eq=brightness=0.05[bg];"
-          f"[b]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={FPS},format=yuv420p,setsar=1[v]")
-    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-ss", str(v.get("start", 0)), "-i", str(src), "-filter_complex", fc,
+          f"[b]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={FPS},format=yuv420p,setsar=1[v{'0' if lab else ''}]" + lab)
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-ss", str(v.get("start", 0)), "-i", str(src), *extra, "-filter_complex", fc,
                         "-map", "[v]", "-t", f"{dur:.3f}", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(out)], capture_output=True, text=True)
     if r.returncode:
         sys.exit(f"clip conform failed:\n{r.stderr[-1200:]}")

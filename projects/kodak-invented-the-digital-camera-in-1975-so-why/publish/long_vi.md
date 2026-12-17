@@ -47,6 +47,7 @@ NGUỒN
 - https://knowledge.wharton.upenn.edu/podcast/knowledge-at-wharton-podcast/whats-wrong-with-this-picture-kodaks-30-year-slide-into-bankruptcy/
 
 NGUỒN HÌNH ẢNH
+- 3D illustration adapted from cpp-3d-styles #506 (MIT, petergpt): a metaphor, not real footage
 - George Eastman portrait: public domain, https://commons.wikimedia.org/wiki/File:GeorgeEastman2.jpg
 - Kodacolor II film: Joost J. Bakker, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Kodacolor_II_film_C_126-20_126_film_cartridge_(1).jpg
 - Kodak EasyShare CX7330: Sgroey, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Kodak_EasyShare_CX7330.jpg

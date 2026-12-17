@@ -416,18 +416,12 @@
     {
      "n": 1,
      "visual": {
-      "type": "scene",
-      "layout": "illus",
-      "art": "razor",
-      "kicker": "The business model",
-      "big": "Razor and blades",
-      "bigsize": 8,
-      "tone_big": "gold",
-      "caption": "Cheap camera, expensive film",
+      "type": "clip",
+      "path": "clips/pot_pour.mp4",
+      "label": "Cheap pot. Expensive tea.",
+      "credit": "3D illustration adapted from cpp-3d-styles #506 (MIT, petergpt): a metaphor, not real footage",
       "vi": {
-       "kicker": "Mô hình kinh doanh",
-       "big": "Dao cạo và lưỡi dao",
-       "caption": "Máy ảnh rẻ, phim đắt"
+       "label": "Nồi rẻ. Trà đắt."
       }
      }
     },
