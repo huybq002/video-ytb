@@ -11,3 +11,4 @@ QA `projects/$ARGUMENTS`. Be adversarial; output a PASS/FAIL table with evidence
 6. Retention: hook in first 15s; no scene > 12s without a visual change; ends with payoff, not "like and subscribe" padding.
 7. Publish kit: `projects/$ARGUMENTS/publish/*.md` exist for long+short x en+vi with `Checks: ok`; titles not misleading vs the video; VI reads natural; Short kit links to the long video via `{LONG_URL}` placeholder; SRT present; no invented numbers.
 Verdict: PASS only if all pass. List concrete fixes otherwise.
+8. Craft (docs/05-style-playbook.md): outline has a metaphor map; an open loop/question roughly every 60-90 s that is paid off by the end; medium/low-confidence numbers are hedged in narration.

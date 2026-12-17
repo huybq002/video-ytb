@@ -47,6 +47,7 @@ svg.art,svg.cvart{background:radial-gradient(closest-side,rgba(255,255,255,.95),
 .fb{position:absolute;width:9vmin;height:5vmin;border-radius:.8vmin;background:linear-gradient(135deg,#B8F5DE,#2FD3A6);border:.45vmin solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:3vmin;color:var(--ink);opacity:.8}
 .band{position:absolute;left:0;right:0;bottom:0;height:9vmin;opacity:.42}
 
+.pw{position:relative;line-height:0;display:flex}.mk{position:absolute;border:.7vmin solid var(--c);border-radius:1.2vmin;box-shadow:0 0 0 .3vmin #fff,0 0 2.4vmin rgba(0,0,0,.35)}.mk span{position:absolute;left:0;top:100%;margin-top:.8vmin;background:var(--c);color:#fff;font-size:2.8vmin;font-weight:800;line-height:1.2;padding:.4vmin 1.2vmin;border-radius:1vmin;white-space:nowrap}
 .photo{padding:1.2vmin;background:#fff;line-height:0;display:flex}.photo img{display:block;max-width:86vw;max-height:62vmin;object-fit:contain;border-radius:1vmin}
 .q{font-size:5.6vmin;font-weight:800;line-height:1.2;max-width:85%}.bubble{position:relative}
 """
@@ -148,10 +149,20 @@ def body(s):
         if not s.get("src"):
             raise ValueError("photo layout needs src=<credit line: author, licence, source>")
         out += [f'<div class="kick">{s["kicker"]}</div>' if s.get("kicker") else "",
-                f'<div class="card photo"><img src="{_img_uri(s["path"])}" alt=""></div>',
+                f'<div class="card photo"><div class="pw"><img src="{_img_uri(s["path"])}" alt="">{_marks(s.get("marks", []))}</div></div>',
                 f'<div class="cap">{s["caption"]}</div>' if s.get("caption") else "", f'<div class="sub">{s["sub"]}</div>' if s.get("sub") else ""]
     else:
         raise ValueError(f"unknown layout {L}")
+    return "".join(out)
+
+
+def _marks(marks):
+    """Vox-style callouts drawn over a real photo. Each mark: {x,y,w,h} in 0-1 of the image, optional label, tone."""
+    out = []
+    for m in marks:
+        c = TONE.get(m.get("tone", "red"))
+        out.append(f'<div class="mk" style="left:{m["x"]*100:.1f}%;top:{m["y"]*100:.1f}%;width:{m["w"]*100:.1f}%;height:{m["h"]*100:.1f}%;--c:{c}">'
+                   + (f'<span>{m["label"]}</span>' if m.get("label") else "") + "</div>")
     return "".join(out)
 
 
