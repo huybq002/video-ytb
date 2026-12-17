@@ -111,6 +111,24 @@ def sfx_for_beat(v, ts, gi):
     return ev
 
 
+
+def _conform_clip(v, project, out, size, dur):
+    """Loop/trim the source to `dur`, fit it inside the frame over a blurred copy of itself, 30 fps, no audio. Cached by content hash."""
+    src = Path(v["path"]) if Path(v["path"]).is_absolute() else project / v["path"]
+    key = hashlib.md5((str(src.stat().st_mtime_ns) + f"{src.stat().st_size}{size}{dur:.3f}{v.get('start', 0)}").encode()).hexdigest()
+    kf = out.with_suffix(".ck")
+    if out.exists() and kf.exists() and kf.read_text() == key:
+        return out
+    W, H = size
+    fc = (f"[0:v]split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=24:4,eq=brightness=0.05[bg];"
+          f"[b]scale={W}:{H}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,fps={FPS},format=yuv420p,setsar=1[v]")
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-ss", str(v.get("start", 0)), "-i", str(src), "-filter_complex", fc,
+                        "-map", "[v]", "-t", f"{dur:.3f}", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(out)], capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"clip conform failed:\n{r.stderr[-1200:]}")
+    kf.write_text(key)
+    return out
+
 def build(project: Path, script_file="script.json", lang="en", subs=True):
     s = load(project, script_file)
     ch = channel()
@@ -177,6 +195,10 @@ def build(project: Path, script_file="script.json", lang="en", subs=True):
         for k, b in enumerate(p["beats"]):
             g = gcount[0]; gcount[0] += 1
             png = work / f"{p['sid']}_b{k}.png"
+            if b["v"].get("type") == "clip":   # pre-rendered video (e.g. tools/c3d.py 3D style) conformed to the frame
+                p["pngs"].append(_conform_clip(b["v"], project, work / f"{p['sid']}_b{k}.mp4", size,
+                                               p["bdur"][k] + ((0.12 if p["hook"] else XF) if k < len(p["beats"]) - 1 else 0)))
+                continue
             h = visuals.prepare(b["v"], theme, png, project, size)
             if h is not None and USE_REMOTION:
                 hp = work / f"{p['sid']}_b{k}.html"

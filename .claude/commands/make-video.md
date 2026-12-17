@@ -16,3 +16,5 @@ Follow `docs/03-workflow.md` section B. Obey CLAUDE.md hard rules. Stop and repo
 8. Run `/qa-video <slug>`. Then report: duration, scene count, sources count, QA result, what needs human attention. Do not upload. Final report must list the publish files and the recommended title per language.
 
 Style playbook (docs/07-style-playbook.md): in outline.md add a *metaphor map* (one visual metaphor or real image per beat), plan open loops (cold-open puzzle, each chapter ends with the next question, pay off in the verdict), and use photo `marks` callouts to point at the detail being discussed.
+
+Optional 3D metaphor clip (docs/08-cpp-3d-styles.md): for an abstract idea (never a real named product/person) use `python tools/c3d.py find|extract|render`, then a `clip` beat with credit. Max ~1-2 per video.
